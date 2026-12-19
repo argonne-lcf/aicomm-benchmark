@@ -4,10 +4,14 @@
 #PBS -l select=1
 #PBS -l walltime=00:15:00
 #PBS -j oe
+# CUDA and Cray MPICH provide the four local NVIDIA ranks.
 set -eo pipefail
 module load PrgEnv-gnu gcc-native/14 cray-mpich cuda/13.0
 export LD_LIBRARY_PATH=/opt/cray/libfabric/2.3.1/lib64:/opt/nvidia/hpc_sdk/Linux_aarch64/25.9/cuda/13.0/lib64:${LD_LIBRARY_PATH:-}
 export NCCL_RUNTIME_CONNECT=0
 set -u
-cd "${PBS_O_WORKDIR:?submit from the example directory}"
+# The scheduler may spool this script elsewhere. Resolve shared inputs from the submission directory.
+cd "${PBS_O_WORKDIR:?submit from the machine folder or paper example root}"
+if [[ ! -f run-controls.sh && -f ../../run-controls.sh ]]; then cd ../..; fi
+[[ -f run-controls.sh && -f configs/dispatch.yaml ]] || { printf 'Paper example root not found.\n' >&2; exit 2; }
 exec bash run-controls.sh nccl "${PBS_JOBID}" mpiexec -n 4 --ppn 4 --cpu-bind none

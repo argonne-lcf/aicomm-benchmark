@@ -43,9 +43,9 @@ def main():
     p.add_argument('--paper-zip', type=Path)
     p.add_argument('--table', help='write one verified table to stdout by its local_copy name (including .gz if listed)')
     args = p.parse_args()
-    for line in (ROOT / 'inventory.sha256').read_text().splitlines():
+    for line in (ROOT / 'catalog/inventory.sha256').read_text().splitlines():
         expected, name = line.split(None,1); need(digest((ROOT / name).read_bytes()) == expected,name)
-    tables = rows('paper-tables.csv'); extra = rows('companion-tables.csv'); sources = rows('sources.csv')
+    tables = rows('catalog/paper-tables.csv'); extra = rows('catalog/companion-tables.csv'); sources = rows('catalog/sources.csv')
     if args.table:
         matches = [r for r in tables+extra if r['local_copy'] == args.table]
         need(len(matches)==1, 'unknown or duplicated table name'); sys.stdout.buffer.write(read(matches[0])); return
@@ -61,14 +61,14 @@ def main():
     for r in sources:
         b=(ROOT/r['path']).read_bytes(); need(digest(b)==r['sha256'],r['path'])
         if r['path'].endswith(('.py','.py.source')): ast.parse(b, r['path'])
-    atlas=rows('operation-atlas-runs.csv'); runs=rows('runs.csv'); jobs={r['job'] for r in runs} - {'none'}
+    atlas=rows('catalog/operation-atlas-runs.csv'); runs=rows('runs.csv'); jobs={r['job'] for r in runs} - {'none'}
     need(len(atlas)==358 and sum(int(r['positions_from_0']) for r in atlas)==22276,'atlas coverage')
     need({r['job'] for r in atlas} <= jobs,'atlas allocation missing from runs.csv')
     refs='; '.join(r['paper_location'] for r in runs)
     for i in range(3,16): need(re.search(rf'Fig {i}(?!\d)',refs) or (i in (5,6) and 'Fig 5-6' in refs),f'Fig {i}')
     for r in runs:
         path=r['driver_under_drivers']; need(path=='—' or (ROOT/'drivers'/path).exists(), path)
-    for r in rows('nixl-sources.csv'):
+    for r in rows('catalog/nixl-sources.csv'):
         if r['local_exact_copy']: need(digest((ROOT/r['local_exact_copy']).read_bytes())==r['sha256'],r['execution_member'])
     print(f'PASS: {len(tables)} reviewed tables, {len(extra)} companion tables, {len(files)} source/data files; {len(runs)} catalog rows, {len(jobs)} distinct jobs; {len(atlas)} atlas strata covering 22,276 indexed contrasts. Offline evidence only.')
 
