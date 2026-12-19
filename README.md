@@ -39,6 +39,39 @@ export PATH="$AICOMM_INSTALL_PATH/bin:$PATH"
 
 ## Running the benchmark
 
+### Exact peer splits for `alltoallv`
+
+Use this stock PyTorch task to replay a **directed row-count matrix** without generating splits or padding buffers. Save the following as `dispatch.yaml` and run `mpiexec -n 2 aicomm --config-path="$PWD" --config-name=dispatch` with a matching MPI launcher. Give concurrent jobs distinct `MASTER_PORT` values.
+
+```yaml
+framework: pytorch
+ccl_backend: gloo
+device_type: cpu
+memory_source: host
+extended_logging: false
+barrier: true
+order_of_run: [dispatch]
+dispatch:
+  comm_group: flatview
+  num_compute_nodes: 1
+  num_devices_per_node: 2
+  device_ids_per_node: [0, 1]
+  verify_correctness: true
+  collective:
+    collective_name: alltoallv
+    collective_op: null
+    iterations: 2
+    warmup_iterations: 1
+    payload:
+      dtype: float32
+      row_width: 3
+      peer_splits: [[0, 2], [1, 4]]
+```
+
+`peer_splits[src][dst]` gives rows, **not bytes or elements**. Each row holds `row_width` dtype elements. The example sends `[2, 5]` rows and receives `[1, 6]` rows per rank. Matrix indices are global ranks in an all-world flat group; zero edges are valid. Do not set `count` or `buffer_size`, even to null. Without exact fields, the existing generated-split `alltoallv` remains unchanged. For GPU-resident tensors set both `device_type` and `memory_source` to `gpu`, and `ccl_backend` to `nccl` (CUDA/ROCm) or native `xccl` (Intel XPU). The example above exercises CPU/Gloo; accepting an XCCL configuration is not evidence of an Aurora hardware run.
+
+The benchmark checks every received position against an independent source-major sequence encoding iteration, sender, destination, and offset. Exact integer tags must fit the dtype without rounding; oversized contracts are rejected. Only verified iterations contribute timing. In `results.json`, `logical_bytes` counts each directed send once including self; `logical_bytes_per_s` divides that per-exchange byte count by the median of the per-iteration maximum rank-local completion times. Neither is a wire-traffic measurement. These are synthetic correctness payloads, not replayed model activations.
+
 ## YAML configuration file
 
 Workload characteristics for DL COMM are specified by a YAML configuration file. Multiple example configurations are available in the `examples/` directory, organized in numbered folders (e.g., `examples/1_simple_flat/`, `examples/2_multimode/`). Each folder contains complete configuration files and corresponding job scripts.
