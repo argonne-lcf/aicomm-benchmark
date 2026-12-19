@@ -14,7 +14,7 @@ TEST_DIR="$SCRIPT_DIR"
 WORKDIR="$TEST_DIR"
 cd "$WORKDIR"
 
-# Add parent directory to PYTHONPATH so Python can find aicomm module
+# Add parent directory to PYTHONPATH so Python can find aicomm_benchmark module
 export PYTHONPATH="$WORKDIR/..:$PYTHONPATH"
 
 # Set number of ranks (adjust as needed)

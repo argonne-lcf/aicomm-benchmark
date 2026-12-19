@@ -1,0 +1,9 @@
+site,job,ppn,phase,mode,median_us
+Aurora,9234230,4,prefill,direct,537.1599999999999
+Aurora,9234230,4,prefill,registry,542.62
+Aurora,9234230,4,decode,direct,2253.08
+Aurora,9234230,4,decode,registry,2251.5
+Aurora,9234230,2,prefill,direct,626.3799999999999
+Aurora,9234230,2,prefill,registry,623.08
+Aurora,9234230,2,decode,direct,633.28
+Aurora,9234230,2,decode,registry,651.3199999999999

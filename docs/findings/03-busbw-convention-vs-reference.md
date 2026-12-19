@@ -19,7 +19,7 @@ return algo_bw * (num_ranks - 1) / num_ranks / 1000.0
 return algo_bw * (num_ranks - 1) / num_ranks / 1000.0
 ```
 
-`dl_comm/analysis/bandwidth.py` applies `1.0` to both:
+`aicomm_benchmark/analysis/bandwidth.py` applies `1.0` to both:
 
 ```python
 if name in ("reduce", "broadcast", "bcast"):

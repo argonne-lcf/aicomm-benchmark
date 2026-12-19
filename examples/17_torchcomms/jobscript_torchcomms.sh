@@ -12,7 +12,7 @@
 # torchcomms through the standard AIComm runner, 1 node / 12 XPU ranks.
 #
 # Unlike example 16, which drives the standalone comparison harness, this runs
-# torchcomms through aicomm_benchmark.aicomm_main with a YAML configuration -- the same
+# torchcomms through aicomm_benchmark with a YAML configuration -- the same
 # entry point as every other example. The backend is chosen in the YAML with
 # ccl_backend: torchcomms.
 #
@@ -46,9 +46,8 @@ else
     SCRIPT_DIR="$(cd "$(dirname "$SRC")" && pwd -P)"
 fi
 
-EXAMPLES_DIR="$SCRIPT_DIR/.."
-WORKDIR="$EXAMPLES_DIR"
-cd "$WORKDIR"
+WORKDIR="$(cd "$SCRIPT_DIR/../.." && pwd)" || exit 2
+cd "$WORKDIR" || exit 2
 
 # ----------------------------------------------------------------------------
 # Stack selection
@@ -79,7 +78,7 @@ echo "TORCHCOMMS_STACK=$TC_STACK"
 # Environment. CCL_ATL_TRANSPORT=mpi is required on Aurora; ofi does not work
 # with this stack. FLAT hierarchy exposes each tile as its own device.
 # ----------------------------------------------------------------------------
-export PYTHONPATH="${TC_PYTHONPATH:+$TC_PYTHONPATH:}$WORKDIR/..:$PYTHONPATH"
+export PYTHONPATH="${TC_PYTHONPATH:+$TC_PYTHONPATH:}$WORKDIR${PYTHONPATH:+:$PYTHONPATH}"
 export LD_LIBRARY_PATH="${TC_LDPATH}${LD_LIBRARY_PATH:-}"
 export CCL_ATL_TRANSPORT=mpi
 export CCL_ATL_SHM=0
@@ -124,7 +123,7 @@ NRANKS=$(( NNODES * RANKS_PER_NODE ))
 # Absolute PALS launcher. A `mpiexec` picked up from PATH can come from an
 # activated environment rather than from PALS, which silently degrades the job
 # to a single rank instead of failing.
-MPIEXEC=/opt/cray/pals/1.8/bin/mpiexec
+MPIEXEC=${MPIEXEC:-/opt/cray/pals/1.8/bin/mpiexec}
 [[ -x "$MPIEXEC" ]] || MPIEXEC=$(command -v mpiexec)
 
 echo "SCALE=${NNODES}node_${NRANKS}rank" | tee -a "$TERMINAL_LOG_FILE"
@@ -145,7 +144,7 @@ print('TC_PATH=' + torchcomms.__file__)
         --cpu-bind depth \
         --pmi=pmix \
         --envall \
-        python3 -m aicomm_benchmark.aicomm_main --config-path="$SCRIPT_DIR" --config-name="$CONFIG_NAME" 2>&1 | tee -a "$TERMINAL_LOG_FILE"
+        python3 -m aicomm_benchmark --config-path="$SCRIPT_DIR" --config-name="$CONFIG_NAME" 2>&1 | tee -a "$TERMINAL_LOG_FILE"
 
 EXIT_STATUS=${PIPESTATUS[0]}
 exit $EXIT_STATUS

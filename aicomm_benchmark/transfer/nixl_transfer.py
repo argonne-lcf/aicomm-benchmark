@@ -225,7 +225,7 @@ def measure_nixl(
     backend_preference: tuple[str, ...] = ("UCX", "GDS", "POSIX"),
     backend_params: dict[str, Any] | None = None,
     backend_env: dict[str, str] | None = None,
-    agent_name: str = "aicomm",
+    agent_name: str = "aicomm_benchmark",
     timeout_s: float = 60.0,
 ) -> list[NixlTransferResult]:
     """Measure h2d / d2h / d2d bandwidth through NIXL.

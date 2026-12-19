@@ -1,0 +1,141 @@
+"""Read-only native connector tracing; no forced synchronization or replay."""
+import os
+if os.environ.get('AFC_NATIVE_TRACE'):
+    import json
+    import time
+    from pathlib import Path
+    import numpy as np
+    from vllm.distributed.nixl_utils import NixlWrapper
+    from vllm.distributed.kv_transfer.kv_connector.v1.nixl.base_worker import NixlBaseConnectorWorker
+    root = Path(os.environ['AFC_NATIVE_TRACE'])
+    root.mkdir(parents=True, exist_ok=True)
+    def emit(kind, **fields):
+        fields.update(kind=kind, pid=os.getpid(), endpoint=os.environ.get('AFC_ENDPOINT'), monotonic_ns=time.monotonic_ns())
+        with (root / ('trace-%s.jsonl' % os.getpid())).open('a') as f:
+            f.write(json.dumps(fields, default=str) + '\n')
+    def descriptors(value):
+        if isinstance(value, np.ndarray):
+            return value.tolist()
+        if isinstance(value, (list, tuple)):
+            return [list(x) if isinstance(x, tuple) else str(x) for x in value]
+        return str(value)
+    native_caches = {}
+    prepared = {}
+    transfers = {}
+    original_register = NixlBaseConnectorWorker.register_kv_caches
+    def register(self, kv_caches, *args, **kwargs):
+        native_caches.update(kv_caches)
+        emit('register_native_kv', caches={k: {'shape': list(v.shape), 'stride':list(v.stride()), 'dtype':str(v.dtype), 'device':str(v.device), 'address':v.data_ptr(), 'bytes':v.numel()*v.element_size()} for k,v in kv_caches.items()})
+        return original_register(self, kv_caches, *args, **kwargs)
+    NixlBaseConnectorWorker.register_kv_caches = register
+    original_prep = NixlWrapper.prep_xfer_dlist
+    def prep(self, agent_name, xfer_list, *args, **kwargs):
+        result = original_prep(self, agent_name, xfer_list, *args, **kwargs)
+        prepared[id(result)] = descriptors(xfer_list)
+        emit('prep', agent=self.name, peer=agent_name, handle=str(id(result)), descriptors=descriptors(xfer_list), args=str(args), kwargs=kwargs)
+        return result
+    NixlWrapper.prep_xfer_dlist = prep
+    import importlib.util
+    from live_contract import validate
+    registry_source = Path(os.environ['AFC_COLLECTIVES_SOURCE'])
+    spec = importlib.util.spec_from_file_location('live_actual_collectives', registry_source)
+    registry = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(registry)
+    COLLECTIVES = registry.COLLECTIVES
+    original_make = NixlWrapper.make_prepped_xfer
+    @registry.register_collective('live_native_nixl_make')
+    def live_make(tensor, op=None, group=None, dist=None, log=None, framework='pytorch', *,
+                  agent, operation, local_side, local_indices, remote_side, remote_indices, native_args, native_kwargs):
+        assert op is None and group is None and framework=='pytorch'
+        li, ri = np.asarray(local_indices).tolist(), np.asarray(remote_indices).tolist()
+        size = validate(operation, prepared[id(local_side)], li, prepared[id(remote_side)], ri)
+        assert len(native_caches)==32 and all(str(t.dtype)=='torch.bfloat16' and t.is_cuda and t.is_contiguous() for t in native_caches.values())
+        assert not native_args and isinstance(native_kwargs.get('notif_msg'), bytes)
+        result = original_make(agent, operation, local_side, local_indices, remote_side, remote_indices, *native_args, **native_kwargs)
+        emit('live_registry_make', handle=str(id(result)), operation=operation, local_side=str(id(local_side)), remote_side=str(id(remote_side)), local_indices=li, remote_indices=ri, directed_bytes=size, notification_hex=native_kwargs['notif_msg'].hex(), registry_source_sha256=__import__('hashlib').sha256(registry_source.read_bytes()).hexdigest(), scope='live native handle creation dispatch ONLY; native transfer/poll/notification/lease unchanged')
+        return result
+    def make(self, operation, local_side, local_indices, remote_side, remote_indices, *args, **kwargs):
+        result=COLLECTIVES['live_native_nixl_make'](None, agent=self, operation=operation, local_side=local_side, local_indices=local_indices, remote_side=remote_side, remote_indices=remote_indices, native_args=args, native_kwargs=kwargs)
+        transfers[id(result)] = (id(local_side), np.asarray(local_indices).tolist())
+        emit('make', agent=self.name, operation=operation, handle=str(id(result)), local_side=str(id(local_side)), remote_side=str(id(remote_side)), local_indices=np.asarray(local_indices).tolist(), remote_indices=np.asarray(remote_indices).tolist(), args=str(args), kwargs=kwargs)
+        return result
+    NixlWrapper.make_prepped_xfer = make
+    original_transfer=NixlWrapper.transfer
+    def transfer(self, handle, *args, **kwargs):
+        result=original_transfer(self, handle, *args, **kwargs)
+        emit('transfer', agent=self.name, handle=str(id(handle)), state=result)
+        return result
+    NixlWrapper.transfer=transfer
+    original_check=NixlWrapper.check_xfer_state
+    seen_done=set()
+    def check(self, handle, *args, **kwargs):
+        result=original_check(self, handle, *args, **kwargs)
+        key=(id(self),id(handle))
+        if result=='DONE' and key not in seen_done:
+            seen_done.add(key)
+            if os.environ.get('AFC_ENDPOINT') == 'consumer':
+                from snapshot_helpers import snapshot_selected
+                side, indices = transfers[id(handle)]
+                records = snapshot_selected(native_caches, prepared[side], indices, root, 'consumer')
+                emit('snapshot_before_compute', handle=str(id(handle)), records=records)
+            emit('complete', agent=self.name, handle=str(id(handle)), state=result)
+        return result
+    NixlWrapper.check_xfer_state=check
+    from vllm.v1.worker.gpu_worker import Worker
+    def afc_snapshot_blocks(self, blocks):
+        from snapshot_helpers import snapshot_blocks
+        return snapshot_blocks(native_caches, blocks, root, 'producer')
+    Worker.afc_snapshot_blocks = afc_snapshot_blocks
+    emit('instrumentation_ready')
+
+    from vllm.distributed.kv_transfer.kv_connector.v1.nixl.pull_worker import NixlPullConnectorWorker
+    original_expired = NixlPullConnectorWorker._is_remote_read_expired
+    def expired(self, meta):
+        result = original_expired(self, meta)
+        remote = meta.remote
+        emit('native_lease_check', expired=result, remote_request_id=remote.request_id,
+             remote_engine_id=remote.engine_id, exported_expiry=remote.blocks_expiry_time)
+        return result
+    NixlPullConnectorWorker._is_remote_read_expired = expired
+    original_notifs = NixlPullConnectorWorker._get_new_notifs
+    def notifs(self):
+        before = dict(self._reqs_to_send)
+        processing = list(self._reqs_to_process)
+        result = original_notifs(self)
+        if result or before:
+            emit('native_notification_poll', before=before, processing_before=processing,
+                 notified=sorted(result), after=dict(self._reqs_to_send),
+                 processing_after=list(self._reqs_to_process))
+        return result
+    NixlPullConnectorWorker._get_new_notifs = notifs
+    original_results = NixlBaseConnectorWorker.get_transfer_results
+    def results(self, *args, **kwargs):
+        result = original_results(self, *args, **kwargs)
+        if result.finished_sending or result.finished_recving or result.failed_recving:
+            emit('native_transfer_results', finished_sending=sorted(result.finished_sending or ()),
+                 finished_recving=sorted(result.finished_recving or ()),
+                 failed_recving=sorted(result.failed_recving or ()))
+        return result
+    NixlBaseConnectorWorker.get_transfer_results = results
+
+    from vllm.v1.core.kv_cache_manager import KVCacheManager
+    original_alloc = KVCacheManager.allocate_slots
+    def allocate(self, request, *args, **kwargs):
+        result = original_alloc(self, request, *args, **kwargs)
+        if result is not None:
+            emit('native_allocation', request_id=request.request_id, prompt=list(request.prompt_token_ids), blocks=result.get_block_ids())
+        return result
+    KVCacheManager.allocate_slots = allocate
+    original_free = KVCacheManager.free
+    def free(self, request, *args, **kwargs):
+        emit('native_free', request_id=request.request_id)
+        return original_free(self, request, *args, **kwargs)
+    KVCacheManager.free = free
+    def afc_snapshot_reuse(self, blocks, iteration):
+        from snapshot_helpers import snapshot_blocks
+        destination = root / ('reuse-%02d' % iteration)
+        destination.mkdir()
+        records = snapshot_blocks(native_caches, blocks, destination, 'producer')
+        emit('native_reuse_snapshot', iteration=iteration, records=records)
+        return records
+    Worker.afc_snapshot_reuse = afc_snapshot_reuse

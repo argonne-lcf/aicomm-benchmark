@@ -47,7 +47,7 @@ if framework == "pytorch":
     try:
         dist.destroy_process_group()
     except Exception as exc:
-        print(f"[aicomm] destroy_process_group raised (ignored): {exc}", flush=True)
+        print(f"[aicomm_benchmark] destroy_process_group raised (ignored): {exc}", flush=True)
 ...
 sys.stdout.flush()
 sys.stderr.flush()

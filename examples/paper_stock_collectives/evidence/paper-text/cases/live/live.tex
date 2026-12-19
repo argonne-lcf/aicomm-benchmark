@@ -1,0 +1,39 @@
+\subsection{Live tensor-parallel Llama: direct native calls versus AIComm in the same forward}
+\label{sec:live-tara-tp}
+Every measured operation in this case came from a forward pass of the full pretrained Meta-Llama-3.1-8B-Instruct model. Both paths computed attention and MLP activations and consumed their actual reductions; neither replayed a recorded layout on generated data. The medians across operation positions were close on this node, but individual operation medians differed by as much as $+15.0\%$ (Table~\ref{tab:live-tp}).
+
+\paragraph{What changed between paths.}
+We loaded the local pretrained checkpoint in BF16 with Transformers 4.57.3, automatic tensor parallelism, SDPA, batch one and a growing KV cache. Within each of the 32 layers, the attention output projection and the MLP down-projection each launched a functional out-of-place SUM over ranks 0--3 and then issued a native functional wait. Forward hooks identified the actual projection; a dispatcher observer below DTensor identified the SUM. The direct branch called the original operator and original wait. The other branch dispatched both through the actual AIComm \texttt{COLLECTIVES} registry, via two \texttt{register\_collective} extensions that returned the original operator result and original wait result unchanged. The wait observer wrapped the application's Python \texttt{wait\_tensor}; it did not insert another wait. This tests a registry integration with the same NCCL transport, not stock AIComm's in-place all-reduce or a new transport implementation.
+
+\paragraph{Configuration and checks.}
+PBS job 12727 used one Tara node (\texttt{x4820c4s5b0n0}), four MPI ranks mapped to four distinct NVIDIA GH200 120GB devices, PyTorch 2.12.0+cu130 and NCCL 2.29.7. All four checkpoint shards and the weight index passed SHA-256 checks. Each of two fresh process launches on this allocation tested 128- and 512-token prompts, then one greedy decode token using the native prefill cache. For each context and process launch we ran one paired intrusive audit, two paired warmups and four measured pairs, reversing mode order across adjacent pairs and process launches. Every forward had the same 64 ordered SUM/wait pairs. In the audits, hashes of the \emph{entire} post-wait BF16 tensor agreed at every operation index across both modes, all ranks and both process launches. Full logits hashes, input tokens and cache lengths agreed for every measured pair as well. Audit copies did not enter the timing estimates.
+
+Figure~\ref{fig:live-ops} shows both paths at every forward position. The first two reductions stand apart at both prompt lengths; the traces do not behave like a steady loop of identically sized transfers.
+\begin{figure*}[t]\centering\includegraphics[width=.93\textwidth]{figures/live-forward.pdf}\caption{Native vs.\ registry dispatch \emph{inside} the pretrained model, Tara 12727. Each point is one projection, with actual compute, input and consumer preserved. Even positions are attention outputs; odd positions are MLP down-projections. Each panel shows separate medians of eight aligned rank maxima per path. Inferring network latency from the height of a point would include the model's scheduling and wait behavior.}\label{fig:live-ops}\end{figure*}
+\paragraph{What the clock measures.}
+Each rank pre-initialized one pair of CUDA events per operation. It recorded the first on the caller stream just before dispatch and the second after the real wait returned, when the wait dependency had been enqueued. It synchronized before and after the forward, not between operations. The interval therefore includes readiness skew, stream dependencies and exposed host scheduling or instrumentation gaps; it is not an NCCL kernel time. The companion also reports host API-call durations separately. For each index and mode we took the maximum rank-local elapsed time in each sample, then the median of eight measured samples. We compare those two medians; we do not add the intervals or subtract any estimated observer overhead.
+
+\begin{table*}[t]\centering\small
+\caption{Live functional SUM to native wait. Left numeric columns are absolute times in microseconds. In the phase rows each time is the median of 64 operation medians; the signed range is over $100(R-D)/D$ for those same indices. Selected individual calls below identify both projections and the two observed extremes.}\label{tab:live-tp}
+\begin{tabular}{llrrrr}
+\hline
+Prompt & Phase & Per-rank bytes & Direct $D$ & Registry $R$ & Change range (\%)\\\hline
+128 & Prefill & 1,048,576 & 3,167.5 & 3,160.1 & $-6.0$ to $+5.1$\\
+128 & Decode & 8,192 & 3,226.8 & 3,262.6 & $-1.9$ to $+15.0$\\
+512 & Prefill & 4,194,304 & 3,139.1 & 3,158.3 & $-1.4$ to $+8.5$\\
+512 & Decode & 8,192 & 3,311.3 & 3,294.1 & $-1.3$ to $+12.4$\\\hline
+\end{tabular}
+
+\smallskip
+\begin{tabular}{llrrrr}
+\hline
+128-token case & Layer / projection & Index & Direct & Registry & Change (\%)\\\hline
+Prefill & 0 / attention output & 0 & 495.6 & 468.9 & $-5.4$\\
+Prefill & 0 / MLP down & 1 & 742.8 & 700.9 & $-5.6$\\
+Prefill & 5 / attention output & 10 & 3,108.5 & 2,920.9 & $-6.0$\\
+Decode & 0 / MLP down & 1 & 662.5 & 761.9 & $+15.0$\\\hline
+\end{tabular}
+\end{table*}
+
+\paragraph{Interpretation and evidence.}
+For example, the 128-token prefill's first two SUMs both reduced a $1\times128\times4096$ BF16 tensor but had different absolute intervals; payload size alone did not determine the in-model measurement. For decode at index 1, the eight direct sample maxima ranged from 451.7 to 1,026.7~$\mu$s and the registry maxima from 528.8 to 1,034.6~$\mu$s. A signed difference here neither identifies a registry-only penalty nor demonstrates a speedup. The observations share one host, a traced execution path and a fixed prompt family. They do not establish cross-device equivalence, standalone service latency, unobserved overlap, setup-collective coverage or end-to-end serving performance. The companion archive, not the typesetting archive, contains \texttt{data/all-operations.csv} (all 256 indexed comparisons), \texttt{data/paired-samples.csv}, \texttt{data/rank-operations.csv} and \texttt{raw/12727/} (both subruns, rank traces, executed source, registry and provenance).

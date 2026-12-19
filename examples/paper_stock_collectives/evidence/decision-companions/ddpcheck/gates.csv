@@ -1,0 +1,61 @@
+scope,test,result,detail
+Tara/25a/0,replica_identity,PASS,"{'grad': 0, 'post': 0, 'delta': 0}"
+Tara/25a/1,replica_identity,PASS,"{'grad': 0, 'post': 0, 'delta': 0}"
+Tara/100a/0,replica_identity,PASS,"{'grad': 0, 'post': 0, 'delta': 0}"
+Tara/100a/1,replica_identity,PASS,"{'grad': 0, 'post': 0, 'delta': 0}"
+Tara/100b/0,replica_identity,PASS,"{'grad': 0, 'post': 0, 'delta': 0}"
+Tara/100b/1,replica_identity,PASS,"{'grad': 0, 'post': 0, 'delta': 0}"
+Tara/25b/0,replica_identity,PASS,"{'grad': 0, 'post': 0, 'delta': 0}"
+Tara/25b/1,replica_identity,PASS,"{'grad': 0, 'post': 0, 'delta': 0}"
+Tara,fixed_initial_inputs_model_checkpoint,PASS,12908; 4 launches x 4 ranks; 8030261248 parameters; identical to both sites
+Tara,fresh_processes,PASS,16 unique PIDs
+Tara/0/within,repeat_layout_identity,PASS,all ordered memberships agree across same-cap launches
+Tara/0/within,grad_neq_zero,PASS,0
+Tara/0/within,delta_neq_zero,PASS,0
+Tara/0/within,post_neq_zero,PASS,0
+Tara/0/within,next_loss_abs_zero,PASS,0.0
+Tara/0/between,grad_neq_zero,PASS,0
+Tara/0/between,delta_neq_zero,PASS,0
+Tara/0/between,post_neq_zero,PASS,0
+Tara/0/between,next_loss_abs_zero,PASS,0.0
+Tara/0,cap_changes_layout,FAIL,different layout required for cap-active interpretation
+Tara/1/within,repeat_layout_identity,PASS,all ordered memberships agree across same-cap launches
+Tara/1/within,grad_neq_zero,PASS,0
+Tara/1/within,delta_neq_zero,PASS,0
+Tara/1/within,post_neq_zero,PASS,0
+Tara/1/within,next_loss_abs_zero,PASS,0.0
+Tara/1/between,grad_neq_zero,FAIL,191
+Tara/1/between,delta_neq_zero,FAIL,161
+Tara/1/between,post_neq_zero,FAIL,161
+Tara/1/between,next_loss_abs_zero,FAIL,0.01683807373046875
+Tara/1,cap_changes_layout,PASS,different layout required for cap-active interpretation
+Aurora/25a/0,replica_identity,PASS,"{'grad': 0, 'post': 0, 'delta': 0}"
+Aurora/25a/1,replica_identity,PASS,"{'grad': 0, 'post': 0, 'delta': 0}"
+Aurora/100a/0,replica_identity,PASS,"{'grad': 0, 'post': 0, 'delta': 0}"
+Aurora/100a/1,replica_identity,PASS,"{'grad': 0, 'post': 0, 'delta': 0}"
+Aurora/100b/0,replica_identity,PASS,"{'grad': 0, 'post': 0, 'delta': 0}"
+Aurora/100b/1,replica_identity,PASS,"{'grad': 0, 'post': 0, 'delta': 0}"
+Aurora/25b/0,replica_identity,PASS,"{'grad': 0, 'post': 0, 'delta': 0}"
+Aurora/25b/1,replica_identity,PASS,"{'grad': 0, 'post': 0, 'delta': 0}"
+Aurora,fixed_initial_inputs_model_checkpoint,PASS,9234441; 4 launches x 4 ranks; 8030261248 parameters; identical to both sites
+Aurora,fresh_processes,PASS,16 unique PIDs
+Aurora/0/within,repeat_layout_identity,PASS,all ordered memberships agree across same-cap launches
+Aurora/0/within,grad_neq_zero,FAIL,291
+Aurora/0/within,delta_neq_zero,FAIL,241
+Aurora/0/within,post_neq_zero,FAIL,241
+Aurora/0/within,next_loss_abs_zero,FAIL,0.10960197448730469
+Aurora/0/between,grad_neq_zero,FAIL,291
+Aurora/0/between,delta_neq_zero,FAIL,241
+Aurora/0/between,post_neq_zero,FAIL,241
+Aurora/0/between,next_loss_abs_zero,FAIL,0.3140983581542969
+Aurora/0,cap_changes_layout,FAIL,different layout required for cap-active interpretation
+Aurora/1/within,repeat_layout_identity,PASS,all ordered memberships agree across same-cap launches
+Aurora/1/within,grad_neq_zero,FAIL,291
+Aurora/1/within,delta_neq_zero,FAIL,241
+Aurora/1/within,post_neq_zero,FAIL,241
+Aurora/1/within,next_loss_abs_zero,FAIL,0.1613903045654297
+Aurora/1/between,grad_neq_zero,FAIL,291
+Aurora/1/between,delta_neq_zero,FAIL,240
+Aurora/1/between,post_neq_zero,FAIL,240
+Aurora/1/between,next_loss_abs_zero,FAIL,0.18211746215820312
+Aurora/1,cap_changes_layout,PASS,different layout required for cap-active interpretation

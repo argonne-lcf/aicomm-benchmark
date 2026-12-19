@@ -20,15 +20,15 @@ export CCL_OP_SYNC=1
 export CCL_ENABLE_AUTO_CACHE=1
 
 # Use PBS_O_WORKDIR if available (when using qsub), otherwise use script directory
-SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-if [ -n "$PBS_O_WORKDIR" ]; then
-    cd "$PBS_O_WORKDIR"
+if [[ ${PBS_ENVIRONMENT:-} == PBS_BATCH && -n ${PBS_O_WORKDIR:-} ]]; then
+    SCRIPT_DIR=$PBS_O_WORKDIR
+else
+    SCRIPT_DIR=$(cd "$(dirname "$0")" && pwd)
 fi
-EXAMPLES_DIR="$SCRIPT_DIR/../.."
-WORKDIR="$EXAMPLES_DIR"
-cd "$WORKDIR"
+WORKDIR="$(cd "$SCRIPT_DIR/../.." && pwd)" || exit 2
+cd "$WORKDIR" || exit 2
 
-export PYTHONPATH="$WORKDIR/..:$PYTHONPATH"
+export PYTHONPATH="$WORKDIR${PYTHONPATH:+:$PYTHONPATH}"
 
 if [ -n "$PBS_NODEFILE" ]; then
     NNODES=$(grep -c '[^[:space:]]' < "$PBS_NODEFILE") || { printf 'Invalid or empty PBS nodefile: %s\n' "$PBS_NODEFILE" >&2; exit 1; }
@@ -66,7 +66,7 @@ mpiexec --np ${NRANKS} \
         -ppn ${RANKS_PER_NODE} \
         --depth 16 \
         --cpu-bind depth \
-        python3 -m aicomm_benchmark.aicomm_main --config-path="$SCRIPT_DIR" --config-name="$CONFIG_NAME" 2>&1 | tee "$TERMINAL_LOG_FILE"
+        python3 -m aicomm_benchmark --config-path="$SCRIPT_DIR" --config-name="$CONFIG_NAME" 2>&1 | tee "$TERMINAL_LOG_FILE"
 
 EXIT_STATUS=${PIPESTATUS[0]}
 exit $EXIT_STATUS

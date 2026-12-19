@@ -1,0 +1,5 @@
+site,job,ppn,phase,mode,median_us
+Tara,12881,4,prefill,direct,3125.7280111312866
+Tara,12881,4,prefill,registry,3133.9200139045715
+Tara,12881,4,decode,direct,3222.3679423332214
+Tara,12881,4,decode,registry,3241.25599861145

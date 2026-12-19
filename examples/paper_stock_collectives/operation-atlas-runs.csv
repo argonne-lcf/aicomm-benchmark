@@ -1,0 +1,359 @@
+campaign,site,job,workload,backend,repeat,config,phase,clock,path,n_per_path,source_rank_directory,positions_from_0
+Aurora campaign,Aurora,9228651,Reduced Llama DDP,CPU / Gloo,0,cap0.25,backward,host_ms,blocking-host,20,aicomm-aurora-20261218/hardware/results/9228651/cap0.25-repeat0,16
+Aurora campaign,Aurora,9228651,Reduced Llama DDP,CPU / Gloo,0,cap1,backward,host_ms,blocking-host,20,aicomm-aurora-20261218/hardware/results/9228651/cap1-repeat0,7
+Aurora campaign,Aurora,9228651,Reduced Llama DDP,CPU / Gloo,1,cap0.25,backward,host_ms,blocking-host,20,aicomm-aurora-20261218/hardware/results/9228651/cap0.25-repeat1,16
+Aurora campaign,Aurora,9228651,Reduced Llama DDP,CPU / Gloo,1,cap1,backward,host_ms,blocking-host,20,aicomm-aurora-20261218/hardware/results/9228651/cap1-repeat1,7
+Aurora campaign,Aurora,9228693,Reduced Llama DDP,CPU / Gloo,0,cap0.25,backward,host_ms,blocking-host,20,aicomm-aurora-20261218/hardware/results/9228693/cap0.25-repeat0,16
+Aurora campaign,Aurora,9228693,Reduced Llama DDP,CPU / Gloo,0,cap1,backward,host_ms,blocking-host,20,aicomm-aurora-20261218/hardware/results/9228693/cap1-repeat0,7
+Aurora campaign,Aurora,9228693,Reduced Llama DDP,XPU / XCCL,0,cap1.0,backward,xpu_ms,blocking,10,aicomm-aurora-20261218/hardware/results/9228693/xpu-cross,7
+Aurora campaign,Aurora,9228693,Reduced Llama DDP,XPU / XCCL,0,cap1.0,backward,xpu_ms,blocking,10,aicomm-aurora-20261218/hardware/results/9228693/xpu-reduced,7
+Aurora campaign,Aurora,9228693,Reduced Llama DDP,XPU / XCCL,0,cap1.0,backward,xpu_ms,callback,10,aicomm-aurora-20261218/hardware/results/9228693/xpu-cross,7
+Aurora campaign,Aurora,9228693,Reduced Llama DDP,XPU / XCCL,0,cap1.0,backward,xpu_ms,callback,10,aicomm-aurora-20261218/hardware/results/9228693/xpu-reduced,7
+Aurora campaign,Aurora,9228693,Llama-3.1-8B DDP,XPU / XCCL,0,cap25.0,backward,xpu_ms,blocking,10,aicomm-aurora-20261218/hardware/results/9228693/xpu-full,162
+Aurora campaign,Aurora,9228693,Llama-3.1-8B DDP,XPU / XCCL,0,cap25.0,backward,xpu_ms,callback,10,aicomm-aurora-20261218/hardware/results/9228693/xpu-full,162
+Aurora campaign,Aurora,9228693,Reduced Qwen3-MoE EP,XPU / XCCL,0,forward,forward,xpu_ms,exact-splits,12,aicomm-aurora-20261218/hardware/results/9228693/xpu-moe,10
+Aurora campaign,Aurora,9228693,Reduced Llama DDP,CPU / Gloo,1,cap0.25,backward,host_ms,blocking-host,20,aicomm-aurora-20261218/hardware/results/9228693/cap0.25-repeat1,16
+Aurora campaign,Aurora,9228693,Reduced Llama DDP,CPU / Gloo,1,cap1,backward,host_ms,blocking-host,20,aicomm-aurora-20261218/hardware/results/9228693/cap1-repeat1,7
+Aurora campaign,Aurora,9228927,Llama-3.1-8B TP,XPU / XCCL,0,128-decode,decode,xpu_ms,blocking,6,aicomm-aurora-20261218/hardware/results/9228927/xpu-tp,64
+Aurora campaign,Aurora,9228927,Llama-3.1-8B TP,XPU / XCCL,0,128-decode,decode,xpu_ms,functional,6,aicomm-aurora-20261218/hardware/results/9228927/xpu-tp,64
+Aurora campaign,Aurora,9228927,Llama-3.1-8B TP,XPU / XCCL,0,128-prefill,prefill,xpu_ms,blocking,6,aicomm-aurora-20261218/hardware/results/9228927/xpu-tp,64
+Aurora campaign,Aurora,9228927,Llama-3.1-8B TP,XPU / XCCL,0,128-prefill,prefill,xpu_ms,functional,6,aicomm-aurora-20261218/hardware/results/9228927/xpu-tp,64
+Aurora campaign,Aurora,9228927,Llama-3.1-8B TP,XPU / XCCL,0,512-decode,decode,xpu_ms,blocking,6,aicomm-aurora-20261218/hardware/results/9228927/xpu-tp,64
+Aurora campaign,Aurora,9228927,Llama-3.1-8B TP,XPU / XCCL,0,512-decode,decode,xpu_ms,functional,6,aicomm-aurora-20261218/hardware/results/9228927/xpu-tp,64
+Aurora campaign,Aurora,9228927,Llama-3.1-8B TP,XPU / XCCL,0,512-prefill,prefill,xpu_ms,blocking,6,aicomm-aurora-20261218/hardware/results/9228927/xpu-tp,64
+Aurora campaign,Aurora,9228927,Llama-3.1-8B TP,XPU / XCCL,0,512-prefill,prefill,xpu_ms,functional,6,aicomm-aurora-20261218/hardware/results/9228927/xpu-tp,64
+Aurora campaign,Aurora,9228927,Llama-3.1-8B DDP,XPU / XCCL,0,cap100.0,backward,xpu_ms,blocking,10,aicomm-aurora-20261218/hardware/results/9228927/xpu-full,98
+Aurora campaign,Aurora,9228927,Llama-3.1-8B DDP,XPU / XCCL,0,cap100.0,backward,xpu_ms,callback,10,aicomm-aurora-20261218/hardware/results/9228927/xpu-full,98
+Aurora MoE guard,Aurora,9228927,Reduced Qwen3-MoE EP,XPU / XCCL,0,forward,forward,xpu_ms,aicomm_exact_extension/direct,18,aicomm-aurora-20261218/hardware/results/9228927/xpu-moe-guard,10
+Aurora MoE guard,Aurora,9228927,Reduced Qwen3-MoE EP,XPU / XCCL,0,forward,forward,xpu_ms,aicomm_exact_extension/guarded_direct,18,aicomm-aurora-20261218/hardware/results/9228927/xpu-moe-guard,10
+Aurora MoE guard,Aurora,9228927,Reduced Qwen3-MoE EP,XPU / XCCL,0,forward,forward,xpu_ms,guarded_direct/direct,18,aicomm-aurora-20261218/hardware/results/9228927/xpu-moe-guard,10
+Producer-hash diagnostic (original gate failed),Aurora,9229318,Llama-3.1-8B KV,XPU / XCCL,0,context-128,cache handoff,xpu_ms,exact-one-way,6,aicomm-aurora-20261218/hardware/results/9229318/kv-source-hash,64
+Producer-hash diagnostic (original gate failed),Aurora,9229318,Llama-3.1-8B KV,XPU / XCCL,0,context-512,cache handoff,xpu_ms,exact-one-way,6,aicomm-aurora-20261218/hardware/results/9229318/kv-source-hash,64
+MPI follow-up,Aurora,9232671,Reduced Llama DDP,CPU / Gloo,0,0.25,backward,host_ms,gloo,20,aicomm-aurora-20261218/mpi-followup/results/9232671/cap0.25-r0,16
+MPI follow-up,Aurora,9232671,Reduced Llama DDP,CPU / mpi4py MPICH,0,0.25,backward,host_ms,mpi,20,aicomm-aurora-20261218/mpi-followup/results/9232671/cap0.25-r0,16
+MPI follow-up,Aurora,9232671,Reduced Llama DDP,CPU / Gloo,0,1,backward,host_ms,gloo,20,aicomm-aurora-20261218/mpi-followup/results/9232671/cap1-r0,7
+MPI follow-up,Aurora,9232671,Reduced Llama DDP,CPU / mpi4py MPICH,0,1,backward,host_ms,mpi,20,aicomm-aurora-20261218/mpi-followup/results/9232671/cap1-r0,7
+Passing DDP diagnostic launches,Aurora,9232671,Reduced Llama DDP,XPU / XCCL,0,cap0.25 / ddp0,backward,xpu_ms,blocking,10,aicomm-aurora-20261218/mpi-followup/results/9232671/ddp0,16
+Passing DDP diagnostic launches,Aurora,9232671,Reduced Llama DDP,XPU / XCCL,0,cap0.25 / ddp0,backward,xpu_ms,callback,10,aicomm-aurora-20261218/mpi-followup/results/9232671/ddp0,16
+Conditioned KV diagnostic,Aurora,9232671,Llama-3.1-8B KV,XPU / XCCL,0,context-128,cache handoff,xpu_ms,exact-one-way,6,aicomm-aurora-20261218/mpi-followup/results/9232671/kv-scope,64
+Conditioned KV diagnostic,Aurora,9232671,Llama-3.1-8B KV,XPU / XCCL,0,context-512,cache handoff,xpu_ms,exact-one-way,6,aicomm-aurora-20261218/mpi-followup/results/9232671/kv-scope,64
+MPI follow-up,Aurora,9232671,Reduced Llama DDP,CPU / Gloo,1,0.25,backward,host_ms,gloo,20,aicomm-aurora-20261218/mpi-followup/results/9232671/cap0.25-r1,16
+MPI follow-up,Aurora,9232671,Reduced Llama DDP,CPU / mpi4py MPICH,1,0.25,backward,host_ms,mpi,20,aicomm-aurora-20261218/mpi-followup/results/9232671/cap0.25-r1,16
+MPI follow-up,Aurora,9232671,Reduced Llama DDP,CPU / Gloo,1,1,backward,host_ms,gloo,20,aicomm-aurora-20261218/mpi-followup/results/9232671/cap1-r1,7
+MPI follow-up,Aurora,9232671,Reduced Llama DDP,CPU / mpi4py MPICH,1,1,backward,host_ms,mpi,20,aicomm-aurora-20261218/mpi-followup/results/9232671/cap1-r1,7
+Passing DDP diagnostic launches,Aurora,9232671,Reduced Llama DDP,XPU / XCCL,1,cap0.25 / ddp1,backward,xpu_ms,blocking,10,aicomm-aurora-20261218/mpi-followup/results/9232671/ddp1,16
+Passing DDP diagnostic launches,Aurora,9232671,Reduced Llama DDP,XPU / XCCL,1,cap0.25 / ddp1,backward,xpu_ms,callback,10,aicomm-aurora-20261218/mpi-followup/results/9232671/ddp1,16
+Passing DDP diagnostic launches,Aurora,9232671,Reduced Llama DDP,XPU / XCCL,2,cap0.25 / ddp2,backward,xpu_ms,blocking,10,aicomm-aurora-20261218/mpi-followup/results/9232671/ddp2,16
+Passing DDP diagnostic launches,Aurora,9232671,Reduced Llama DDP,XPU / XCCL,2,cap0.25 / ddp2,backward,xpu_ms,callback,10,aicomm-aurora-20261218/mpi-followup/results/9232671/ddp2,16
+Passing DDP diagnostic launches,Aurora,9232671,Reduced Llama DDP,XPU / XCCL,4,cap0.25 / ddp-failureonly4,backward,xpu_ms,blocking,10,aicomm-aurora-20261218/mpi-followup/results/9232671/ddp-failureonly4,16
+Passing DDP diagnostic launches,Aurora,9232671,Reduced Llama DDP,XPU / XCCL,4,cap0.25 / ddp-failureonly4,backward,xpu_ms,callback,10,aicomm-aurora-20261218/mpi-followup/results/9232671/ddp-failureonly4,16
+Passing DDP diagnostic launches,Aurora,9232671,Reduced Llama DDP,XPU / XCCL,6,cap0.25 / ddp-failureonly6,backward,xpu_ms,blocking,10,aicomm-aurora-20261218/mpi-followup/results/9232671/ddp-failureonly6,16
+Passing DDP diagnostic launches,Aurora,9232671,Reduced Llama DDP,XPU / XCCL,6,cap0.25 / ddp-failureonly6,backward,xpu_ms,callback,10,aicomm-aurora-20261218/mpi-followup/results/9232671/ddp-failureonly6,16
+Passing DDP diagnostic launches,Aurora,9232727,Reduced Llama DDP,XPU / XCCL,0,cap0.25 / ddp-fence-0,backward,xpu_ms,blocking,10,aicomm-aurora-20261218/mpi-followup/results/9232727/ddp-fence-0,16
+Passing DDP diagnostic launches,Aurora,9232727,Reduced Llama DDP,XPU / XCCL,0,cap0.25 / ddp-fence-0,backward,xpu_ms,callback,10,aicomm-aurora-20261218/mpi-followup/results/9232727/ddp-fence-0,16
+Passing DDP diagnostic launches,Aurora,9232727,Reduced Llama DDP,XPU / XCCL,1,cap0.25 / ddp-fence-1,backward,xpu_ms,blocking,10,aicomm-aurora-20261218/mpi-followup/results/9232727/ddp-fence-1,16
+Passing DDP diagnostic launches,Aurora,9232727,Reduced Llama DDP,XPU / XCCL,1,cap0.25 / ddp-fence-1,backward,xpu_ms,callback,10,aicomm-aurora-20261218/mpi-followup/results/9232727/ddp-fence-1,16
+Passing DDP diagnostic launches,Aurora,9232727,Reduced Llama DDP,XPU / XCCL,2,cap0.25 / ddp-fence-2,backward,xpu_ms,blocking,10,aicomm-aurora-20261218/mpi-followup/results/9232727/ddp-fence-2,16
+Passing DDP diagnostic launches,Aurora,9232727,Reduced Llama DDP,XPU / XCCL,2,cap0.25 / ddp-fence-2,backward,xpu_ms,callback,10,aicomm-aurora-20261218/mpi-followup/results/9232727/ddp-fence-2,16
+Passing DDP diagnostic launches,Aurora,9232727,Reduced Llama DDP,XPU / XCCL,3,cap0.25 / ddp-failonly-3,backward,xpu_ms,blocking,10,aicomm-aurora-20261218/mpi-followup/results/9232727/ddp-failonly-3,16
+Passing DDP diagnostic launches,Aurora,9232727,Reduced Llama DDP,XPU / XCCL,3,cap0.25 / ddp-failonly-3,backward,xpu_ms,callback,10,aicomm-aurora-20261218/mpi-followup/results/9232727/ddp-failonly-3,16
+Earlier reduced DDP pilot,Tara,12447,Reduced Llama DDP,CUDA / NCCL,0,0.25,backward,cuda_ms,blocking,10,application-fidelity-results/12447/cap-0.25/repeat-0,16
+Earlier reduced DDP pilot,Tara,12447,Reduced Llama DDP,CUDA / NCCL,0,0.25,backward,cuda_ms,callback,10,application-fidelity-results/12447/cap-0.25/repeat-0,16
+Earlier reduced DDP pilot,Tara,12447,Reduced Llama DDP,CUDA / NCCL,0,1.0,backward,cuda_ms,blocking,10,application-fidelity-results/12447/cap-1/repeat-0,7
+Earlier reduced DDP pilot,Tara,12447,Reduced Llama DDP,CUDA / NCCL,0,1.0,backward,cuda_ms,callback,10,application-fidelity-results/12447/cap-1/repeat-0,7
+Earlier reduced DDP pilot,Tara,12447,Reduced Llama DDP,CUDA / NCCL,1,0.25,backward,cuda_ms,blocking,10,application-fidelity-results/12447/cap-0.25/repeat-1,16
+Earlier reduced DDP pilot,Tara,12447,Reduced Llama DDP,CUDA / NCCL,1,0.25,backward,cuda_ms,callback,10,application-fidelity-results/12447/cap-0.25/repeat-1,16
+Earlier reduced DDP pilot,Tara,12447,Reduced Llama DDP,CUDA / NCCL,1,1.0,backward,cuda_ms,blocking,10,application-fidelity-results/12447/cap-1/repeat-1,7
+Earlier reduced DDP pilot,Tara,12447,Reduced Llama DDP,CUDA / NCCL,1,1.0,backward,cuda_ms,callback,10,application-fidelity-results/12447/cap-1/repeat-1,7
+Earlier reduced DDP pilot,Tara,12447,Reduced Llama DDP,CUDA / NCCL,2,0.25,backward,cuda_ms,blocking,10,application-fidelity-results/12447/cap-0.25/repeat-2,16
+Earlier reduced DDP pilot,Tara,12447,Reduced Llama DDP,CUDA / NCCL,2,0.25,backward,cuda_ms,callback,10,application-fidelity-results/12447/cap-0.25/repeat-2,16
+Earlier reduced DDP pilot,Tara,12447,Reduced Llama DDP,CUDA / NCCL,2,1.0,backward,cuda_ms,blocking,10,application-fidelity-results/12447/cap-1/repeat-2,7
+Earlier reduced DDP pilot,Tara,12447,Reduced Llama DDP,CUDA / NCCL,2,1.0,backward,cuda_ms,callback,10,application-fidelity-results/12447/cap-1/repeat-2,7
+Earlier reduced DDP pilot,Tara,12448,Reduced Llama DDP,CUDA / NCCL,0,0.25,backward,cuda_ms,blocking,10,application-fidelity-results/12448/cap-0.25/repeat-0,16
+Earlier reduced DDP pilot,Tara,12448,Reduced Llama DDP,CUDA / NCCL,0,0.25,backward,cuda_ms,callback,10,application-fidelity-results/12448/cap-0.25/repeat-0,16
+Earlier reduced DDP pilot,Tara,12448,Reduced Llama DDP,CUDA / NCCL,0,1.0,backward,cuda_ms,blocking,10,application-fidelity-results/12448/cap-1/repeat-0,7
+Earlier reduced DDP pilot,Tara,12448,Reduced Llama DDP,CUDA / NCCL,0,1.0,backward,cuda_ms,callback,10,application-fidelity-results/12448/cap-1/repeat-0,7
+Earlier reduced DDP pilot,Tara,12448,Reduced Llama DDP,CUDA / NCCL,1,0.25,backward,cuda_ms,blocking,10,application-fidelity-results/12448/cap-0.25/repeat-1,16
+Earlier reduced DDP pilot,Tara,12448,Reduced Llama DDP,CUDA / NCCL,1,0.25,backward,cuda_ms,callback,10,application-fidelity-results/12448/cap-0.25/repeat-1,16
+Earlier reduced DDP pilot,Tara,12448,Reduced Llama DDP,CUDA / NCCL,1,1.0,backward,cuda_ms,blocking,10,application-fidelity-results/12448/cap-1/repeat-1,7
+Earlier reduced DDP pilot,Tara,12448,Reduced Llama DDP,CUDA / NCCL,1,1.0,backward,cuda_ms,callback,10,application-fidelity-results/12448/cap-1/repeat-1,7
+Earlier reduced DDP pilot,Tara,12448,Reduced Llama DDP,CUDA / NCCL,2,0.25,backward,cuda_ms,blocking,10,application-fidelity-results/12448/cap-0.25/repeat-2,16
+Earlier reduced DDP pilot,Tara,12448,Reduced Llama DDP,CUDA / NCCL,2,0.25,backward,cuda_ms,callback,10,application-fidelity-results/12448/cap-0.25/repeat-2,16
+Earlier reduced DDP pilot,Tara,12448,Reduced Llama DDP,CUDA / NCCL,2,1.0,backward,cuda_ms,blocking,10,application-fidelity-results/12448/cap-1/repeat-2,7
+Earlier reduced DDP pilot,Tara,12448,Reduced Llama DDP,CUDA / NCCL,2,1.0,backward,cuda_ms,callback,10,application-fidelity-results/12448/cap-1/repeat-2,7
+Published Tara,Tara,12453,Llama-3.1-8B TP,CUDA / NCCL,0,128-decode,decode,cuda_ms,blocking,6,application-fidelity-results/12453/repeat-0,64
+Published Tara,Tara,12453,Llama-3.1-8B TP,CUDA / NCCL,0,128-decode,decode,cuda_ms,functional,6,application-fidelity-results/12453/repeat-0,64
+Published Tara,Tara,12453,Llama-3.1-8B TP,CUDA / NCCL,0,128-prefill,prefill,cuda_ms,blocking,6,application-fidelity-results/12453/repeat-0,64
+Published Tara,Tara,12453,Llama-3.1-8B TP,CUDA / NCCL,0,128-prefill,prefill,cuda_ms,functional,6,application-fidelity-results/12453/repeat-0,64
+Published Tara,Tara,12453,Llama-3.1-8B TP,CUDA / NCCL,0,512-decode,decode,cuda_ms,blocking,6,application-fidelity-results/12453/repeat-0,64
+Published Tara,Tara,12453,Llama-3.1-8B TP,CUDA / NCCL,0,512-decode,decode,cuda_ms,functional,6,application-fidelity-results/12453/repeat-0,64
+Published Tara,Tara,12453,Llama-3.1-8B TP,CUDA / NCCL,0,512-prefill,prefill,cuda_ms,blocking,6,application-fidelity-results/12453/repeat-0,64
+Published Tara,Tara,12453,Llama-3.1-8B TP,CUDA / NCCL,0,512-prefill,prefill,cuda_ms,functional,6,application-fidelity-results/12453/repeat-0,64
+Published Tara,Tara,12453,Llama-3.1-8B TP,CUDA / NCCL,1,128-decode,decode,cuda_ms,blocking,6,application-fidelity-results/12453/repeat-1,64
+Published Tara,Tara,12453,Llama-3.1-8B TP,CUDA / NCCL,1,128-decode,decode,cuda_ms,functional,6,application-fidelity-results/12453/repeat-1,64
+Published Tara,Tara,12453,Llama-3.1-8B TP,CUDA / NCCL,1,128-prefill,prefill,cuda_ms,blocking,6,application-fidelity-results/12453/repeat-1,64
+Published Tara,Tara,12453,Llama-3.1-8B TP,CUDA / NCCL,1,128-prefill,prefill,cuda_ms,functional,6,application-fidelity-results/12453/repeat-1,64
+Published Tara,Tara,12453,Llama-3.1-8B TP,CUDA / NCCL,1,512-decode,decode,cuda_ms,blocking,6,application-fidelity-results/12453/repeat-1,64
+Published Tara,Tara,12453,Llama-3.1-8B TP,CUDA / NCCL,1,512-decode,decode,cuda_ms,functional,6,application-fidelity-results/12453/repeat-1,64
+Published Tara,Tara,12453,Llama-3.1-8B TP,CUDA / NCCL,1,512-prefill,prefill,cuda_ms,blocking,6,application-fidelity-results/12453/repeat-1,64
+Published Tara,Tara,12453,Llama-3.1-8B TP,CUDA / NCCL,1,512-prefill,prefill,cuda_ms,functional,6,application-fidelity-results/12453/repeat-1,64
+Published Tara,Tara,12453,Llama-3.1-8B TP,CUDA / NCCL,2,128-decode,decode,cuda_ms,blocking,6,application-fidelity-results/12453/repeat-2,64
+Published Tara,Tara,12453,Llama-3.1-8B TP,CUDA / NCCL,2,128-decode,decode,cuda_ms,functional,6,application-fidelity-results/12453/repeat-2,64
+Published Tara,Tara,12453,Llama-3.1-8B TP,CUDA / NCCL,2,128-prefill,prefill,cuda_ms,blocking,6,application-fidelity-results/12453/repeat-2,64
+Published Tara,Tara,12453,Llama-3.1-8B TP,CUDA / NCCL,2,128-prefill,prefill,cuda_ms,functional,6,application-fidelity-results/12453/repeat-2,64
+Published Tara,Tara,12453,Llama-3.1-8B TP,CUDA / NCCL,2,512-decode,decode,cuda_ms,blocking,6,application-fidelity-results/12453/repeat-2,64
+Published Tara,Tara,12453,Llama-3.1-8B TP,CUDA / NCCL,2,512-decode,decode,cuda_ms,functional,6,application-fidelity-results/12453/repeat-2,64
+Published Tara,Tara,12453,Llama-3.1-8B TP,CUDA / NCCL,2,512-prefill,prefill,cuda_ms,blocking,6,application-fidelity-results/12453/repeat-2,64
+Published Tara,Tara,12453,Llama-3.1-8B TP,CUDA / NCCL,2,512-prefill,prefill,cuda_ms,functional,6,application-fidelity-results/12453/repeat-2,64
+Published Tara,Tara,12454,Llama-3.1-8B TP,CUDA / NCCL,0,128-decode,decode,cuda_ms,blocking,6,application-fidelity-results/12454/repeat-0,64
+Published Tara,Tara,12454,Llama-3.1-8B TP,CUDA / NCCL,0,128-decode,decode,cuda_ms,functional,6,application-fidelity-results/12454/repeat-0,64
+Published Tara,Tara,12454,Llama-3.1-8B TP,CUDA / NCCL,0,128-prefill,prefill,cuda_ms,blocking,6,application-fidelity-results/12454/repeat-0,64
+Published Tara,Tara,12454,Llama-3.1-8B TP,CUDA / NCCL,0,128-prefill,prefill,cuda_ms,functional,6,application-fidelity-results/12454/repeat-0,64
+Published Tara,Tara,12454,Llama-3.1-8B TP,CUDA / NCCL,0,512-decode,decode,cuda_ms,blocking,6,application-fidelity-results/12454/repeat-0,64
+Published Tara,Tara,12454,Llama-3.1-8B TP,CUDA / NCCL,0,512-decode,decode,cuda_ms,functional,6,application-fidelity-results/12454/repeat-0,64
+Published Tara,Tara,12454,Llama-3.1-8B TP,CUDA / NCCL,0,512-prefill,prefill,cuda_ms,blocking,6,application-fidelity-results/12454/repeat-0,64
+Published Tara,Tara,12454,Llama-3.1-8B TP,CUDA / NCCL,0,512-prefill,prefill,cuda_ms,functional,6,application-fidelity-results/12454/repeat-0,64
+Published Tara,Tara,12454,Llama-3.1-8B TP,CUDA / NCCL,1,128-decode,decode,cuda_ms,blocking,6,application-fidelity-results/12454/repeat-1,64
+Published Tara,Tara,12454,Llama-3.1-8B TP,CUDA / NCCL,1,128-decode,decode,cuda_ms,functional,6,application-fidelity-results/12454/repeat-1,64
+Published Tara,Tara,12454,Llama-3.1-8B TP,CUDA / NCCL,1,128-prefill,prefill,cuda_ms,blocking,6,application-fidelity-results/12454/repeat-1,64
+Published Tara,Tara,12454,Llama-3.1-8B TP,CUDA / NCCL,1,128-prefill,prefill,cuda_ms,functional,6,application-fidelity-results/12454/repeat-1,64
+Published Tara,Tara,12454,Llama-3.1-8B TP,CUDA / NCCL,1,512-decode,decode,cuda_ms,blocking,6,application-fidelity-results/12454/repeat-1,64
+Published Tara,Tara,12454,Llama-3.1-8B TP,CUDA / NCCL,1,512-decode,decode,cuda_ms,functional,6,application-fidelity-results/12454/repeat-1,64
+Published Tara,Tara,12454,Llama-3.1-8B TP,CUDA / NCCL,1,512-prefill,prefill,cuda_ms,blocking,6,application-fidelity-results/12454/repeat-1,64
+Published Tara,Tara,12454,Llama-3.1-8B TP,CUDA / NCCL,1,512-prefill,prefill,cuda_ms,functional,6,application-fidelity-results/12454/repeat-1,64
+Published Tara,Tara,12454,Llama-3.1-8B TP,CUDA / NCCL,2,128-decode,decode,cuda_ms,blocking,6,application-fidelity-results/12454/repeat-2,64
+Published Tara,Tara,12454,Llama-3.1-8B TP,CUDA / NCCL,2,128-decode,decode,cuda_ms,functional,6,application-fidelity-results/12454/repeat-2,64
+Published Tara,Tara,12454,Llama-3.1-8B TP,CUDA / NCCL,2,128-prefill,prefill,cuda_ms,blocking,6,application-fidelity-results/12454/repeat-2,64
+Published Tara,Tara,12454,Llama-3.1-8B TP,CUDA / NCCL,2,128-prefill,prefill,cuda_ms,functional,6,application-fidelity-results/12454/repeat-2,64
+Published Tara,Tara,12454,Llama-3.1-8B TP,CUDA / NCCL,2,512-decode,decode,cuda_ms,blocking,6,application-fidelity-results/12454/repeat-2,64
+Published Tara,Tara,12454,Llama-3.1-8B TP,CUDA / NCCL,2,512-decode,decode,cuda_ms,functional,6,application-fidelity-results/12454/repeat-2,64
+Published Tara,Tara,12454,Llama-3.1-8B TP,CUDA / NCCL,2,512-prefill,prefill,cuda_ms,blocking,6,application-fidelity-results/12454/repeat-2,64
+Published Tara,Tara,12454,Llama-3.1-8B TP,CUDA / NCCL,2,512-prefill,prefill,cuda_ms,functional,6,application-fidelity-results/12454/repeat-2,64
+Published Tara,Tara,12455,Reduced Qwen3-MoE EP,CUDA / NCCL,0,native-gate-generic-EP,forward,cuda_ms,exact-splits,12,application-fidelity-results/12455/repeat0,10
+Published Tara,Tara,12455,Reduced Qwen3-MoE EP,CUDA / NCCL,1,native-gate-generic-EP,forward,cuda_ms,exact-splits,12,application-fidelity-results/12455/repeat1,10
+Published Tara,Tara,12455,Reduced Qwen3-MoE EP,CUDA / NCCL,2,native-gate-generic-EP,forward,cuda_ms,exact-splits,12,application-fidelity-results/12455/repeat2,10
+Published Tara,Tara,12456,Reduced Qwen3-MoE EP,CUDA / NCCL,0,native-gate-generic-EP,forward,cuda_ms,exact-splits,12,application-fidelity-results/12456/repeat0,10
+Published Tara,Tara,12456,Reduced Qwen3-MoE EP,CUDA / NCCL,1,native-gate-generic-EP,forward,cuda_ms,exact-splits,12,application-fidelity-results/12456/repeat1,10
+Published Tara,Tara,12456,Reduced Qwen3-MoE EP,CUDA / NCCL,2,native-gate-generic-EP,forward,cuda_ms,exact-splits,12,application-fidelity-results/12456/repeat2,10
+Published Tara,Tara,12459,Llama-3.1-8B KV,CUDA / NCCL,0,context-128,cache handoff,cuda_ms,exact-one-way,6,application-fidelity-results/12459/repeat-0,64
+Published Tara,Tara,12459,Llama-3.1-8B KV,CUDA / NCCL,0,context-512,cache handoff,cuda_ms,exact-one-way,6,application-fidelity-results/12459/repeat-0,64
+Published Tara,Tara,12459,Llama-3.1-8B KV,CUDA / NCCL,1,context-128,cache handoff,cuda_ms,exact-one-way,6,application-fidelity-results/12459/repeat-1,64
+Published Tara,Tara,12459,Llama-3.1-8B KV,CUDA / NCCL,1,context-512,cache handoff,cuda_ms,exact-one-way,6,application-fidelity-results/12459/repeat-1,64
+Published Tara,Tara,12459,Llama-3.1-8B KV,CUDA / NCCL,2,context-128,cache handoff,cuda_ms,exact-one-way,6,application-fidelity-results/12459/repeat-2,64
+Published Tara,Tara,12459,Llama-3.1-8B KV,CUDA / NCCL,2,context-512,cache handoff,cuda_ms,exact-one-way,6,application-fidelity-results/12459/repeat-2,64
+Published Tara,Tara,12460,Llama-3.1-8B KV,CUDA / NCCL,0,context-128,cache handoff,cuda_ms,exact-one-way,6,application-fidelity-results/12460/repeat-0,64
+Published Tara,Tara,12460,Llama-3.1-8B KV,CUDA / NCCL,0,context-512,cache handoff,cuda_ms,exact-one-way,6,application-fidelity-results/12460/repeat-0,64
+Published Tara,Tara,12460,Llama-3.1-8B KV,CUDA / NCCL,1,context-128,cache handoff,cuda_ms,exact-one-way,6,application-fidelity-results/12460/repeat-1,64
+Published Tara,Tara,12460,Llama-3.1-8B KV,CUDA / NCCL,1,context-512,cache handoff,cuda_ms,exact-one-way,6,application-fidelity-results/12460/repeat-1,64
+Published Tara,Tara,12460,Llama-3.1-8B KV,CUDA / NCCL,2,context-128,cache handoff,cuda_ms,exact-one-way,6,application-fidelity-results/12460/repeat-2,64
+Published Tara,Tara,12460,Llama-3.1-8B KV,CUDA / NCCL,2,context-512,cache handoff,cuda_ms,exact-one-way,6,application-fidelity-results/12460/repeat-2,64
+Published Tara,Tara,12461,Llama-3.1-8B DDP,CUDA / NCCL,0,cap-100.0,backward,cuda_ms,blocking,10,application-fidelity-results/12461/cap-100/repeat-0,98
+Published Tara,Tara,12461,Llama-3.1-8B DDP,CUDA / NCCL,0,cap-100.0,backward,cuda_ms,callback,10,application-fidelity-results/12461/cap-100/repeat-0,98
+Published Tara,Tara,12461,Llama-3.1-8B DDP,CUDA / NCCL,0,cap-25.0,backward,cuda_ms,blocking,10,application-fidelity-results/12461/cap-25/repeat-0,162
+Published Tara,Tara,12461,Llama-3.1-8B DDP,CUDA / NCCL,0,cap-25.0,backward,cuda_ms,callback,10,application-fidelity-results/12461/cap-25/repeat-0,162
+Published Tara,Tara,12461,Llama-3.1-8B DDP,CUDA / NCCL,1,cap-100.0,backward,cuda_ms,blocking,10,application-fidelity-results/12461/cap-100/repeat-1,98
+Published Tara,Tara,12461,Llama-3.1-8B DDP,CUDA / NCCL,1,cap-100.0,backward,cuda_ms,callback,10,application-fidelity-results/12461/cap-100/repeat-1,98
+Published Tara,Tara,12461,Llama-3.1-8B DDP,CUDA / NCCL,1,cap-25.0,backward,cuda_ms,blocking,10,application-fidelity-results/12461/cap-25/repeat-1,162
+Published Tara,Tara,12461,Llama-3.1-8B DDP,CUDA / NCCL,1,cap-25.0,backward,cuda_ms,callback,10,application-fidelity-results/12461/cap-25/repeat-1,162
+Published Tara,Tara,12462,Llama-3.1-8B DDP,CUDA / NCCL,0,cap-100.0,backward,cuda_ms,blocking,10,application-fidelity-results/12462/cap-100/repeat-0,98
+Published Tara,Tara,12462,Llama-3.1-8B DDP,CUDA / NCCL,0,cap-100.0,backward,cuda_ms,callback,10,application-fidelity-results/12462/cap-100/repeat-0,98
+Published Tara,Tara,12462,Llama-3.1-8B DDP,CUDA / NCCL,0,cap-25.0,backward,cuda_ms,blocking,10,application-fidelity-results/12462/cap-25/repeat-0,162
+Published Tara,Tara,12462,Llama-3.1-8B DDP,CUDA / NCCL,0,cap-25.0,backward,cuda_ms,callback,10,application-fidelity-results/12462/cap-25/repeat-0,162
+Published Tara,Tara,12462,Llama-3.1-8B DDP,CUDA / NCCL,1,cap-100.0,backward,cuda_ms,blocking,10,application-fidelity-results/12462/cap-100/repeat-1,98
+Published Tara,Tara,12462,Llama-3.1-8B DDP,CUDA / NCCL,1,cap-100.0,backward,cuda_ms,callback,10,application-fidelity-results/12462/cap-100/repeat-1,98
+Published Tara,Tara,12462,Llama-3.1-8B DDP,CUDA / NCCL,1,cap-25.0,backward,cuda_ms,blocking,10,application-fidelity-results/12462/cap-25/repeat-1,162
+Published Tara,Tara,12462,Llama-3.1-8B DDP,CUDA / NCCL,1,cap-25.0,backward,cuda_ms,callback,10,application-fidelity-results/12462/cap-25/repeat-1,162
+Tara MoE guard,Tara,12463,Reduced Qwen3-MoE EP,CUDA / NCCL,0,forward,forward,cuda_ms,aicomm_exact_extension/direct,18,application-fidelity-results/12463/repeat0,10
+Tara MoE guard,Tara,12463,Reduced Qwen3-MoE EP,CUDA / NCCL,0,forward,forward,cuda_ms,aicomm_exact_extension/guarded_direct,18,application-fidelity-results/12463/repeat0,10
+Tara MoE guard,Tara,12463,Reduced Qwen3-MoE EP,CUDA / NCCL,0,forward,forward,cuda_ms,guarded_direct/direct,18,application-fidelity-results/12463/repeat0,10
+Tara MoE guard,Tara,12463,Reduced Qwen3-MoE EP,CUDA / NCCL,1,forward,forward,cuda_ms,aicomm_exact_extension/direct,18,application-fidelity-results/12463/repeat1,10
+Tara MoE guard,Tara,12463,Reduced Qwen3-MoE EP,CUDA / NCCL,1,forward,forward,cuda_ms,aicomm_exact_extension/guarded_direct,18,application-fidelity-results/12463/repeat1,10
+Tara MoE guard,Tara,12463,Reduced Qwen3-MoE EP,CUDA / NCCL,1,forward,forward,cuda_ms,guarded_direct/direct,18,application-fidelity-results/12463/repeat1,10
+Tara MoE guard,Tara,12463,Reduced Qwen3-MoE EP,CUDA / NCCL,2,forward,forward,cuda_ms,aicomm_exact_extension/direct,18,application-fidelity-results/12463/repeat2,10
+Tara MoE guard,Tara,12463,Reduced Qwen3-MoE EP,CUDA / NCCL,2,forward,forward,cuda_ms,aicomm_exact_extension/guarded_direct,18,application-fidelity-results/12463/repeat2,10
+Tara MoE guard,Tara,12463,Reduced Qwen3-MoE EP,CUDA / NCCL,2,forward,forward,cuda_ms,guarded_direct/direct,18,application-fidelity-results/12463/repeat2,10
+Tara MoE guard,Tara,12464,Reduced Qwen3-MoE EP,CUDA / NCCL,0,forward,forward,cuda_ms,aicomm_exact_extension/direct,18,application-fidelity-results/12464/repeat0,10
+Tara MoE guard,Tara,12464,Reduced Qwen3-MoE EP,CUDA / NCCL,0,forward,forward,cuda_ms,aicomm_exact_extension/guarded_direct,18,application-fidelity-results/12464/repeat0,10
+Tara MoE guard,Tara,12464,Reduced Qwen3-MoE EP,CUDA / NCCL,0,forward,forward,cuda_ms,guarded_direct/direct,18,application-fidelity-results/12464/repeat0,10
+Tara MoE guard,Tara,12464,Reduced Qwen3-MoE EP,CUDA / NCCL,1,forward,forward,cuda_ms,aicomm_exact_extension/direct,18,application-fidelity-results/12464/repeat1,10
+Tara MoE guard,Tara,12464,Reduced Qwen3-MoE EP,CUDA / NCCL,1,forward,forward,cuda_ms,aicomm_exact_extension/guarded_direct,18,application-fidelity-results/12464/repeat1,10
+Tara MoE guard,Tara,12464,Reduced Qwen3-MoE EP,CUDA / NCCL,1,forward,forward,cuda_ms,guarded_direct/direct,18,application-fidelity-results/12464/repeat1,10
+Tara MoE guard,Tara,12464,Reduced Qwen3-MoE EP,CUDA / NCCL,2,forward,forward,cuda_ms,aicomm_exact_extension/direct,18,application-fidelity-results/12464/repeat2,10
+Tara MoE guard,Tara,12464,Reduced Qwen3-MoE EP,CUDA / NCCL,2,forward,forward,cuda_ms,aicomm_exact_extension/guarded_direct,18,application-fidelity-results/12464/repeat2,10
+Tara MoE guard,Tara,12464,Reduced Qwen3-MoE EP,CUDA / NCCL,2,forward,forward,cuda_ms,guarded_direct/direct,18,application-fidelity-results/12464/repeat2,10
+Published Tara,Tara,12465,Reduced Llama DDP,CPU / Gloo,0,cap-0.25,backward,host_ms,blocking-host,20,application-fidelity-results/12465/cap0.25-repeat0,16
+Published Tara,Tara,12465,Reduced Llama DDP,CPU / Gloo,0,cap-1,backward,host_ms,blocking-host,20,application-fidelity-results/12465/cap1-repeat0,7
+Published Tara,Tara,12465,Reduced Llama DDP,CPU / Gloo,1,cap-0.25,backward,host_ms,blocking-host,20,application-fidelity-results/12465/cap0.25-repeat1,16
+Published Tara,Tara,12465,Reduced Llama DDP,CPU / Gloo,1,cap-1,backward,host_ms,blocking-host,20,application-fidelity-results/12465/cap1-repeat1,7
+Published Tara,Tara,12466,Reduced Llama DDP,CPU / Gloo,0,cap-0.25,backward,host_ms,blocking-host,20,application-fidelity-results/12466/cap0.25-repeat0,16
+Published Tara,Tara,12466,Reduced Llama DDP,CPU / Gloo,0,cap-1,backward,host_ms,blocking-host,20,application-fidelity-results/12466/cap1-repeat0,7
+Published Tara,Tara,12466,Reduced Llama DDP,CPU / Gloo,1,cap-0.25,backward,host_ms,blocking-host,20,application-fidelity-results/12466/cap0.25-repeat1,16
+Published Tara,Tara,12466,Reduced Llama DDP,CPU / Gloo,1,cap-1,backward,host_ms,blocking-host,20,application-fidelity-results/12466/cap1-repeat1,7
+Retained-layout diagnostic,Tara,12479,Llama-3.1-8B TP,CUDA / NCCL,0,128-decode,decode,cuda_operation_ms,blocking,20,application-fidelity-results/12479/repeat-0,64
+Retained-layout diagnostic,Tara,12479,Llama-3.1-8B TP,CUDA / NCCL,0,128-decode,decode,cuda_operation_ms,functional,20,application-fidelity-results/12479/repeat-0,64
+Retained-layout diagnostic,Tara,12479,Llama-3.1-8B TP,CUDA / NCCL,0,128-decode,decode,host_operation_ms,blocking,20,application-fidelity-results/12479/repeat-0,64
+Retained-layout diagnostic,Tara,12479,Llama-3.1-8B TP,CUDA / NCCL,0,128-decode,decode,host_operation_ms,functional,20,application-fidelity-results/12479/repeat-0,64
+Retained-layout diagnostic,Tara,12479,Llama-3.1-8B TP,CUDA / NCCL,0,128-prefill,prefill,cuda_operation_ms,blocking,20,application-fidelity-results/12479/repeat-0,64
+Retained-layout diagnostic,Tara,12479,Llama-3.1-8B TP,CUDA / NCCL,0,128-prefill,prefill,cuda_operation_ms,functional,20,application-fidelity-results/12479/repeat-0,64
+Retained-layout diagnostic,Tara,12479,Llama-3.1-8B TP,CUDA / NCCL,0,128-prefill,prefill,host_operation_ms,blocking,20,application-fidelity-results/12479/repeat-0,64
+Retained-layout diagnostic,Tara,12479,Llama-3.1-8B TP,CUDA / NCCL,0,128-prefill,prefill,host_operation_ms,functional,20,application-fidelity-results/12479/repeat-0,64
+Retained-layout diagnostic,Tara,12479,Llama-3.1-8B TP,CUDA / NCCL,0,512-decode,decode,cuda_operation_ms,blocking,20,application-fidelity-results/12479/repeat-0,64
+Retained-layout diagnostic,Tara,12479,Llama-3.1-8B TP,CUDA / NCCL,0,512-decode,decode,cuda_operation_ms,functional,20,application-fidelity-results/12479/repeat-0,64
+Retained-layout diagnostic,Tara,12479,Llama-3.1-8B TP,CUDA / NCCL,0,512-decode,decode,host_operation_ms,blocking,20,application-fidelity-results/12479/repeat-0,64
+Retained-layout diagnostic,Tara,12479,Llama-3.1-8B TP,CUDA / NCCL,0,512-decode,decode,host_operation_ms,functional,20,application-fidelity-results/12479/repeat-0,64
+Retained-layout diagnostic,Tara,12479,Llama-3.1-8B TP,CUDA / NCCL,0,512-prefill,prefill,cuda_operation_ms,blocking,20,application-fidelity-results/12479/repeat-0,64
+Retained-layout diagnostic,Tara,12479,Llama-3.1-8B TP,CUDA / NCCL,0,512-prefill,prefill,cuda_operation_ms,functional,20,application-fidelity-results/12479/repeat-0,64
+Retained-layout diagnostic,Tara,12479,Llama-3.1-8B TP,CUDA / NCCL,0,512-prefill,prefill,host_operation_ms,blocking,20,application-fidelity-results/12479/repeat-0,64
+Retained-layout diagnostic,Tara,12479,Llama-3.1-8B TP,CUDA / NCCL,0,512-prefill,prefill,host_operation_ms,functional,20,application-fidelity-results/12479/repeat-0,64
+Retained-layout diagnostic,Tara,12479,Llama-3.1-8B TP,CUDA / NCCL,1,128-decode,decode,cuda_operation_ms,blocking,20,application-fidelity-results/12479/repeat-1,64
+Retained-layout diagnostic,Tara,12479,Llama-3.1-8B TP,CUDA / NCCL,1,128-decode,decode,cuda_operation_ms,functional,20,application-fidelity-results/12479/repeat-1,64
+Retained-layout diagnostic,Tara,12479,Llama-3.1-8B TP,CUDA / NCCL,1,128-decode,decode,host_operation_ms,blocking,20,application-fidelity-results/12479/repeat-1,64
+Retained-layout diagnostic,Tara,12479,Llama-3.1-8B TP,CUDA / NCCL,1,128-decode,decode,host_operation_ms,functional,20,application-fidelity-results/12479/repeat-1,64
+Retained-layout diagnostic,Tara,12479,Llama-3.1-8B TP,CUDA / NCCL,1,128-prefill,prefill,cuda_operation_ms,blocking,20,application-fidelity-results/12479/repeat-1,64
+Retained-layout diagnostic,Tara,12479,Llama-3.1-8B TP,CUDA / NCCL,1,128-prefill,prefill,cuda_operation_ms,functional,20,application-fidelity-results/12479/repeat-1,64
+Retained-layout diagnostic,Tara,12479,Llama-3.1-8B TP,CUDA / NCCL,1,128-prefill,prefill,host_operation_ms,blocking,20,application-fidelity-results/12479/repeat-1,64
+Retained-layout diagnostic,Tara,12479,Llama-3.1-8B TP,CUDA / NCCL,1,128-prefill,prefill,host_operation_ms,functional,20,application-fidelity-results/12479/repeat-1,64
+Retained-layout diagnostic,Tara,12479,Llama-3.1-8B TP,CUDA / NCCL,1,512-decode,decode,cuda_operation_ms,blocking,20,application-fidelity-results/12479/repeat-1,64
+Retained-layout diagnostic,Tara,12479,Llama-3.1-8B TP,CUDA / NCCL,1,512-decode,decode,cuda_operation_ms,functional,20,application-fidelity-results/12479/repeat-1,64
+Retained-layout diagnostic,Tara,12479,Llama-3.1-8B TP,CUDA / NCCL,1,512-decode,decode,host_operation_ms,blocking,20,application-fidelity-results/12479/repeat-1,64
+Retained-layout diagnostic,Tara,12479,Llama-3.1-8B TP,CUDA / NCCL,1,512-decode,decode,host_operation_ms,functional,20,application-fidelity-results/12479/repeat-1,64
+Retained-layout diagnostic,Tara,12479,Llama-3.1-8B TP,CUDA / NCCL,1,512-prefill,prefill,cuda_operation_ms,blocking,20,application-fidelity-results/12479/repeat-1,64
+Retained-layout diagnostic,Tara,12479,Llama-3.1-8B TP,CUDA / NCCL,1,512-prefill,prefill,cuda_operation_ms,functional,20,application-fidelity-results/12479/repeat-1,64
+Retained-layout diagnostic,Tara,12479,Llama-3.1-8B TP,CUDA / NCCL,1,512-prefill,prefill,host_operation_ms,blocking,20,application-fidelity-results/12479/repeat-1,64
+Retained-layout diagnostic,Tara,12479,Llama-3.1-8B TP,CUDA / NCCL,1,512-prefill,prefill,host_operation_ms,functional,20,application-fidelity-results/12479/repeat-1,64
+Retained-layout diagnostic,Tara,12479,Llama-3.1-8B TP,CUDA / NCCL,2,128-decode,decode,cuda_operation_ms,blocking,20,application-fidelity-results/12479/repeat-2,64
+Retained-layout diagnostic,Tara,12479,Llama-3.1-8B TP,CUDA / NCCL,2,128-decode,decode,cuda_operation_ms,functional,20,application-fidelity-results/12479/repeat-2,64
+Retained-layout diagnostic,Tara,12479,Llama-3.1-8B TP,CUDA / NCCL,2,128-decode,decode,host_operation_ms,blocking,20,application-fidelity-results/12479/repeat-2,64
+Retained-layout diagnostic,Tara,12479,Llama-3.1-8B TP,CUDA / NCCL,2,128-decode,decode,host_operation_ms,functional,20,application-fidelity-results/12479/repeat-2,64
+Retained-layout diagnostic,Tara,12479,Llama-3.1-8B TP,CUDA / NCCL,2,128-prefill,prefill,cuda_operation_ms,blocking,20,application-fidelity-results/12479/repeat-2,64
+Retained-layout diagnostic,Tara,12479,Llama-3.1-8B TP,CUDA / NCCL,2,128-prefill,prefill,cuda_operation_ms,functional,20,application-fidelity-results/12479/repeat-2,64
+Retained-layout diagnostic,Tara,12479,Llama-3.1-8B TP,CUDA / NCCL,2,128-prefill,prefill,host_operation_ms,blocking,20,application-fidelity-results/12479/repeat-2,64
+Retained-layout diagnostic,Tara,12479,Llama-3.1-8B TP,CUDA / NCCL,2,128-prefill,prefill,host_operation_ms,functional,20,application-fidelity-results/12479/repeat-2,64
+Retained-layout diagnostic,Tara,12479,Llama-3.1-8B TP,CUDA / NCCL,2,512-decode,decode,cuda_operation_ms,blocking,20,application-fidelity-results/12479/repeat-2,64
+Retained-layout diagnostic,Tara,12479,Llama-3.1-8B TP,CUDA / NCCL,2,512-decode,decode,cuda_operation_ms,functional,20,application-fidelity-results/12479/repeat-2,64
+Retained-layout diagnostic,Tara,12479,Llama-3.1-8B TP,CUDA / NCCL,2,512-decode,decode,host_operation_ms,blocking,20,application-fidelity-results/12479/repeat-2,64
+Retained-layout diagnostic,Tara,12479,Llama-3.1-8B TP,CUDA / NCCL,2,512-decode,decode,host_operation_ms,functional,20,application-fidelity-results/12479/repeat-2,64
+Retained-layout diagnostic,Tara,12479,Llama-3.1-8B TP,CUDA / NCCL,2,512-prefill,prefill,cuda_operation_ms,blocking,20,application-fidelity-results/12479/repeat-2,64
+Retained-layout diagnostic,Tara,12479,Llama-3.1-8B TP,CUDA / NCCL,2,512-prefill,prefill,cuda_operation_ms,functional,20,application-fidelity-results/12479/repeat-2,64
+Retained-layout diagnostic,Tara,12479,Llama-3.1-8B TP,CUDA / NCCL,2,512-prefill,prefill,host_operation_ms,blocking,20,application-fidelity-results/12479/repeat-2,64
+Retained-layout diagnostic,Tara,12479,Llama-3.1-8B TP,CUDA / NCCL,2,512-prefill,prefill,host_operation_ms,functional,20,application-fidelity-results/12479/repeat-2,64
+Retained-layout diagnostic,Tara,12480,Llama-3.1-8B TP,CUDA / NCCL,0,128-decode,decode,cuda_operation_ms,blocking,20,application-fidelity-results/12480/repeat-0,64
+Retained-layout diagnostic,Tara,12480,Llama-3.1-8B TP,CUDA / NCCL,0,128-decode,decode,cuda_operation_ms,functional,20,application-fidelity-results/12480/repeat-0,64
+Retained-layout diagnostic,Tara,12480,Llama-3.1-8B TP,CUDA / NCCL,0,128-decode,decode,host_operation_ms,blocking,20,application-fidelity-results/12480/repeat-0,64
+Retained-layout diagnostic,Tara,12480,Llama-3.1-8B TP,CUDA / NCCL,0,128-decode,decode,host_operation_ms,functional,20,application-fidelity-results/12480/repeat-0,64
+Retained-layout diagnostic,Tara,12480,Llama-3.1-8B TP,CUDA / NCCL,0,128-prefill,prefill,cuda_operation_ms,blocking,20,application-fidelity-results/12480/repeat-0,64
+Retained-layout diagnostic,Tara,12480,Llama-3.1-8B TP,CUDA / NCCL,0,128-prefill,prefill,cuda_operation_ms,functional,20,application-fidelity-results/12480/repeat-0,64
+Retained-layout diagnostic,Tara,12480,Llama-3.1-8B TP,CUDA / NCCL,0,128-prefill,prefill,host_operation_ms,blocking,20,application-fidelity-results/12480/repeat-0,64
+Retained-layout diagnostic,Tara,12480,Llama-3.1-8B TP,CUDA / NCCL,0,128-prefill,prefill,host_operation_ms,functional,20,application-fidelity-results/12480/repeat-0,64
+Retained-layout diagnostic,Tara,12480,Llama-3.1-8B TP,CUDA / NCCL,0,512-decode,decode,cuda_operation_ms,blocking,20,application-fidelity-results/12480/repeat-0,64
+Retained-layout diagnostic,Tara,12480,Llama-3.1-8B TP,CUDA / NCCL,0,512-decode,decode,cuda_operation_ms,functional,20,application-fidelity-results/12480/repeat-0,64
+Retained-layout diagnostic,Tara,12480,Llama-3.1-8B TP,CUDA / NCCL,0,512-decode,decode,host_operation_ms,blocking,20,application-fidelity-results/12480/repeat-0,64
+Retained-layout diagnostic,Tara,12480,Llama-3.1-8B TP,CUDA / NCCL,0,512-decode,decode,host_operation_ms,functional,20,application-fidelity-results/12480/repeat-0,64
+Retained-layout diagnostic,Tara,12480,Llama-3.1-8B TP,CUDA / NCCL,0,512-prefill,prefill,cuda_operation_ms,blocking,20,application-fidelity-results/12480/repeat-0,64
+Retained-layout diagnostic,Tara,12480,Llama-3.1-8B TP,CUDA / NCCL,0,512-prefill,prefill,cuda_operation_ms,functional,20,application-fidelity-results/12480/repeat-0,64
+Retained-layout diagnostic,Tara,12480,Llama-3.1-8B TP,CUDA / NCCL,0,512-prefill,prefill,host_operation_ms,blocking,20,application-fidelity-results/12480/repeat-0,64
+Retained-layout diagnostic,Tara,12480,Llama-3.1-8B TP,CUDA / NCCL,0,512-prefill,prefill,host_operation_ms,functional,20,application-fidelity-results/12480/repeat-0,64
+Retained-layout diagnostic,Tara,12480,Llama-3.1-8B TP,CUDA / NCCL,1,128-decode,decode,cuda_operation_ms,blocking,20,application-fidelity-results/12480/repeat-1,64
+Retained-layout diagnostic,Tara,12480,Llama-3.1-8B TP,CUDA / NCCL,1,128-decode,decode,cuda_operation_ms,functional,20,application-fidelity-results/12480/repeat-1,64
+Retained-layout diagnostic,Tara,12480,Llama-3.1-8B TP,CUDA / NCCL,1,128-decode,decode,host_operation_ms,blocking,20,application-fidelity-results/12480/repeat-1,64
+Retained-layout diagnostic,Tara,12480,Llama-3.1-8B TP,CUDA / NCCL,1,128-decode,decode,host_operation_ms,functional,20,application-fidelity-results/12480/repeat-1,64
+Retained-layout diagnostic,Tara,12480,Llama-3.1-8B TP,CUDA / NCCL,1,128-prefill,prefill,cuda_operation_ms,blocking,20,application-fidelity-results/12480/repeat-1,64
+Retained-layout diagnostic,Tara,12480,Llama-3.1-8B TP,CUDA / NCCL,1,128-prefill,prefill,cuda_operation_ms,functional,20,application-fidelity-results/12480/repeat-1,64
+Retained-layout diagnostic,Tara,12480,Llama-3.1-8B TP,CUDA / NCCL,1,128-prefill,prefill,host_operation_ms,blocking,20,application-fidelity-results/12480/repeat-1,64
+Retained-layout diagnostic,Tara,12480,Llama-3.1-8B TP,CUDA / NCCL,1,128-prefill,prefill,host_operation_ms,functional,20,application-fidelity-results/12480/repeat-1,64
+Retained-layout diagnostic,Tara,12480,Llama-3.1-8B TP,CUDA / NCCL,1,512-decode,decode,cuda_operation_ms,blocking,20,application-fidelity-results/12480/repeat-1,64
+Retained-layout diagnostic,Tara,12480,Llama-3.1-8B TP,CUDA / NCCL,1,512-decode,decode,cuda_operation_ms,functional,20,application-fidelity-results/12480/repeat-1,64
+Retained-layout diagnostic,Tara,12480,Llama-3.1-8B TP,CUDA / NCCL,1,512-decode,decode,host_operation_ms,blocking,20,application-fidelity-results/12480/repeat-1,64
+Retained-layout diagnostic,Tara,12480,Llama-3.1-8B TP,CUDA / NCCL,1,512-decode,decode,host_operation_ms,functional,20,application-fidelity-results/12480/repeat-1,64
+Retained-layout diagnostic,Tara,12480,Llama-3.1-8B TP,CUDA / NCCL,1,512-prefill,prefill,cuda_operation_ms,blocking,20,application-fidelity-results/12480/repeat-1,64
+Retained-layout diagnostic,Tara,12480,Llama-3.1-8B TP,CUDA / NCCL,1,512-prefill,prefill,cuda_operation_ms,functional,20,application-fidelity-results/12480/repeat-1,64
+Retained-layout diagnostic,Tara,12480,Llama-3.1-8B TP,CUDA / NCCL,1,512-prefill,prefill,host_operation_ms,blocking,20,application-fidelity-results/12480/repeat-1,64
+Retained-layout diagnostic,Tara,12480,Llama-3.1-8B TP,CUDA / NCCL,1,512-prefill,prefill,host_operation_ms,functional,20,application-fidelity-results/12480/repeat-1,64
+Retained-layout diagnostic,Tara,12480,Llama-3.1-8B TP,CUDA / NCCL,2,128-decode,decode,cuda_operation_ms,blocking,20,application-fidelity-results/12480/repeat-2,64
+Retained-layout diagnostic,Tara,12480,Llama-3.1-8B TP,CUDA / NCCL,2,128-decode,decode,cuda_operation_ms,functional,20,application-fidelity-results/12480/repeat-2,64
+Retained-layout diagnostic,Tara,12480,Llama-3.1-8B TP,CUDA / NCCL,2,128-decode,decode,host_operation_ms,blocking,20,application-fidelity-results/12480/repeat-2,64
+Retained-layout diagnostic,Tara,12480,Llama-3.1-8B TP,CUDA / NCCL,2,128-decode,decode,host_operation_ms,functional,20,application-fidelity-results/12480/repeat-2,64
+Retained-layout diagnostic,Tara,12480,Llama-3.1-8B TP,CUDA / NCCL,2,128-prefill,prefill,cuda_operation_ms,blocking,20,application-fidelity-results/12480/repeat-2,64
+Retained-layout diagnostic,Tara,12480,Llama-3.1-8B TP,CUDA / NCCL,2,128-prefill,prefill,cuda_operation_ms,functional,20,application-fidelity-results/12480/repeat-2,64
+Retained-layout diagnostic,Tara,12480,Llama-3.1-8B TP,CUDA / NCCL,2,128-prefill,prefill,host_operation_ms,blocking,20,application-fidelity-results/12480/repeat-2,64
+Retained-layout diagnostic,Tara,12480,Llama-3.1-8B TP,CUDA / NCCL,2,128-prefill,prefill,host_operation_ms,functional,20,application-fidelity-results/12480/repeat-2,64
+Retained-layout diagnostic,Tara,12480,Llama-3.1-8B TP,CUDA / NCCL,2,512-decode,decode,cuda_operation_ms,blocking,20,application-fidelity-results/12480/repeat-2,64
+Retained-layout diagnostic,Tara,12480,Llama-3.1-8B TP,CUDA / NCCL,2,512-decode,decode,cuda_operation_ms,functional,20,application-fidelity-results/12480/repeat-2,64
+Retained-layout diagnostic,Tara,12480,Llama-3.1-8B TP,CUDA / NCCL,2,512-decode,decode,host_operation_ms,blocking,20,application-fidelity-results/12480/repeat-2,64
+Retained-layout diagnostic,Tara,12480,Llama-3.1-8B TP,CUDA / NCCL,2,512-decode,decode,host_operation_ms,functional,20,application-fidelity-results/12480/repeat-2,64
+Retained-layout diagnostic,Tara,12480,Llama-3.1-8B TP,CUDA / NCCL,2,512-prefill,prefill,cuda_operation_ms,blocking,20,application-fidelity-results/12480/repeat-2,64
+Retained-layout diagnostic,Tara,12480,Llama-3.1-8B TP,CUDA / NCCL,2,512-prefill,prefill,cuda_operation_ms,functional,20,application-fidelity-results/12480/repeat-2,64
+Retained-layout diagnostic,Tara,12480,Llama-3.1-8B TP,CUDA / NCCL,2,512-prefill,prefill,host_operation_ms,blocking,20,application-fidelity-results/12480/repeat-2,64
+Retained-layout diagnostic,Tara,12480,Llama-3.1-8B TP,CUDA / NCCL,2,512-prefill,prefill,host_operation_ms,functional,20,application-fidelity-results/12480/repeat-2,64
+Retained-layout diagnostic,Tara,12481,Llama-3.1-8B DDP,CUDA / NCCL,0,100,backward,cuda_operation_ms,blocking,20,application-fidelity-results/12481/repeat-0,98
+Retained-layout diagnostic,Tara,12481,Llama-3.1-8B DDP,CUDA / NCCL,0,100,backward,cuda_operation_ms,callback,20,application-fidelity-results/12481/repeat-0,98
+Retained-layout diagnostic,Tara,12481,Llama-3.1-8B DDP,CUDA / NCCL,0,100,backward,host_operation_ms,blocking,20,application-fidelity-results/12481/repeat-0,98
+Retained-layout diagnostic,Tara,12481,Llama-3.1-8B DDP,CUDA / NCCL,0,100,backward,host_operation_ms,callback,20,application-fidelity-results/12481/repeat-0,98
+Retained-layout diagnostic,Tara,12481,Llama-3.1-8B DDP,CUDA / NCCL,0,25,backward,cuda_operation_ms,blocking,20,application-fidelity-results/12481/repeat-0,162
+Retained-layout diagnostic,Tara,12481,Llama-3.1-8B DDP,CUDA / NCCL,0,25,backward,cuda_operation_ms,callback,20,application-fidelity-results/12481/repeat-0,162
+Retained-layout diagnostic,Tara,12481,Llama-3.1-8B DDP,CUDA / NCCL,0,25,backward,host_operation_ms,blocking,20,application-fidelity-results/12481/repeat-0,162
+Retained-layout diagnostic,Tara,12481,Llama-3.1-8B DDP,CUDA / NCCL,0,25,backward,host_operation_ms,callback,20,application-fidelity-results/12481/repeat-0,162
+Retained-layout diagnostic,Tara,12481,Llama-3.1-8B DDP,CUDA / NCCL,1,100,backward,cuda_operation_ms,blocking,20,application-fidelity-results/12481/repeat-1,98
+Retained-layout diagnostic,Tara,12481,Llama-3.1-8B DDP,CUDA / NCCL,1,100,backward,cuda_operation_ms,callback,20,application-fidelity-results/12481/repeat-1,98
+Retained-layout diagnostic,Tara,12481,Llama-3.1-8B DDP,CUDA / NCCL,1,100,backward,host_operation_ms,blocking,20,application-fidelity-results/12481/repeat-1,98
+Retained-layout diagnostic,Tara,12481,Llama-3.1-8B DDP,CUDA / NCCL,1,100,backward,host_operation_ms,callback,20,application-fidelity-results/12481/repeat-1,98
+Retained-layout diagnostic,Tara,12481,Llama-3.1-8B DDP,CUDA / NCCL,1,25,backward,cuda_operation_ms,blocking,20,application-fidelity-results/12481/repeat-1,162
+Retained-layout diagnostic,Tara,12481,Llama-3.1-8B DDP,CUDA / NCCL,1,25,backward,cuda_operation_ms,callback,20,application-fidelity-results/12481/repeat-1,162
+Retained-layout diagnostic,Tara,12481,Llama-3.1-8B DDP,CUDA / NCCL,1,25,backward,host_operation_ms,blocking,20,application-fidelity-results/12481/repeat-1,162
+Retained-layout diagnostic,Tara,12481,Llama-3.1-8B DDP,CUDA / NCCL,1,25,backward,host_operation_ms,callback,20,application-fidelity-results/12481/repeat-1,162
+Retained-layout diagnostic,Tara,12481,Llama-3.1-8B DDP,CUDA / NCCL,2,100,backward,cuda_operation_ms,blocking,20,application-fidelity-results/12481/repeat-2,98
+Retained-layout diagnostic,Tara,12481,Llama-3.1-8B DDP,CUDA / NCCL,2,100,backward,cuda_operation_ms,callback,20,application-fidelity-results/12481/repeat-2,98
+Retained-layout diagnostic,Tara,12481,Llama-3.1-8B DDP,CUDA / NCCL,2,100,backward,host_operation_ms,blocking,20,application-fidelity-results/12481/repeat-2,98
+Retained-layout diagnostic,Tara,12481,Llama-3.1-8B DDP,CUDA / NCCL,2,100,backward,host_operation_ms,callback,20,application-fidelity-results/12481/repeat-2,98
+Retained-layout diagnostic,Tara,12481,Llama-3.1-8B DDP,CUDA / NCCL,2,25,backward,cuda_operation_ms,blocking,20,application-fidelity-results/12481/repeat-2,162
+Retained-layout diagnostic,Tara,12481,Llama-3.1-8B DDP,CUDA / NCCL,2,25,backward,cuda_operation_ms,callback,20,application-fidelity-results/12481/repeat-2,162
+Retained-layout diagnostic,Tara,12481,Llama-3.1-8B DDP,CUDA / NCCL,2,25,backward,host_operation_ms,blocking,20,application-fidelity-results/12481/repeat-2,162
+Retained-layout diagnostic,Tara,12481,Llama-3.1-8B DDP,CUDA / NCCL,2,25,backward,host_operation_ms,callback,20,application-fidelity-results/12481/repeat-2,162
+Retained-layout diagnostic,Tara,12482,Llama-3.1-8B DDP,CUDA / NCCL,0,100,backward,cuda_operation_ms,blocking,20,application-fidelity-results/12482/repeat-0,98
+Retained-layout diagnostic,Tara,12482,Llama-3.1-8B DDP,CUDA / NCCL,0,100,backward,cuda_operation_ms,callback,20,application-fidelity-results/12482/repeat-0,98
+Retained-layout diagnostic,Tara,12482,Llama-3.1-8B DDP,CUDA / NCCL,0,100,backward,host_operation_ms,blocking,20,application-fidelity-results/12482/repeat-0,98
+Retained-layout diagnostic,Tara,12482,Llama-3.1-8B DDP,CUDA / NCCL,0,100,backward,host_operation_ms,callback,20,application-fidelity-results/12482/repeat-0,98
+Retained-layout diagnostic,Tara,12482,Llama-3.1-8B DDP,CUDA / NCCL,0,25,backward,cuda_operation_ms,blocking,20,application-fidelity-results/12482/repeat-0,162
+Retained-layout diagnostic,Tara,12482,Llama-3.1-8B DDP,CUDA / NCCL,0,25,backward,cuda_operation_ms,callback,20,application-fidelity-results/12482/repeat-0,162
+Retained-layout diagnostic,Tara,12482,Llama-3.1-8B DDP,CUDA / NCCL,0,25,backward,host_operation_ms,blocking,20,application-fidelity-results/12482/repeat-0,162
+Retained-layout diagnostic,Tara,12482,Llama-3.1-8B DDP,CUDA / NCCL,0,25,backward,host_operation_ms,callback,20,application-fidelity-results/12482/repeat-0,162
+Retained-layout diagnostic,Tara,12482,Llama-3.1-8B DDP,CUDA / NCCL,1,100,backward,cuda_operation_ms,blocking,20,application-fidelity-results/12482/repeat-1,98
+Retained-layout diagnostic,Tara,12482,Llama-3.1-8B DDP,CUDA / NCCL,1,100,backward,cuda_operation_ms,callback,20,application-fidelity-results/12482/repeat-1,98
+Retained-layout diagnostic,Tara,12482,Llama-3.1-8B DDP,CUDA / NCCL,1,100,backward,host_operation_ms,blocking,20,application-fidelity-results/12482/repeat-1,98
+Retained-layout diagnostic,Tara,12482,Llama-3.1-8B DDP,CUDA / NCCL,1,100,backward,host_operation_ms,callback,20,application-fidelity-results/12482/repeat-1,98
+Retained-layout diagnostic,Tara,12482,Llama-3.1-8B DDP,CUDA / NCCL,1,25,backward,cuda_operation_ms,blocking,20,application-fidelity-results/12482/repeat-1,162
+Retained-layout diagnostic,Tara,12482,Llama-3.1-8B DDP,CUDA / NCCL,1,25,backward,cuda_operation_ms,callback,20,application-fidelity-results/12482/repeat-1,162
+Retained-layout diagnostic,Tara,12482,Llama-3.1-8B DDP,CUDA / NCCL,1,25,backward,host_operation_ms,blocking,20,application-fidelity-results/12482/repeat-1,162
+Retained-layout diagnostic,Tara,12482,Llama-3.1-8B DDP,CUDA / NCCL,1,25,backward,host_operation_ms,callback,20,application-fidelity-results/12482/repeat-1,162
+Retained-layout diagnostic,Tara,12482,Llama-3.1-8B DDP,CUDA / NCCL,2,100,backward,cuda_operation_ms,blocking,20,application-fidelity-results/12482/repeat-2,98
+Retained-layout diagnostic,Tara,12482,Llama-3.1-8B DDP,CUDA / NCCL,2,100,backward,cuda_operation_ms,callback,20,application-fidelity-results/12482/repeat-2,98
+Retained-layout diagnostic,Tara,12482,Llama-3.1-8B DDP,CUDA / NCCL,2,100,backward,host_operation_ms,blocking,20,application-fidelity-results/12482/repeat-2,98
+Retained-layout diagnostic,Tara,12482,Llama-3.1-8B DDP,CUDA / NCCL,2,100,backward,host_operation_ms,callback,20,application-fidelity-results/12482/repeat-2,98
+Retained-layout diagnostic,Tara,12482,Llama-3.1-8B DDP,CUDA / NCCL,2,25,backward,cuda_operation_ms,blocking,20,application-fidelity-results/12482/repeat-2,162
+Retained-layout diagnostic,Tara,12482,Llama-3.1-8B DDP,CUDA / NCCL,2,25,backward,cuda_operation_ms,callback,20,application-fidelity-results/12482/repeat-2,162
+Retained-layout diagnostic,Tara,12482,Llama-3.1-8B DDP,CUDA / NCCL,2,25,backward,host_operation_ms,blocking,20,application-fidelity-results/12482/repeat-2,162
+Retained-layout diagnostic,Tara,12482,Llama-3.1-8B DDP,CUDA / NCCL,2,25,backward,host_operation_ms,callback,20,application-fidelity-results/12482/repeat-2,162
+Targeted Tara rerun,Tara,12726,Llama-3.1-8B TP,CUDA / NCCL,0,128-decode,decode,cuda_ms,blocking,6,aicomm-aurora-20261218/tara/12726/repeat-0,64
+Targeted Tara rerun,Tara,12726,Llama-3.1-8B TP,CUDA / NCCL,0,128-decode,decode,cuda_ms,functional,6,aicomm-aurora-20261218/tara/12726/repeat-0,64
+Targeted Tara rerun,Tara,12726,Llama-3.1-8B TP,CUDA / NCCL,0,128-prefill,prefill,cuda_ms,blocking,6,aicomm-aurora-20261218/tara/12726/repeat-0,64
+Targeted Tara rerun,Tara,12726,Llama-3.1-8B TP,CUDA / NCCL,0,128-prefill,prefill,cuda_ms,functional,6,aicomm-aurora-20261218/tara/12726/repeat-0,64
+Targeted Tara rerun,Tara,12726,Llama-3.1-8B TP,CUDA / NCCL,0,512-decode,decode,cuda_ms,blocking,6,aicomm-aurora-20261218/tara/12726/repeat-0,64
+Targeted Tara rerun,Tara,12726,Llama-3.1-8B TP,CUDA / NCCL,0,512-decode,decode,cuda_ms,functional,6,aicomm-aurora-20261218/tara/12726/repeat-0,64
+Targeted Tara rerun,Tara,12726,Llama-3.1-8B TP,CUDA / NCCL,0,512-prefill,prefill,cuda_ms,blocking,6,aicomm-aurora-20261218/tara/12726/repeat-0,64
+Targeted Tara rerun,Tara,12726,Llama-3.1-8B TP,CUDA / NCCL,0,512-prefill,prefill,cuda_ms,functional,6,aicomm-aurora-20261218/tara/12726/repeat-0,64
+Targeted Tara rerun,Tara,12726,Llama-3.1-8B TP,CUDA / NCCL,1,128-decode,decode,cuda_ms,blocking,6,aicomm-aurora-20261218/tara/12726/repeat-1,64
+Targeted Tara rerun,Tara,12726,Llama-3.1-8B TP,CUDA / NCCL,1,128-decode,decode,cuda_ms,functional,6,aicomm-aurora-20261218/tara/12726/repeat-1,64
+Targeted Tara rerun,Tara,12726,Llama-3.1-8B TP,CUDA / NCCL,1,128-prefill,prefill,cuda_ms,blocking,6,aicomm-aurora-20261218/tara/12726/repeat-1,64
+Targeted Tara rerun,Tara,12726,Llama-3.1-8B TP,CUDA / NCCL,1,128-prefill,prefill,cuda_ms,functional,6,aicomm-aurora-20261218/tara/12726/repeat-1,64
+Targeted Tara rerun,Tara,12726,Llama-3.1-8B TP,CUDA / NCCL,1,512-decode,decode,cuda_ms,blocking,6,aicomm-aurora-20261218/tara/12726/repeat-1,64
+Targeted Tara rerun,Tara,12726,Llama-3.1-8B TP,CUDA / NCCL,1,512-decode,decode,cuda_ms,functional,6,aicomm-aurora-20261218/tara/12726/repeat-1,64
+Targeted Tara rerun,Tara,12726,Llama-3.1-8B TP,CUDA / NCCL,1,512-prefill,prefill,cuda_ms,blocking,6,aicomm-aurora-20261218/tara/12726/repeat-1,64
+Targeted Tara rerun,Tara,12726,Llama-3.1-8B TP,CUDA / NCCL,1,512-prefill,prefill,cuda_ms,functional,6,aicomm-aurora-20261218/tara/12726/repeat-1,64
+Targeted Tara rerun,Tara,12726,Llama-3.1-8B TP,CUDA / NCCL,2,128-decode,decode,cuda_ms,blocking,6,aicomm-aurora-20261218/tara/12726/repeat-2,64
+Targeted Tara rerun,Tara,12726,Llama-3.1-8B TP,CUDA / NCCL,2,128-decode,decode,cuda_ms,functional,6,aicomm-aurora-20261218/tara/12726/repeat-2,64
+Targeted Tara rerun,Tara,12726,Llama-3.1-8B TP,CUDA / NCCL,2,128-prefill,prefill,cuda_ms,blocking,6,aicomm-aurora-20261218/tara/12726/repeat-2,64
+Targeted Tara rerun,Tara,12726,Llama-3.1-8B TP,CUDA / NCCL,2,128-prefill,prefill,cuda_ms,functional,6,aicomm-aurora-20261218/tara/12726/repeat-2,64
+Targeted Tara rerun,Tara,12726,Llama-3.1-8B TP,CUDA / NCCL,2,512-decode,decode,cuda_ms,blocking,6,aicomm-aurora-20261218/tara/12726/repeat-2,64
+Targeted Tara rerun,Tara,12726,Llama-3.1-8B TP,CUDA / NCCL,2,512-decode,decode,cuda_ms,functional,6,aicomm-aurora-20261218/tara/12726/repeat-2,64
+Targeted Tara rerun,Tara,12726,Llama-3.1-8B TP,CUDA / NCCL,2,512-prefill,prefill,cuda_ms,blocking,6,aicomm-aurora-20261218/tara/12726/repeat-2,64
+Targeted Tara rerun,Tara,12726,Llama-3.1-8B TP,CUDA / NCCL,2,512-prefill,prefill,cuda_ms,functional,6,aicomm-aurora-20261218/tara/12726/repeat-2,64

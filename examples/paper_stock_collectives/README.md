@@ -1,6 +1,29 @@
-# Four-rank stock AIComm controls for the paper
+# Paper experiments: native references, registry extensions and stock controls
 
-These are two independent, single-node `aicomm` invocations. They need a wheel with stock `collective.payload.peer_splits` support, not a custom collective, paper driver, model or checkpoint.
+**Start with [runs.csv](runs.csv)** for the ordered figure/table → operation → site/job → driver map. Its 83 rows span 72 distinct scheduler IDs, including failed prerequisites, earlier supporting experiments and post-paper controls; a row is not an independent timing sample. Figures 1–2 and Tables I–III describe design/capability rather than an allocation. For commands, required inputs and limits by family see [DRIVERS.md](DRIVERS.md).
+
+**Source edition:** *From Gradient Buckets to Cache Transfers: Characterizing AI Application Communication with AIComm*, December 19 review package `20261219T002537Z-72d46b`. The reviewed `manuscript.pdf` and `aicomm-decision-source.zip` are identified by full SHA-256 in [bundles.csv](bundles.csv). The [manuscript text](evidence/paper-text/manuscript.tex) and all 17 included TeX fragments are supplied verbatim, including [the capability appendix](evidence/paper-text/features/features.tex), [call map](evidence/paper-text/features/call-map.tex), and typeset table bodies; this is a reading copy, not a complete LaTeX build tree. This is the Frontier-inclusive decision/confirmation edition, not the earlier operation-first manuscript. The earlier [`../13_for_paper/`](../13_for_paper/) directory is a scaling/algorithm YAML suite (sections A–F), **not** the application experiment suite here. The current paper's capability appendix inventories 19 of its config files / 210 ordered task entries at revision `59b1650efafd81183d22aae207206b51e37e5a74`; these are configuration definitions, not 210 native application measurements.
+
+| Offline index | What it contains |
+|---|---|
+| [paper-tables.csv](paper-tables.csv) | Every CSV member of the reviewed paper source: 47, including feature appendix, rank, descriptor, routing and aligned-sample tables. `local_copy` is always present. Large tables use gzip; row counts, original byte lengths and **uncompressed** SHA-256 are recorded. |
+| [companion-tables.csv](companion-tables.csv) | 47 additional placement, TP and DDP confirmation tables, including attempts, rank mappings, per-position pairs, token timing and numerical gates, matched to their original decision/follow-up bundles. |
+| [operation-atlas-runs.csv](operation-atlas-runs.csv) | 358 distinct campaign/job/repeat/config/phase/clock/path strata covering 22,276 operation-position contrasts. Source-rank labels refer to the historical companion, not local paths. |
+| [aurora-sublaunches.csv](aurora-sublaunches.csv), [nixl-sources.csv](nixl-sources.csv) | Per-arm recorded exits; job-specific native source identities. No failed timing row is replaced by a surrogate. |
+| [sources.csv](sources.csv), [stock-proof.csv](stock-proof.csv) | File-to-source and original/portable hashes; separate post-paper wheel and result digests for two verified CLI controls per job. |
+
+```bash
+python3 verify.py                                    # no network, scheduler, PyTorch or model needed
+python3 verify.py --paper-zip /path/to/aicomm-decision-source.zip  # optional byte-for-byte coverage check
+python3 verify.py --table evidence/cases/moekv/moe-splits.csv > /tmp/splits.csv
+bash application-runs.sh heldout Frontier             # print only
+```
+
+To generate **ordered stock shape controls** (not the paper's extension timings), use `python3 routing-config.py heldout Frontier 6200009 0 exact > route.yaml`. Other accepted combinations are selected by recorded site, job, repeat and `exact`/`uniform`; `primary` supports exact only. Ten tasks follow the measured order count/dispatch/weight/ID/combine twice, with recorded dtypes, row widths and split matrices. Launch inside a suitable allocation from the config directory: `mpiexec -n 4 aicomm_benchmark --config-path="$PWD" --config-name=route` (use the site's rank mapping). The synthetic tagged tensors do not preserve native values or overlap. For a CPU-only functional smoke use `ccl_backend=gloo device_type=cpu memory_source=host` overrides; this does not reproduce accelerator timing.
+
+## Two independently measured stock controls
+
+These are two independent, single-node `aicomm_benchmark` invocations. They need a wheel with stock `collective.payload.peer_splits` support, not a custom collective, paper driver, model or checkpoint.
 
 | Config | What is run on ranks 0–3 |
 |---|---|

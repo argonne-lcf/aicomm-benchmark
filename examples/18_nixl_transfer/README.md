@@ -123,7 +123,7 @@ the teardown.
 
 ## Layer 4 (oneCCL/SYCL) is not runnable here
 
-Not a AIComm defect and not fixable in this repo: Tara has no SYCL compiler
+Not an AIComm defect and not fixable in this repo: Tara has no SYCL compiler
 (`icpx`, `dpcpp`, `sycl-ls` all absent), no oneCCL headers, and
 `torch.xpu.is_available()` is `False`. Layer 4 needs an Intel GPU machine such
 as Aurora.

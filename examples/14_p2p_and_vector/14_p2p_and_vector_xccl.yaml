@@ -1,9 +1,9 @@
-framework        : pytorch
-ccl_backend      : ccl
-extended_logging : off
-barrier          : on
-device_type      : gpu
-memory_source    : gpu
+framework: pytorch
+ccl_backend: ccl
+extended_logging: off
+barrier: on
+device_type: gpu
+memory_source: gpu
 
 # Point-to-point and vector collectives (fix 10).
 #
@@ -22,13 +22,28 @@ memory_source    : gpu
 # Run on 1 node first. sendrecv_async is last so a hang there does not cost
 # the other two results.
 
-order_of_run: [sendrecv-p2p, alltoallv-vector, sendrecv-async-p2p]
+order_of_run:
+  - sendrecv-p2p
+  - alltoallv-vector
+  - sendrecv-async-p2p
 
 sendrecv-p2p:
   comm_group: within_node
   num_compute_nodes: 1
   num_devices_per_node: 12
-  device_ids_per_node: [0,1,2,3,4,5,6,7,8,9,10,11]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
   verify_correctness: on
   collective:
     collective_name: sendrecv
@@ -47,7 +62,19 @@ alltoallv-vector:
   comm_group: within_node
   num_compute_nodes: 1
   num_devices_per_node: 12
-  device_ids_per_node: [0,1,2,3,4,5,6,7,8,9,10,11]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
   verify_correctness: on
   collective:
     collective_name: alltoallv
@@ -66,7 +93,19 @@ sendrecv-async-p2p:
   comm_group: within_node
   num_compute_nodes: 1
   num_devices_per_node: 12
-  device_ids_per_node: [0,1,2,3,4,5,6,7,8,9,10,11]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
   verify_correctness: on
   collective:
     collective_name: sendrecv_async

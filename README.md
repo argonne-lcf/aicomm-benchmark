@@ -11,18 +11,19 @@ The figure below illustrates a simple model of how AIComm can form different com
 <img src="tools/AIComm_modes_readme.png" style="width: 95%;">
 <img src="tools/AIComm_logo.gif" style="width: 25%;">
 
-## Installation and running AICOMM
+## Installing and running AIComm
 
 Requires Python 3.9-3.13 (hydra-core 1.3.x does not start on Python 3.14).
 
 ```bash
-pip install aicomm-benchmark            # latest release from PyPI
-# or the current master:
-pip install git+https://github.com/argonne-lcf/aicomm-benchmark.git
+# Published release (0.5.1):
+python -m pip install aicomm-benchmark
+# Or, for the unreleased 0.6.0.dev0 documented here, from this checkout:
+python -m pip install .
 ```
 
-The example configs live in `examples/` in this repository, so clone it to get them.
-`aicomm --help` works with a packaged one-XPU default configuration. Supply an example config for your system and launch geometry. See [migration instructions](docs/MIGRATING_TO_AICOMM.md); `pip install aicomm-benchmark` requires publication of the renamed package, independently of this repository rename.
+The example configs live in `examples/` in this repository. The underscore console command (`aicomm_benchmark`) requires the development build; PyPI 0.5.1 supports the module invocation below instead.
+Run `python -m aicomm_benchmark --help` to see the packaged default configuration. Supply an example config for your system and launch geometry. The [release notes and feature history](docs/FEATURE_HISTORY.md) distinguish tagged releases from the development tree.
 
 ### ALCF Installation
 
@@ -31,7 +32,7 @@ module load frameworks
 
 export AICOMM_INSTALL_PATH=/path_to/aicomm-install-dir
 
-python -m pip install --target "$AICOMM_INSTALL_PATH" aicomm-benchmark
+python -m pip install --target "$AICOMM_INSTALL_PATH" .  # from the development checkout
 
 export PYTHONPATH="$AICOMM_INSTALL_PATH${PYTHONPATH:+:$PYTHONPATH}"
 export PATH="$AICOMM_INSTALL_PATH/bin:$PATH"
@@ -41,7 +42,7 @@ export PATH="$AICOMM_INSTALL_PATH/bin:$PATH"
 
 ### Exact peer splits for `alltoallv`
 
-Use this stock PyTorch task to replay a **directed row-count matrix** without generating splits or padding buffers. Save the following as `dispatch.yaml` and run `mpiexec -n 2 aicomm --config-path="$PWD" --config-name=dispatch` with a matching MPI launcher. Give concurrent jobs distinct `MASTER_PORT` values.
+Use a build with the post-v0.5.2 exact-split feature to replay a **directed row-count matrix** without generating splits or padding buffers. Save the following as `dispatch.yaml` and run `mpiexec -n 2 python -m aicomm_benchmark --config-path="$PWD" --config-name=dispatch` with a matching MPI launcher. Give concurrent jobs distinct `MASTER_PORT` values. For four-rank configurations and site launchers, see the [paper controls](examples/paper_stock_collectives/).
 
 ```yaml
 framework: pytorch
@@ -50,12 +51,15 @@ device_type: cpu
 memory_source: host
 extended_logging: false
 barrier: true
-order_of_run: [dispatch]
+order_of_run:
+  - dispatch
 dispatch:
   comm_group: flatview
   num_compute_nodes: 1
   num_devices_per_node: 2
-  device_ids_per_node: [0, 1]
+  device_ids_per_node:
+    - 0
+    - 1
   verify_correctness: true
   collective:
     collective_name: alltoallv
@@ -65,7 +69,9 @@ dispatch:
     payload:
       dtype: float32
       row_width: 3
-      peer_splits: [[0, 2], [1, 4]]
+      peer_splits:
+        - [0, 2]
+        - [1, 4]
 ```
 
 `peer_splits[src][dst]` gives rows, **not bytes or elements**. Each row holds `row_width` dtype elements. The example sends `[2, 5]` rows and receives `[1, 6]` rows per rank. Matrix indices are global ranks in an all-world flat group; zero edges are valid. Do not set `count` or `buffer_size`, even to null. Without exact fields, the existing generated-split `alltoallv` remains unchanged. For GPU-resident tensors set both `device_type` and `memory_source` to `gpu`, and `ccl_backend` to `nccl` (CUDA/ROCm) or native `xccl` (Intel XPU). The example above exercises CPU/Gloo; accepting an XCCL configuration is not evidence of an Aurora hardware run.
@@ -74,25 +80,38 @@ The benchmark checks every received position against an independent source-major
 
 ## YAML configuration file
 
-Workload characteristics for DL COMM are specified by a YAML configuration file. Multiple example configurations are available in the `examples/` directory, organized in numbered folders (e.g., `examples/1_simple_flat/`, `examples/2_multimode/`). Each folder contains complete configuration files and corresponding job scripts.
+Workload characteristics for AIComm are specified by a YAML configuration file. Multiple example configurations are available in the `examples/` directory, organized in numbered folders (e.g., `examples/1_simple_flat/`, `examples/2_multimode/`). Each folder contains complete configuration files and corresponding job scripts.
 
 Below is an example configuration file
 
 ```yaml
-framework        : pytorch
-ccl_backend      : ccl   # rccl / nccl / xccl (Note: PyTorch 2.7+ users should use 'xccl' instead of 'ccl' for Intel oneCCL)
-extended_logging : off
-barrier          : on    # on / off - on: adds MPI barrier before timer printing for accurate timing, off: only rank 0 prints
-device_type      : gpu
-memory_source    : gpu
+framework: pytorch
+ccl_backend: ccl   # rccl / nccl / xccl (Note: PyTorch 2.7+ users should use 'xccl' instead of 'ccl' for Intel oneCCL)
+extended_logging: off
+barrier: on    # on / off - on: adds MPI barrier before timer printing for accurate timing, off: only rank 0 prints
+device_type: gpu
+memory_source: gpu
 
-order_of_run: [simple-allreduce]
+order_of_run:
+  - simple-allreduce
 
 simple-allreduce:
   comm_group: flatview
   num_compute_nodes: 2
   num_devices_per_node: 12
-  device_ids_per_node: [0,1,2,3,4,5,6,7,8,9,10,11]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
   verify_correctness: on
   collective:
     collective_name: allreduce  # allgather / reducescatter / broadcast / allreduce / alltoall
@@ -104,7 +123,7 @@ simple-allreduce:
     add_mxm_compute: on
     payload:
       dtype: float32  # float64 / int32 / int64 / bfloat16 / float8 / float32
-      count: 
+      count:
       buffer_size: 100KB
 ```
 
@@ -119,20 +138,34 @@ The `examples/2_multimode/` directory demonstrates running multiple collective o
 - **Buffer Size**: 512KB for both operations
 
 ```yaml
-framework        : pytorch
-ccl_backend      : ccl
-extended_logging : off
-barrier          : on
-device_type      : gpu
-memory_source    : host
+framework: pytorch
+ccl_backend: ccl
+extended_logging: off
+barrier: on
+device_type: gpu
+memory_source: host
 
-order_of_run: [within-node-allgather, across-node-allreduce]
+order_of_run:
+  - within-node-allgather
+  - across-node-allreduce
 
 within-node-allgather:
   comm_group: within_node
   num_compute_nodes: 2
   num_devices_per_node: 12
-  device_ids_per_node: [0,1,2,3,4,5,6,7,8,9,10,11]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
   verify_correctness: on
   collective:
     collective_name: allgather
@@ -144,14 +177,26 @@ within-node-allgather:
     add_mxm_compute: on
     payload:
       dtype: float32
-      count: 
+      count:
       buffer_size: 512KB
 
 across-node-allreduce:
   comm_group: across_node
   num_compute_nodes: 2
   num_devices_per_node: 12
-  device_ids_per_node: [0,1,2,3,4,5,6,7,8,9,10,11]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
   verify_correctness: on
   collective:
     collective_name: allreduce
@@ -163,7 +208,7 @@ across-node-allreduce:
     add_mxm_compute: on
     payload:
       dtype: float32
-      count: 
+      count:
       buffer_size: 512KB
 ```
 
@@ -193,7 +238,7 @@ export MASTER_ADDR=$(ip -4 addr show dev hsn0 | awk '/inet/{print $2}' | cut -d/
 
 # SLURM execution
 srun --ntasks=16 --export=ALL --cpu-bind=threads \
-  python3 -m aicomm_benchmark.aicomm_main \
+  python3 -m aicomm_benchmark \
   --config-path="$SCRIPT_DIR" \
   --config-name=8_rccl_pytorch
 ```
@@ -211,10 +256,12 @@ AIComm provides experimental support for JAX framework with limited collective o
 **JAX Configuration:**
 
 ```yaml
-framework        : jax
-ccl_backend      : nccl
-barrier          : off
-order_of_run: [allreduce-jax, allgather-jax]
+framework: jax
+ccl_backend: nccl
+barrier: off
+order_of_run:
+  - allreduce-jax
+  - allgather-jax
 ```
 
 **JAX Job Script Requirements:**
@@ -231,7 +278,7 @@ export COORDINATOR_PORT=1234
 
 # SLURM execution with JAX-specific parameters
 srun --ntasks=16 --gpus-per-task=1 --cpus-per-task=1 --export=ALL \
-  python3 -m aicomm_benchmark.aicomm_main \
+  python3 -m aicomm_benchmark \
   --config-path="$SCRIPT_DIR" \
   --config-name=9_rccl_jax
 ```
@@ -256,7 +303,7 @@ AIComm includes built-in correctness verification for all collective operations.
 ## How to contribute
 
 We welcome contributions from the community to the benchmark code.
-If you would like to contribute, please submit an issue to https://github.com/argonne-lcf/aicomm-benchmark/issues, and contact ALCF AICOMM team, Kaushik Velusamy at kaushik.v@anl.gov , Musa Cim at mtc5693@psu.edu
+If you would like to contribute, please submit an issue to https://github.com/argonne-lcf/aicomm-benchmark/issues, and contact the ALCF AIComm team, Kaushik Velusamy at kaushik.v@anl.gov , Musa Cim at mtc5693@psu.edu
 
 ## Citation and Reference
 
@@ -276,4 +323,4 @@ NOTICE. This Software was developed under funding from the U.S. Department of En
 
 ## Package identity
 
-Install with `pip install aicomm-benchmark`; import with `import aicomm_benchmark`; launch with `aicomm-benchmark` or `python -m aicomm_benchmark`. The old `aicomm` import and command are temporary compatibility aliases. Python imports use underscores because hyphens are not valid in import statements.
+The distribution and GitHub repository use `aicomm-benchmark` (hyphen). In this development tree, the Python package and console command both use `aicomm_benchmark` (underscore): `import aicomm_benchmark`, `aicomm_benchmark --help`, or `python -m aicomm_benchmark --help`. Older import and command aliases are no longer provided. Legacy `DLCOMM_*` and `DL_COMM_*` environment settings are no longer translated. Set the matching `AICOMM_*` variable explicitly in your job script.

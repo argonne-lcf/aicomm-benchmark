@@ -1,17 +1,23 @@
-framework        : pytorch
-ccl_backend      : nccl
-extended_logging : off
-barrier          : on
-device_type      : gpu
-memory_source    : gpu
+framework: pytorch
+ccl_backend: nccl
+extended_logging: off
+barrier: on
+device_type: gpu
+memory_source: gpu
 
-order_of_run: [ fsdp ,sp]
+order_of_run:
+  - fsdp
+  - sp
 
 fsdp: # Task Name
   comm_group: within_node
   num_compute_nodes: 2
   num_devices_per_node: 4
-  device_ids_per_node: [0,1,2,3]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
   verify_correctness: on
   collective:
     collective_name: allreduce
@@ -23,14 +29,18 @@ fsdp: # Task Name
     add_mxm_compute: off
     payload:
       dtype: float32
-      count: 
+      count:
       buffer_size: 1KB
 
-sp: # Task Name 
+sp: # Task Name
   comm_group: across_node
   num_compute_nodes: 2
   num_devices_per_node: 4
-  device_ids_per_node: [0,1,2,3]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
   verify_correctness: on
   collective:
     collective_name: allgather
@@ -42,15 +52,19 @@ sp: # Task Name
     add_mxm_compute: off
     payload:
       dtype: float32
-      count: 
+      count:
       buffer_size: 1KB
-    
 
-flat: # Task Name 
+
+flat: # Task Name
   comm_group: flatview
   num_compute_nodes: 2
   num_devices_per_node: 4
-  device_ids_per_node: [0,1,2,3]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
   verify_correctness: on
   collective:
     collective_name: allgather
@@ -62,5 +76,5 @@ flat: # Task Name
     add_mxm_compute: off
     payload:
       dtype: float32
-      count: 
+      count:
       buffer_size: 1KB

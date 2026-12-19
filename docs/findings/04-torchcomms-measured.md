@@ -14,7 +14,7 @@ capability matrix.
 > **Caveat 3 applies to the first two rows.** `all_gather_single` and
 > `reduce_scatter_single` are measured here with `bytes` set to the gathered
 > output buffer (`per-rank × world`), not to the per-rank contribution that
-> nccl-tests and the rest of DLcomm use. Those two rows are therefore likely
+> nccl-tests and the rest of AIComm use. Those two rows are therefore likely
 > inflated by the group size — 12× at 12 ranks, 24× at 24. See
 > `06-allgather-busbw-harness-disagreement.md`. The other four rows pass
 > `bytes` unmultiplied and are unaffected.
@@ -32,7 +32,7 @@ Figures are from job 8825248 and were reproduced by job 8825296 to within 0.3 % 
 ranks and 3.1 % at 24 ranks, with the single exception noted in caveat 1.
 
 Bus-bandwidth factors follow the nccl-tests convention and were cross-checked against
-`dl_comm.analysis.bandwidth.busbw_factor` for every op at both scales: 0 mismatches.
+the benchmark’s `busbw_factor` (now `aicomm_benchmark.analysis.bandwidth.busbw_factor`) for every op at both scales: 0 mismatches.
 The reported figures were recomputed independently from the raw `T_MED` values and
 reproduce exactly (for example all_to_all_single at 12 ranks: 1048560 B / 508.706 µs =
 2.06 GB/s algbw, × 11/12 = 1.89 GB/s busbw).
@@ -70,13 +70,13 @@ mechanism has been demonstrated.
 ## Verified two-scale measurement from example 17
 
 The table above predates the correctness fixes and comes from `probe_tc03.py`.
-The figures below come from the full DLcomm runner with verification enabled,
+The figures below come from the full benchmark runner with verification enabled,
 and are the first torchcomms numbers taken from runs where every collective was
 actually checked: jobs 8826362 (1 node) and 8826378 (2 nodes) each report
 `checks=20 failures=0 skipped=0` for all five collectives, 100 checks per run.
 
 Bus bandwidth in GB/s, 4 MiB per rank, median of 20 iterations with iteration 0
-excluded. DLcomm's convention throughout (`bytes` = the configured per-rank
+excluded. The runner uses the AIComm convention throughout (`bytes` = the configured per-rank
 buffer), so these are *not* comparable to the `all_gather_single` and
 `reduce_scatter_single` rows above — see caveat 3.
 

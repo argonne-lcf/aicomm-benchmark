@@ -1,7 +1,12 @@
 # Tara GH200: each layer is independently enabled; no sibling runtime files.
-scales: [1, 2]
+scales:
+  - 1
+  - 2
 gpus_per_node: 4
-sizes: [1048576, 2097152, 4194304]  # bytes; float32 collectives
+sizes:  # bytes; float32 collectives
+  - 1048576
+  - 2097152
+  - 4194304
 iterations: 20
 warmup: 5
 timeout: 300
@@ -13,8 +18,20 @@ layers:
   torch_dist: true
   torchcomms: true
   nixl: true
-collectives: [allreduce, allgather, broadcast, reduce, reduce_scatter, sendrecv, alltoall]
-osu_collectives: [allreduce, allgather, alltoall, bcast, reduce]
+collectives:
+  - allreduce
+  - allgather
+  - broadcast
+  - reduce
+  - reduce_scatter
+  - sendrecv
+  - alltoall
+osu_collectives:
+  - allreduce
+  - allgather
+  - alltoall
+  - bcast
+  - reduce
 # Site values may use ${ENV_VAR:-default}; set before launching.
 site:
   mpiexec: ${TARA_MPIEXEC:-/opt/cray/pals/1.8/bin/mpiexec}
@@ -22,7 +39,7 @@ site:
   cuda_root: ${TARA_CUDA_ROOT:-/opt/nvidia/hpc_sdk/Linux_aarch64/25.9/cuda/13.0}
   python: ${TARA_PYTHON:-/home/kaushikvelusamy/node_health_20261026/venv_tc/bin/python}
   nccl_root: ${TARA_NCCL_ROOT:-/home/kaushikvelusamy/node_health_20261026/venv_tc/lib/python3.12/site-packages/nvidia/nccl}
-  mpi4py: ${TARA_MPI4PY:-/home/kaushikvelusamy/dlcomm-alltest-20261024/mpi4py_only}
+  mpi4py: ${TARA_MPI4PY:-}  # Set TARA_MPI4PY to the site mpi4py directory before launching.
   nccl_plugin: ${TARA_NCCL_PLUGIN:-/home/kaushikvelusamy/node_health_20261026/plugin/lib}
   osu: ${TARA_OSU:-/home/kaushikvelusamy/Dynamo_Slingshot_tara/bench_install_gtl/libexec/osu-micro-benchmarks/mpi}
   nixl_root: ${TARA_NIXL_ROOT:-/home/kaushikvelusamy/Dynamo_Slingshot_tara}

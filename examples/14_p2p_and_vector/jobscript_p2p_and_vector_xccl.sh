@@ -25,9 +25,8 @@ else
     SCRIPT_DIR="$(cd "$(dirname "$SRC")" && pwd -P)"
 fi
 
-EXAMPLES_DIR="$SCRIPT_DIR/.."
-WORKDIR="$EXAMPLES_DIR"
-cd "$WORKDIR"
+WORKDIR="$(cd "$SCRIPT_DIR/../.." && pwd)" || exit 2
+cd "$WORKDIR" || exit 2
 
 # ============================================================================
 # ENVIRONMENT
@@ -36,7 +35,7 @@ cd "$WORKDIR"
 # work with this stack. The four FI_CXI settings are the ALCF-recommended
 # oneCCL set -- see docs/fixes/24.
 # ============================================================================
-export PYTHONPATH="$WORKDIR/..:$PYTHONPATH"
+export PYTHONPATH="$WORKDIR${PYTHONPATH:+:$PYTHONPATH}"
 export CCL_ATL_TRANSPORT=mpi
 export CCL_ATL_SHM=0
 export CCL_PROCESS_LAUNCHER=pmix
@@ -80,7 +79,7 @@ mpiexec --np ${NRANKS} \
         --cpu-bind depth \
         --pmi=pmix \
         --envall \
-        python3 -m aicomm_benchmark.aicomm_main --config-path="$SCRIPT_DIR" --config-name="$CONFIG_NAME" 2>&1 | tee "$TERMINAL_LOG_FILE"
+        python3 -m aicomm_benchmark --config-path="$SCRIPT_DIR" --config-name="$CONFIG_NAME" 2>&1 | tee "$TERMINAL_LOG_FILE"
 
 EXIT_STATUS=${PIPESTATUS[0]}
 exit $EXIT_STATUS

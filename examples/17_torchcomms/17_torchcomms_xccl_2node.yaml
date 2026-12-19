@@ -1,9 +1,9 @@
-framework        : pytorch
-ccl_backend      : torchcomms
-extended_logging : off
-barrier          : on
-device_type      : gpu
-memory_source    : gpu
+framework: pytorch
+ccl_backend: torchcomms
+extended_logging: off
+barrier: on
+device_type: gpu
+memory_source: gpu
 
 # torchcomms across two nodes: 2 x 12 = 24 ranks in one flat communicator.
 #
@@ -24,13 +24,30 @@ memory_source    : gpu
 # [TASK-CORRECTNESS] lines, not by its exit status -- that stack has a teardown
 # race that can report a signal death after a complete, correct run.
 
-order_of_run: [allreduce-tc, allgather-tc, reducescatter-tc, alltoall-tc, sendrecv-tc]
+order_of_run:
+  - allreduce-tc
+  - allgather-tc
+  - reducescatter-tc
+  - alltoall-tc
+  - sendrecv-tc
 
 allreduce-tc:
   comm_group: flatview
   num_compute_nodes: 2
   num_devices_per_node: 12
-  device_ids_per_node: [0,1,2,3,4,5,6,7,8,9,10,11]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
   verify_correctness: on
   collective:
     collective_name: allreduce
@@ -49,7 +66,19 @@ allgather-tc:
   comm_group: flatview
   num_compute_nodes: 2
   num_devices_per_node: 12
-  device_ids_per_node: [0,1,2,3,4,5,6,7,8,9,10,11]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
   verify_correctness: on
   collective:
     collective_name: allgather
@@ -68,7 +97,19 @@ reducescatter-tc:
   comm_group: flatview
   num_compute_nodes: 2
   num_devices_per_node: 12
-  device_ids_per_node: [0,1,2,3,4,5,6,7,8,9,10,11]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
   verify_correctness: on
   collective:
     collective_name: reducescatter
@@ -87,7 +128,19 @@ alltoall-tc:
   comm_group: flatview
   num_compute_nodes: 2
   num_devices_per_node: 12
-  device_ids_per_node: [0,1,2,3,4,5,6,7,8,9,10,11]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
   verify_correctness: on
   collective:
     collective_name: alltoall
@@ -106,7 +159,19 @@ sendrecv-tc:
   comm_group: flatview
   num_compute_nodes: 2
   num_devices_per_node: 12
-  device_ids_per_node: [0,1,2,3,4,5,6,7,8,9,10,11]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
   verify_correctness: on
   collective:
     collective_name: sendrecv

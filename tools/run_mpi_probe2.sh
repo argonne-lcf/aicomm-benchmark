@@ -8,7 +8,10 @@
 #PBS -j oe
 
 set -u
-cd /lus/flare/projects/datascience/kaushik/AIComm
+# PBS may spool this script; resolve the helpers from the submit directory.
+TOOLS_DIR="${PBS_O_WORKDIR:-$(dirname "${BASH_SOURCE[0]}")}"
+[[ ! -d "$TOOLS_DIR/tools" ]] || TOOLS_DIR="$TOOLS_DIR/tools"
+cd "$TOOLS_DIR" && [[ -f pals_env.sh ]] || { echo "Submit from the checkout or tools directory" >&2; exit 2; }
 set +u; module load frameworks/2025.3.1 >/dev/null 2>&1; set -u
 
 MPIEXEC=/opt/cray/pals/1.8/bin/mpiexec
@@ -30,7 +33,7 @@ filt () { grep -vE "^(I|W)[0-9]{8} |CCL_WARN|UserWarning|return func|WARNING: Lo
 
 echo "############ C: torch xccl, NO mpi4py, ALCF set, ${NR} ranks ############"
 env $ALCF MASTER_PORT=29721 \
-timeout 240 "$MPIEXEC" -n $NR -ppn $NR ./pals_env.sh "$PY" -c '
+timeout 240 "$MPIEXEC" -n $NR -ppn $NR bash ./pals_env.sh "$PY" -c '
 import os, torch, torch.distributed as dist
 r, w = int(os.environ["RANK"]), int(os.environ["WORLD_SIZE"])
 torch.xpu.set_device(r % torch.xpu.device_count())
@@ -42,7 +45,7 @@ dist.destroy_process_group()
 
 echo "############ E: mpi4py + torch xccl, ALCF set (exact real-job combo) ############"
 env $ALCF MASTER_PORT=29722 \
-timeout 240 "$MPIEXEC" -n $NR -ppn $NR ./pals_env.sh "$PY" -c '
+timeout 240 "$MPIEXEC" -n $NR -ppn $NR bash ./pals_env.sh "$PY" -c '
 from mpi4py import MPI
 import os, torch, torch.distributed as dist
 r, w = MPI.COMM_WORLD.Get_rank(), MPI.COMM_WORLD.Get_size()
@@ -55,7 +58,7 @@ dist.destroy_process_group()
 
 echo "############ F: mpi4py + torch xccl, NO CCL_ATL_TRANSPORT override ############"
 env CCL_PROCESS_LAUNCHER=pmix MASTER_PORT=29723 \
-timeout 240 "$MPIEXEC" -n $NR -ppn $NR ./pals_env.sh "$PY" -c '
+timeout 240 "$MPIEXEC" -n $NR -ppn $NR bash ./pals_env.sh "$PY" -c '
 from mpi4py import MPI
 import os, torch, torch.distributed as dist
 r, w = MPI.COMM_WORLD.Get_rank(), MPI.COMM_WORLD.Get_size()
@@ -70,7 +73,7 @@ echo "############ G: torchcomms env2, mpi4py + new_comm, ALCF set ############"
 TCENV=/lus/flare/projects/datascience/kaushik/torch-comm-everything/env2
 env $ALCF MASTER_PORT=29724 \
     LD_LIBRARY_PATH="$TCENV/lib:$TCENV/lib/python3.12/site-packages/torch/lib:${LD_LIBRARY_PATH:-}" \
-timeout 240 "$MPIEXEC" -n $NR -ppn $NR ./pals_env.sh "$TCENV/bin/python" -c '
+timeout 240 "$MPIEXEC" -n $NR -ppn $NR bash ./pals_env.sh "$TCENV/bin/python" -c '
 from mpi4py import MPI
 import os, torch, torchcomms as tc
 r = MPI.COMM_WORLD.Get_rank()

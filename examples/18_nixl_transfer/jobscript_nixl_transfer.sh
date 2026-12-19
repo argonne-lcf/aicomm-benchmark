@@ -24,8 +24,19 @@
 # -----------------------------------------------------------------------------
 set -euo pipefail
 
-PROJ="${PROJ:-$PWD}"
-REPO="${REPO:-$PROJ/aicomm}"
+SUBMIT_DIR="${PBS_O_WORKDIR:-$PWD}"
+PROJ="${PROJ:-$SUBMIT_DIR}"
+# Submit from the checkout or this example; REPO overrides both defaults.
+if [[ -z ${REPO:-} ]]; then
+    if [[ -d "$SUBMIT_DIR/aicomm_benchmark" ]]; then
+        REPO="$SUBMIT_DIR"
+    else
+        REPO="$(cd "$SUBMIT_DIR/../.." && pwd)"
+    fi
+fi
+[[ -f "$REPO/examples/18_nixl_transfer/jobscript_nixl_transfer.sh" ]] || {
+    printf 'Cannot locate benchmark checkout; set REPO to its root.\n' >&2; exit 2;
+}
 PYBIN="${PYBIN:-python3}"
 RESULTS="${RESULTS:-$PROJ/results/nixl_$(date +%Y%m%d_%H%M%S)}"
 mkdir -p "$RESULTS"
@@ -49,7 +60,7 @@ NRANKS=$(( NNODES * RANKS_PER_NODE ))
   echo "DATE=$(date -Is)"
 } | tee "$RESULTS/environment.txt"
 
-export PYTHONPATH="${PYTHONPATH:-}:$REPO"
+export PYTHONPATH="$REPO${PYTHONPATH:+:$PYTHONPATH}"
 
 # NIXL moves device memory itself; it does not go through Cray MPICH's GPU
 # path, so MPICH_GPU_SUPPORT_ENABLED must NOT be set for this step. Setting it

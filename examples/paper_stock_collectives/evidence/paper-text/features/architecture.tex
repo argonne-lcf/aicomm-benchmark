@@ -1,0 +1,12 @@
+% Optional single-column figure: input from manuscript root.
+\begin{figure}[t]\centering\small
+\begin{tabular}{@{}p{.45\columnwidth}p{.45\columnwidth}@{}}\hline
+\textbf{Synthetic task} & \textbf{Model-derived operation}\\
+YAML: group geometry, count/bytes, dtype, repetitions & Trace: rank order, tensor layout, per-peer splits or selected regions, consuming wait\\
+$\downarrow$ MPI setup, create groups and payload & $\downarrow$ Study driver checks descriptor; selects stock call or explicit adapter\\\hline
+\multicolumn{2}{c}{\strut\textbf{Registry: operation name $\rightarrow$ callable}}\\\hline
+Framework / collective library on configured group & Matched backend on captured group or registered buffers\\
+$\downarrow$ Per-group timing, synthetic checks, logs & $\downarrow$ Rank-aligned times or handle DONE; application-specific checks\\\hline
+\end{tabular}
+\caption{Two ways into the registry. The synthetic driver supplies its own data. The study driver must preserve the model's data movement and completion rule; calling the same collective is not enough. The ALCF-4 copy and transformer programs run separately.}\label{fig:feat-path}
+\end{figure}

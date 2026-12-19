@@ -1,0 +1,42 @@
+\ifcsname ver@article.cls\endcsname
+\else\ifcsname ver@IEEEtran.cls\endcsname
+\else
+  \documentclass[10pt]{article}
+  \usepackage[margin=.85in]{geometry}
+  \usepackage{graphicx,booktabs}
+  \setlength{\emergencystretch}{2em}
+  \def\tpcheckstandalone{1}
+\fi\fi
+\ifdefined\tpcheckstandalone\begin{document}\fi
+\subsection{Does a faster tensor-parallel SUM mean a faster token?}
+We placed four ranks of pretrained BF16 Llama-3.1-8B-Instruct on one host or split them evenly across two. Each launch used the same verified four-shard checkpoint, tokenizer, Transformers 4.57.3 automatic tensor-parallel plan and deterministic PyTorch algorithms (errors, not warnings). The native path called the model's functional SUM and wait. The AIComm path dispatched these same calls through two registered extensions, with the same tensors, reduction group, result and native wait. It was not a synthetic message generator.
+
+Each arm first built a 128-token cache, then decoded exactly one token at batch size one. We measured two distinct intervals during that cached step. A device event bracketed each functional SUM launch and its native wait: 64 positions, two per layer, each reducing 8,192 logical BF16 bytes per rank. A separate host clock began after a group barrier and device synchronization and ended after the cached forward, greedy token selection and device synchronization. It excludes prefill, setup, host token extraction, correctness hashes and output. It includes the instrumentation inside the model; it is not serving latency. We compared aligned rank-local durations, never timestamps from different hosts.
+
+\paragraph{Replicates and evidence.} The four launches on each node pair were local G0, split G0, split G1, local G1; each launch started four fresh MPI processes. An excluded exact-byte audit and two warmup pairs preceded four measured native/registry pairs per group. Native ran first in measured pairs 0 and 2 of G0 and 1 and 3 of G1. At each SUM position we took the maximum over four ranks, then the median over the group's four pairs (eight when pooled), then the median over the 64 positions. The token estimate omits the last reduction over positions. The pooled value is computed from samples, not by averaging the two group estimates. We report no confidence intervals: groups, ranks and operations share a single allocation per site. The archive records individual MPI process medians, ordered pair arms and all position effects. Failed prerequisites produce no model timing.
+
+\paragraph{Aurora: shorter SUM intervals, slower tokens.} Job 9234401 used Intel Max 1550 GPUs and XCCL on \texttt{x4008c2s5b0n0} and \texttt{x4008c5s2b0n0}. Neither host belonged to earlier deterministic job 9234230 (\texttt{x4300c6s0b0n0}, \texttt{x4300c6s1b0n0}). Ranks 0--3 used local device indices 0--3 of the first host; split ranks 0--1 and 2--3 used indices 0--1 on their respective hosts. All four launches exited successfully. All 2,048 audited rank-position outputs across prefill and decode matched byte-for-byte, as did the paired logits and tokens.
+
+Splitting lowered the pooled native SUM-to-wait median from 1.726 to 0.633~ms; AIComm fell from 1.638 to 0.648~ms. Fresh-process native split/local ratios were 0.491 and 0.301 (AIComm 0.541 and 0.307). The earlier allocation gave native ratios of 0.247 and 0.360, pooled 0.281. Thus the operation-level direction replicated in both process groups on a disjoint node pair, but not at every position: on this pair native decreased at 55/64 positions and AIComm at 56/64; their direction agreed at 63/64. The native local group medians (1.294 and 2.086~ms) varied much more than the split medians (0.635 and 0.628~ms).
+
+The whole cached token moved in the opposite direction. Native increased from 248.7 to 257.7~ms pooled (split/local 1.036); AIComm increased from 248.9 to 258.0~ms (1.037). Both fresh groups agreed. AIComm therefore identified the placement direction for both clocks, but choosing the placement from typical SUM-to-wait duration alone would have selected the slower token on this allocation. The earlier study did not measure the whole token. An event interval distribution cannot identify where the remaining model time was spent.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{tpcheck/aurora-decode.pdf}
+\caption{Aurora decode medians by fresh process group and pooled measured pairs. G0 and G1 are distinct MPI launches, not individual ranks. Left: typical in-model SUM-to-wait interval. Right: synchronized one-token decode, including greedy selection. Panels have different scales.}\label{fig:tpcheckaurora}
+\end{figure}
+
+\paragraph{Tara: local placement was faster on both clocks.} Earlier job 12881 used \texttt{x4819c4s2b0n0} and \texttt{x4819c4s1b1n0}. Its non-strict local run succeeded, but the two-host Socket/\texttt{bond0} run timed out before its scalar SUM. Fresh jobs 12912 and 12913 both received \texttt{x4818c4s2b1n0} and \texttt{x4818c4s6b0n0}: two separate allocations on the \emph{same} pair, disjoint from 12881. The host/rank mapping was the same as on Aurora, using NVIDIA GH200 GPUs and NCCL. We did not compare times across sites.
+
+Both fresh jobs passed a bounded two-host 2+2 preflight: BF16 SUMs over one and 4,096 elements produced exactly 10 at every element on all four ranks. NCCL reported the installed AWS Libfabric plugin and CXI provider with \texttt{hsn} bootstrap. This identifies the selected software path, not NIC traffic or GPUDirect. No Socket fallback was needed. Job 12912 also passed both split model groups, but its first four-local launch failed before the scalar probe (fabric-domain error $-38$, launcher exit 139). No placement ratio came from that job. For 12913 we requested the launcher's documented single-node VNI for local steps and repeated the entire four-launch sequence. The checkpoint, model, transport request, clocks and audit gates were unchanged. All four launches passed; all 2,048 audited rank-position outputs, paired logits and tokens matched. The successful rerun does not isolate the underlying cause of the earlier failure.
+
+The native SUM interval rose from 3.433~ms local to 4.280~ms split (ratio 1.247), and the token rose from 252.7 to 308.2~ms (1.220). AIComm measured 3.406 to 4.309~ms (1.265) and 251.3 to 308.5~ms (1.227), respectively. All 64 pooled positions and both groups agreed on the SUM direction. For the whole token, native split/local ratios were 1.231 in G0 and 1.252 in G1; AIComm measured 1.237 and 1.229. No historical time or split-only time from 12912 entered these ratios.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{tpcheck/tara-decode.pdf}
+\caption{Tara job 12913. Both direct calls and the live registry extension favored keeping four ranks local, for the in-model interval (left) and the synchronized token (right). Groups and units follow the Aurora panel.}\label{fig:tpchecktara}
+\end{figure}
+
+On these two allocations AIComm preserved each native placement decision. Only on Tara did typical SUM time and whole-token time select the same placement. Neither the ranking nor the magnitude is a topology-independent property of an 8~KiB SUM.
+
+\ifdefined\tpcheckstandalone\def\tpcheckfinish{\end{document}}\else\let\tpcheckfinish\relax\fi\tpcheckfinish

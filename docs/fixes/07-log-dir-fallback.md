@@ -37,7 +37,7 @@ log_dir = os.environ.get("RUN_LOG_DIR") or os.environ.get("AICOMM_LOG_DIR")
 if not log_dir:
     log_dir = os.path.join(os.getcwd(), "logs",
                            f"run_{time.strftime('%Y%m%d_%H%M%S')}")
-    print(f"[aicomm] RUN_LOG_DIR not set; logging to {log_dir}", flush=True)
+    print(f"[aicomm_benchmark] RUN_LOG_DIR not set; logging to {log_dir}", flush=True)
 os.makedirs(log_dir, exist_ok=True)
 ```
 

@@ -1,17 +1,51 @@
-framework        : pytorch
-ccl_backend      : ccl
-extended_logging : off
-barrier          : on
-device_type      : gpu
-memory_source    : gpu
+framework: pytorch
+ccl_backend: ccl
+extended_logging: off
+barrier: on
+device_type: gpu
+memory_source: gpu
 
-order_of_run: [allgatherv-direct, allgatherv-naive, allgatherv-flat, allgatherv-multi_bcast, allgatherv-ring, allreduce-direct, allreduce-rabenseifner, allreduce-nreduce, allreduce-ring, allreduce-double_tree, allreduce-recursive_doubling, allreduce-2d, alltoall-direct, alltoall-naive, alltoall-scatter, alltoallv-direct, alltoallv-naive, alltoallv-scatter, barrier-direct, barrier-ring, bcast-direct, bcast-ring, bcast-double_tree, bcast-naive, reduce-direct, reduce-rabenseifner, reduce-tree, reduce-double_tree, reduce_scatter-direct, reduce_scatter-ring]
+order_of_run:
+  - allgatherv-direct
+  - allgatherv-naive
+  - allgatherv-flat
+  - allgatherv-multi_bcast
+  - allgatherv-ring
+  - allreduce-direct
+  - allreduce-rabenseifner
+  - allreduce-nreduce
+  - allreduce-ring
+  - allreduce-double_tree
+  - allreduce-recursive_doubling
+  - allreduce-2d
+  - alltoall-direct
+  - alltoall-naive
+  - alltoall-scatter
+  - alltoallv-direct
+  - alltoallv-naive
+  - alltoallv-scatter
+  - barrier-direct
+  - barrier-ring
+  - bcast-direct
+  - bcast-ring
+  - bcast-double_tree
+  - bcast-naive
+  - reduce-direct
+  - reduce-rabenseifner
+  - reduce-tree
+  - reduce-double_tree
+  - reduce_scatter-direct
+  - reduce_scatter-ring
 
 allgatherv-direct:
   comm_group: across_node
   num_compute_nodes: 1024
   num_devices_per_node: 4
-  device_ids_per_node: [0,1,2,3]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
   verify_correctness: on
   collective:
     collective_name: allgather
@@ -23,14 +57,18 @@ allgatherv-direct:
     add_mxm_compute: off
     payload:
       dtype: float32
-      count: 
+      count:
       buffer_size: 10MB
 
 allgatherv-naive:
   comm_group: across_node
   num_compute_nodes: 1024
   num_devices_per_node: 4
-  device_ids_per_node: [0,1,2,3]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
   verify_correctness: on
   collective:
     collective_name: allgather
@@ -42,14 +80,18 @@ allgatherv-naive:
     add_mxm_compute: off
     payload:
       dtype: float32
-      count: 
+      count:
       buffer_size: 10MB
 
 allgatherv-flat:
   comm_group: across_node
   num_compute_nodes: 1024
   num_devices_per_node: 4
-  device_ids_per_node: [0,1,2,3]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
   verify_correctness: on
   collective:
     collective_name: allgather
@@ -61,14 +103,18 @@ allgatherv-flat:
     add_mxm_compute: off
     payload:
       dtype: float32
-      count: 
+      count:
       buffer_size: 10MB
 
 allgatherv-multi_bcast:
   comm_group: across_node
   num_compute_nodes: 1024
   num_devices_per_node: 4
-  device_ids_per_node: [0,1,2,3]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
   verify_correctness: on
   collective:
     collective_name: allgather
@@ -80,14 +126,18 @@ allgatherv-multi_bcast:
     add_mxm_compute: off
     payload:
       dtype: float32
-      count: 
+      count:
       buffer_size: 10MB
 
 allgatherv-ring:
   comm_group: across_node
   num_compute_nodes: 1024
   num_devices_per_node: 4
-  device_ids_per_node: [0,1,2,3]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
   verify_correctness: on
   collective:
     collective_name: allgather
@@ -99,14 +149,18 @@ allgatherv-ring:
     add_mxm_compute: off
     payload:
       dtype: float32
-      count: 
+      count:
       buffer_size: 10MB
 
 allreduce-direct:
   comm_group: across_node
   num_compute_nodes: 1024
   num_devices_per_node: 4
-  device_ids_per_node: [0,1,2,3]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
   verify_correctness: on
   collective:
     collective_name: allreduce
@@ -118,14 +172,18 @@ allreduce-direct:
     add_mxm_compute: off
     payload:
       dtype: float32
-      count: 
+      count:
       buffer_size: 10MB
 
 allreduce-rabenseifner:
   comm_group: across_node
   num_compute_nodes: 1024
   num_devices_per_node: 4
-  device_ids_per_node: [0,1,2,3]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
   verify_correctness: on
   collective:
     collective_name: allreduce
@@ -137,14 +195,18 @@ allreduce-rabenseifner:
     add_mxm_compute: off
     payload:
       dtype: float32
-      count: 
+      count:
       buffer_size: 10MB
 
 allreduce-nreduce:
   comm_group: across_node
   num_compute_nodes: 1024
   num_devices_per_node: 4
-  device_ids_per_node: [0,1,2,3]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
   verify_correctness: on
   collective:
     collective_name: allreduce
@@ -156,14 +218,18 @@ allreduce-nreduce:
     add_mxm_compute: off
     payload:
       dtype: float32
-      count: 
+      count:
       buffer_size: 10MB
 
 allreduce-ring:
   comm_group: across_node
   num_compute_nodes: 1024
   num_devices_per_node: 4
-  device_ids_per_node: [0,1,2,3]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
   verify_correctness: on
   collective:
     collective_name: allreduce
@@ -175,14 +241,18 @@ allreduce-ring:
     add_mxm_compute: off
     payload:
       dtype: float32
-      count: 
+      count:
       buffer_size: 10MB
 
 allreduce-double_tree:
   comm_group: across_node
   num_compute_nodes: 1024
   num_devices_per_node: 4
-  device_ids_per_node: [0,1,2,3]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
   verify_correctness: on
   collective:
     collective_name: allreduce
@@ -194,14 +264,18 @@ allreduce-double_tree:
     add_mxm_compute: off
     payload:
       dtype: float32
-      count: 
+      count:
       buffer_size: 10MB
 
 allreduce-recursive_doubling:
   comm_group: across_node
   num_compute_nodes: 1024
   num_devices_per_node: 4
-  device_ids_per_node: [0,1,2,3]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
   verify_correctness: on
   collective:
     collective_name: allreduce
@@ -213,14 +287,18 @@ allreduce-recursive_doubling:
     add_mxm_compute: off
     payload:
       dtype: float32
-      count: 
+      count:
       buffer_size: 10MB
 
 allreduce-2d:
   comm_group: across_node
   num_compute_nodes: 1024
   num_devices_per_node: 4
-  device_ids_per_node: [0,1,2,3]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
   verify_correctness: on
   collective:
     collective_name: allreduce
@@ -232,14 +310,18 @@ allreduce-2d:
     add_mxm_compute: off
     payload:
       dtype: float32
-      count: 
+      count:
       buffer_size: 10MB
 
 alltoall-direct:
   comm_group: across_node
   num_compute_nodes: 1024
   num_devices_per_node: 4
-  device_ids_per_node: [0,1,2,3]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
   verify_correctness: on
   collective:
     collective_name: alltoall
@@ -251,14 +333,18 @@ alltoall-direct:
     add_mxm_compute: off
     payload:
       dtype: float32
-      count: 
+      count:
       buffer_size: 10MB
 
 alltoall-naive:
   comm_group: across_node
   num_compute_nodes: 1024
   num_devices_per_node: 4
-  device_ids_per_node: [0,1,2,3]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
   verify_correctness: on
   collective:
     collective_name: alltoall
@@ -270,14 +356,18 @@ alltoall-naive:
     add_mxm_compute: off
     payload:
       dtype: float32
-      count: 
+      count:
       buffer_size: 10MB
 
 alltoall-scatter:
   comm_group: across_node
   num_compute_nodes: 1024
   num_devices_per_node: 4
-  device_ids_per_node: [0,1,2,3]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
   verify_correctness: on
   collective:
     collective_name: alltoall
@@ -289,14 +379,18 @@ alltoall-scatter:
     add_mxm_compute: off
     payload:
       dtype: float32
-      count: 
+      count:
       buffer_size: 10MB
 
 alltoallv-direct:
   comm_group: across_node
   num_compute_nodes: 1024
   num_devices_per_node: 4
-  device_ids_per_node: [0,1,2,3]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
   verify_correctness: on
   collective:
     collective_name: alltoallsingle
@@ -308,14 +402,18 @@ alltoallv-direct:
     add_mxm_compute: off
     payload:
       dtype: float32
-      count: 
+      count:
       buffer_size: 10MB
 
 alltoallv-naive:
   comm_group: across_node
   num_compute_nodes: 1024
   num_devices_per_node: 4
-  device_ids_per_node: [0,1,2,3]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
   verify_correctness: on
   collective:
     collective_name: alltoallsingle
@@ -327,14 +425,18 @@ alltoallv-naive:
     add_mxm_compute: off
     payload:
       dtype: float32
-      count: 
+      count:
       buffer_size: 10MB
 
 alltoallv-scatter:
   comm_group: across_node
   num_compute_nodes: 1024
   num_devices_per_node: 4
-  device_ids_per_node: [0,1,2,3]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
   verify_correctness: on
   collective:
     collective_name: alltoallsingle
@@ -346,14 +448,18 @@ alltoallv-scatter:
     add_mxm_compute: off
     payload:
       dtype: float32
-      count: 
+      count:
       buffer_size: 10MB
 
 barrier-direct:
   comm_group: across_node
   num_compute_nodes: 1024
   num_devices_per_node: 4
-  device_ids_per_node: [0,1,2,3]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
   verify_correctness: on
   collective:
     collective_name: barrier
@@ -365,14 +471,18 @@ barrier-direct:
     add_mxm_compute: off
     payload:
       dtype: float32
-      count: 
+      count:
       buffer_size: 10MB
 
 barrier-ring:
   comm_group: across_node
   num_compute_nodes: 1024
   num_devices_per_node: 4
-  device_ids_per_node: [0,1,2,3]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
   verify_correctness: on
   collective:
     collective_name: barrier
@@ -384,14 +494,18 @@ barrier-ring:
     add_mxm_compute: off
     payload:
       dtype: float32
-      count: 
+      count:
       buffer_size: 10MB
 
 bcast-direct:
   comm_group: across_node
   num_compute_nodes: 1024
   num_devices_per_node: 4
-  device_ids_per_node: [0,1,2,3]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
   verify_correctness: on
   collective:
     collective_name: broadcast
@@ -403,14 +517,18 @@ bcast-direct:
     add_mxm_compute: off
     payload:
       dtype: float32
-      count: 
+      count:
       buffer_size: 10MB
 
 bcast-ring:
   comm_group: across_node
   num_compute_nodes: 1024
   num_devices_per_node: 4
-  device_ids_per_node: [0,1,2,3]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
   verify_correctness: on
   collective:
     collective_name: broadcast
@@ -422,14 +540,18 @@ bcast-ring:
     add_mxm_compute: off
     payload:
       dtype: float32
-      count: 
+      count:
       buffer_size: 10MB
 
 bcast-double_tree:
   comm_group: across_node
   num_compute_nodes: 1024
   num_devices_per_node: 4
-  device_ids_per_node: [0,1,2,3]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
   verify_correctness: on
   collective:
     collective_name: broadcast
@@ -441,14 +563,18 @@ bcast-double_tree:
     add_mxm_compute: off
     payload:
       dtype: float32
-      count: 
+      count:
       buffer_size: 10MB
 
 bcast-naive:
   comm_group: across_node
   num_compute_nodes: 1024
   num_devices_per_node: 4
-  device_ids_per_node: [0,1,2,3]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
   verify_correctness: on
   collective:
     collective_name: broadcast
@@ -460,14 +586,18 @@ bcast-naive:
     add_mxm_compute: off
     payload:
       dtype: float32
-      count: 
+      count:
       buffer_size: 10MB
 
 reduce-direct:
   comm_group: across_node
   num_compute_nodes: 1024
   num_devices_per_node: 4
-  device_ids_per_node: [0,1,2,3]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
   verify_correctness: on
   collective:
     collective_name: reduce
@@ -479,14 +609,18 @@ reduce-direct:
     add_mxm_compute: off
     payload:
       dtype: float32
-      count: 
+      count:
       buffer_size: 10MB
 
 reduce-rabenseifner:
   comm_group: across_node
   num_compute_nodes: 1024
   num_devices_per_node: 4
-  device_ids_per_node: [0,1,2,3]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
   verify_correctness: on
   collective:
     collective_name: reduce
@@ -498,14 +632,18 @@ reduce-rabenseifner:
     add_mxm_compute: off
     payload:
       dtype: float32
-      count: 
+      count:
       buffer_size: 10MB
 
 reduce-tree:
   comm_group: across_node
   num_compute_nodes: 1024
   num_devices_per_node: 4
-  device_ids_per_node: [0,1,2,3]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
   verify_correctness: on
   collective:
     collective_name: reduce
@@ -517,14 +655,18 @@ reduce-tree:
     add_mxm_compute: off
     payload:
       dtype: float32
-      count: 
+      count:
       buffer_size: 10MB
 
 reduce-double_tree:
   comm_group: across_node
   num_compute_nodes: 1024
   num_devices_per_node: 4
-  device_ids_per_node: [0,1,2,3]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
   verify_correctness: on
   collective:
     collective_name: reduce
@@ -536,14 +678,18 @@ reduce-double_tree:
     add_mxm_compute: off
     payload:
       dtype: float32
-      count: 
+      count:
       buffer_size: 10MB
 
 reduce_scatter-direct:
   comm_group: across_node
   num_compute_nodes: 1024
   num_devices_per_node: 4
-  device_ids_per_node: [0,1,2,3]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
   verify_correctness: on
   collective:
     collective_name: reducescatter
@@ -555,14 +701,18 @@ reduce_scatter-direct:
     add_mxm_compute: off
     payload:
       dtype: float32
-      count: 
+      count:
       buffer_size: 10MB
 
 reduce_scatter-ring:
   comm_group: across_node
   num_compute_nodes: 1024
   num_devices_per_node: 4
-  device_ids_per_node: [0,1,2,3]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
   verify_correctness: on
   collective:
     collective_name: reducescatter
@@ -574,5 +724,5 @@ reduce_scatter-ring:
     add_mxm_compute: off
     payload:
       dtype: float32
-      count: 
+      count:
       buffer_size: 10MB

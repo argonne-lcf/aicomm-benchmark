@@ -26,13 +26,13 @@ Two independent defects in this benchmark, both in the measuring code.
 
 ### 1. All ranks used the same GPU tile
 
-`dl_comm/ccl/ccl_bench.cpp` selected its device with:
+The benchmark (now `aicomm_benchmark/ccl/ccl_bench.cpp`) selected its device with:
 
 ```cpp
 sycl::queue q{sycl::gpu_selector_v};
 ```
 
-and `dl_comm/transfer/pci_fixed.cpp` used a default-constructed `sycl::queue`.
+and the transfer test (now `aicomm_benchmark/transfer/pci_fixed.cpp`) used a default-constructed `sycl::queue`.
 
 Aurora runs with `ZE_FLAT_DEVICE_HIERARCHY=FLAT`, so each of the 12 tiles
 enumerates as a separate root device. Both forms return the *same* device on

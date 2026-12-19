@@ -1,0 +1,636 @@
+{
+  "layouts": {
+    "0.25": [
+      {
+        "operation": "allreduce",
+        "bucket_index": 0,
+        "shape": [
+          262144
+        ],
+        "numel": 262144,
+        "dtype": "float32",
+        "logical_bytes": 1048576,
+        "parameter_shapes": [
+          [
+            1024,
+            256
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1
+        ],
+        "backend": "gloo",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.5,
+        "predecessor": null
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 1,
+        "shape": [
+          131328
+        ],
+        "numel": 131328,
+        "dtype": "float32",
+        "logical_bytes": 525312,
+        "parameter_shapes": [
+          [
+            256
+          ],
+          [
+            256,
+            512
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1
+        ],
+        "backend": "gloo",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.5,
+        "predecessor": 0
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 2,
+        "shape": [
+          131072
+        ],
+        "numel": 131072,
+        "dtype": "float32",
+        "logical_bytes": 524288,
+        "parameter_shapes": [
+          [
+            512,
+            256
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1
+        ],
+        "backend": "gloo",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.5,
+        "predecessor": 1
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 3,
+        "shape": [
+          131072
+        ],
+        "numel": 131072,
+        "dtype": "float32",
+        "logical_bytes": 524288,
+        "parameter_shapes": [
+          [
+            512,
+            256
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1
+        ],
+        "backend": "gloo",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.5,
+        "predecessor": 2
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 4,
+        "shape": [
+          65792
+        ],
+        "numel": 65792,
+        "dtype": "float32",
+        "logical_bytes": 263168,
+        "parameter_shapes": [
+          [
+            256
+          ],
+          [
+            256,
+            256
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1
+        ],
+        "backend": "gloo",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.5,
+        "predecessor": 3
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 5,
+        "shape": [
+          65536
+        ],
+        "numel": 65536,
+        "dtype": "float32",
+        "logical_bytes": 262144,
+        "parameter_shapes": [
+          [
+            256,
+            256
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1
+        ],
+        "backend": "gloo",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.5,
+        "predecessor": 4
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 6,
+        "shape": [
+          65536
+        ],
+        "numel": 65536,
+        "dtype": "float32",
+        "logical_bytes": 262144,
+        "parameter_shapes": [
+          [
+            256,
+            256
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1
+        ],
+        "backend": "gloo",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.5,
+        "predecessor": 5
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 7,
+        "shape": [
+          65536
+        ],
+        "numel": 65536,
+        "dtype": "float32",
+        "logical_bytes": 262144,
+        "parameter_shapes": [
+          [
+            256,
+            256
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1
+        ],
+        "backend": "gloo",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.5,
+        "predecessor": 6
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 8,
+        "shape": [
+          131328
+        ],
+        "numel": 131328,
+        "dtype": "float32",
+        "logical_bytes": 525312,
+        "parameter_shapes": [
+          [
+            256
+          ],
+          [
+            256,
+            512
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1
+        ],
+        "backend": "gloo",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.5,
+        "predecessor": 7
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 9,
+        "shape": [
+          131072
+        ],
+        "numel": 131072,
+        "dtype": "float32",
+        "logical_bytes": 524288,
+        "parameter_shapes": [
+          [
+            512,
+            256
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1
+        ],
+        "backend": "gloo",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.5,
+        "predecessor": 8
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 10,
+        "shape": [
+          131072
+        ],
+        "numel": 131072,
+        "dtype": "float32",
+        "logical_bytes": 524288,
+        "parameter_shapes": [
+          [
+            512,
+            256
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1
+        ],
+        "backend": "gloo",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.5,
+        "predecessor": 9
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 11,
+        "shape": [
+          65792
+        ],
+        "numel": 65792,
+        "dtype": "float32",
+        "logical_bytes": 263168,
+        "parameter_shapes": [
+          [
+            256
+          ],
+          [
+            256,
+            256
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1
+        ],
+        "backend": "gloo",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.5,
+        "predecessor": 10
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 12,
+        "shape": [
+          65536
+        ],
+        "numel": 65536,
+        "dtype": "float32",
+        "logical_bytes": 262144,
+        "parameter_shapes": [
+          [
+            256,
+            256
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1
+        ],
+        "backend": "gloo",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.5,
+        "predecessor": 11
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 13,
+        "shape": [
+          65536
+        ],
+        "numel": 65536,
+        "dtype": "float32",
+        "logical_bytes": 262144,
+        "parameter_shapes": [
+          [
+            256,
+            256
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1
+        ],
+        "backend": "gloo",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.5,
+        "predecessor": 12
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 14,
+        "shape": [
+          65536
+        ],
+        "numel": 65536,
+        "dtype": "float32",
+        "logical_bytes": 262144,
+        "parameter_shapes": [
+          [
+            256,
+            256
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1
+        ],
+        "backend": "gloo",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.5,
+        "predecessor": 13
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 15,
+        "shape": [
+          262400
+        ],
+        "numel": 262400,
+        "dtype": "float32",
+        "logical_bytes": 1049600,
+        "parameter_shapes": [
+          [
+            256
+          ],
+          [
+            1024,
+            256
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1
+        ],
+        "backend": "gloo",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.5,
+        "predecessor": 14
+      }
+    ],
+    "1": [
+      {
+        "operation": "allreduce",
+        "bucket_index": 0,
+        "shape": [
+          262144
+        ],
+        "numel": 262144,
+        "dtype": "float32",
+        "logical_bytes": 1048576,
+        "parameter_shapes": [
+          [
+            1024,
+            256
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1
+        ],
+        "backend": "gloo",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.5,
+        "predecessor": null
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 1,
+        "shape": [
+          262400
+        ],
+        "numel": 262400,
+        "dtype": "float32",
+        "logical_bytes": 1049600,
+        "parameter_shapes": [
+          [
+            256
+          ],
+          [
+            256,
+            512
+          ],
+          [
+            512,
+            256
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1
+        ],
+        "backend": "gloo",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.5,
+        "predecessor": 0
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 2,
+        "shape": [
+          262400
+        ],
+        "numel": 262400,
+        "dtype": "float32",
+        "logical_bytes": 1049600,
+        "parameter_shapes": [
+          [
+            512,
+            256
+          ],
+          [
+            256
+          ],
+          [
+            256,
+            256
+          ],
+          [
+            256,
+            256
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1
+        ],
+        "backend": "gloo",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.5,
+        "predecessor": 1
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 3,
+        "shape": [
+          262400
+        ],
+        "numel": 262400,
+        "dtype": "float32",
+        "logical_bytes": 1049600,
+        "parameter_shapes": [
+          [
+            256,
+            256
+          ],
+          [
+            256,
+            256
+          ],
+          [
+            256
+          ],
+          [
+            256,
+            512
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1
+        ],
+        "backend": "gloo",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.5,
+        "predecessor": 2
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 4,
+        "shape": [
+          262144
+        ],
+        "numel": 262144,
+        "dtype": "float32",
+        "logical_bytes": 1048576,
+        "parameter_shapes": [
+          [
+            512,
+            256
+          ],
+          [
+            512,
+            256
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1
+        ],
+        "backend": "gloo",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.5,
+        "predecessor": 3
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 5,
+        "shape": [
+          262400
+        ],
+        "numel": 262400,
+        "dtype": "float32",
+        "logical_bytes": 1049600,
+        "parameter_shapes": [
+          [
+            256
+          ],
+          [
+            256,
+            256
+          ],
+          [
+            256,
+            256
+          ],
+          [
+            256,
+            256
+          ],
+          [
+            256,
+            256
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1
+        ],
+        "backend": "gloo",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.5,
+        "predecessor": 4
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 6,
+        "shape": [
+          262400
+        ],
+        "numel": 262400,
+        "dtype": "float32",
+        "logical_bytes": 1049600,
+        "parameter_shapes": [
+          [
+            256
+          ],
+          [
+            1024,
+            256
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1
+        ],
+        "backend": "gloo",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.5,
+        "predecessor": 5
+      }
+    ]
+  },
+  "source_hashes": {
+    "../hardware/results/9228651/cap0.25-repeat0/rank0.json": "46cb3a821aaddcdb6506f537dd1fcdd6275bd923dc7358ac872ccb3cdfd6f05e",
+    "../hardware/results/9228651/cap0.25-repeat0/rank1.json": "8b58f3b1bf73ae590d3652d060b36f104c0fc8769e98cefcd1b20aeceba9f76a",
+    "../hardware/results/9228651/cap0.25-repeat1/rank0.json": "047eee9a858b66dcb077c89d97a2b5d4cbda79d0ca6e56e5507ba63a51815ada",
+    "../hardware/results/9228651/cap0.25-repeat1/rank1.json": "c26dfed1dd70e8aedaf55d93da1023fe882b934d3f8e1f18684ccf9c97d7cffd",
+    "../hardware/results/9228651/cap1-repeat0/rank0.json": "97eaa2ff22683a016e8a49008753e661112c1b0c54ac0ff8a0bcade11c3d9ae2",
+    "../hardware/results/9228651/cap1-repeat0/rank1.json": "3073444bc8466d5bfb66240b73e9e4440a479bffb42169f4376beb5098e44aba",
+    "../hardware/results/9228651/cap1-repeat1/rank0.json": "262b47c9aa874234889c1e49a1bc7c58346926e6242982dde85a00f6c284aca8",
+    "../hardware/results/9228651/cap1-repeat1/rank1.json": "0b50c2f9e5c047cd4e9a00d669561f9cb23652b67fc51d53dbf21bb15697bc70"
+  }
+}

@@ -31,7 +31,7 @@ def _main_dist_calls_used():
 
 
 def _all_dist_calls_in_package():
-    """Every dist.<name> anywhere in aicomm, excluding the adapter itself."""
+    """Every dist.<name> anywhere in aicomm_benchmark, excluding the adapter itself."""
     names = set()
     for py in PKG.rglob("*.py"):
         if py.name == "torchcomms_backend.py":
@@ -60,7 +60,7 @@ def _dist_call_kwargs_in_package():
 
 
 def test_adapter_covers_every_dist_call_in_the_whole_package():
-    """Scan all of aicomm, not just the two obvious files.
+    """Scan all of aicomm_benchmark, not just the two obvious files.
 
     The first version of this test checked collectives.py and aicomm_main.py
     only. comm_setup.py, system_info.py, validation.py and correctness.py also
@@ -71,7 +71,7 @@ def test_adapter_covers_every_dist_call_in_the_whole_package():
     missing = [n for n in used if not hasattr(tcb.TorchCommsDist, n)]
     assert not missing, (
         f"TorchCommsDist is missing {missing}. Full surface used across "
-        f"aicomm: {used}"
+        f"aicomm_benchmark: {used}"
     )
 
 

@@ -1,19 +1,21 @@
 # Default one-XPU smoke configuration; supply --config-path/--config-name for production.
-framework        : pytorch
-ccl_backend      : ccl
-extended_logging : off
-barrier          : on
-device_type      : gpu
-memory_source    : gpu
+framework: pytorch
+ccl_backend: ccl
+extended_logging: off
+barrier: on
+device_type: gpu
+memory_source: gpu
 
-order_of_run: [simple-allreduce]
+order_of_run:
+  - simple-allreduce
 
 simple-allreduce:
 
   comm_group: flatview
   num_compute_nodes: 1
   num_devices_per_node: 1
-  device_ids_per_node: [0]
+  device_ids_per_node:
+    - 0
   verify_correctness: on
   collective:
     collective_name: allreduce
@@ -25,10 +27,5 @@ simple-allreduce:
     add_mxm_compute: off
     payload:
       dtype: float32
-      count: 
+      count:
       buffer_size: 100KB
-
-
-
-
-      

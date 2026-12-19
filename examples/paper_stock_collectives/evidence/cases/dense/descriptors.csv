@@ -1,0 +1,963 @@
+run,case,position,phase,bucket,layer_plan_inferred,projection_plan_inferred,predecessor,dependency,shape,parameter_shapes,group_ranks,dtype,per_rank_bytes,reduction,shape_signature_interpretation,dominant_matrix_layer_inferred
+12461-p0,cap25,0,backward,0,,,,gradient bucket ready; mean follows SUM,[525336576],"[[128256,4096]]","[0,1,2,3]",bfloat16,1050673152,sum,vocabulary-width matrix,
+12461-p0,cap25,1,backward,1,,,0,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,31
+12461-p0,cap25,2,backward,2,,,1,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),31
+12461-p0,cap25,3,backward,3,,,2,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),31
+12461-p0,cap25,4,backward,4,,,3,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,31
+12461-p0,cap25,5,backward,5,,,4,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,31
+12461-p0,cap25,6,backward,6,,,5,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,30
+12461-p0,cap25,7,backward,7,,,6,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),30
+12461-p0,cap25,8,backward,8,,,7,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),30
+12461-p0,cap25,9,backward,9,,,8,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,30
+12461-p0,cap25,10,backward,10,,,9,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,30
+12461-p0,cap25,11,backward,11,,,10,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,29
+12461-p0,cap25,12,backward,12,,,11,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),29
+12461-p0,cap25,13,backward,13,,,12,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),29
+12461-p0,cap25,14,backward,14,,,13,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,29
+12461-p0,cap25,15,backward,15,,,14,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,29
+12461-p0,cap25,16,backward,16,,,15,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,28
+12461-p0,cap25,17,backward,17,,,16,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),28
+12461-p0,cap25,18,backward,18,,,17,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),28
+12461-p0,cap25,19,backward,19,,,18,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,28
+12461-p0,cap25,20,backward,20,,,19,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,28
+12461-p0,cap25,21,backward,21,,,20,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,27
+12461-p0,cap25,22,backward,22,,,21,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),27
+12461-p0,cap25,23,backward,23,,,22,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),27
+12461-p0,cap25,24,backward,24,,,23,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,27
+12461-p0,cap25,25,backward,25,,,24,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,27
+12461-p0,cap25,26,backward,26,,,25,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,26
+12461-p0,cap25,27,backward,27,,,26,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),26
+12461-p0,cap25,28,backward,28,,,27,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),26
+12461-p0,cap25,29,backward,29,,,28,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,26
+12461-p0,cap25,30,backward,30,,,29,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,26
+12461-p0,cap25,31,backward,31,,,30,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,25
+12461-p0,cap25,32,backward,32,,,31,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),25
+12461-p0,cap25,33,backward,33,,,32,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),25
+12461-p0,cap25,34,backward,34,,,33,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,25
+12461-p0,cap25,35,backward,35,,,34,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,25
+12461-p0,cap25,36,backward,36,,,35,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,24
+12461-p0,cap25,37,backward,37,,,36,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),24
+12461-p0,cap25,38,backward,38,,,37,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),24
+12461-p0,cap25,39,backward,39,,,38,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,24
+12461-p0,cap25,40,backward,40,,,39,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,24
+12461-p0,cap25,41,backward,41,,,40,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,23
+12461-p0,cap25,42,backward,42,,,41,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),23
+12461-p0,cap25,43,backward,43,,,42,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),23
+12461-p0,cap25,44,backward,44,,,43,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,23
+12461-p0,cap25,45,backward,45,,,44,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,23
+12461-p0,cap25,46,backward,46,,,45,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,22
+12461-p0,cap25,47,backward,47,,,46,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),22
+12461-p0,cap25,48,backward,48,,,47,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),22
+12461-p0,cap25,49,backward,49,,,48,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,22
+12461-p0,cap25,50,backward,50,,,49,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,22
+12461-p0,cap25,51,backward,51,,,50,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,21
+12461-p0,cap25,52,backward,52,,,51,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),21
+12461-p0,cap25,53,backward,53,,,52,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),21
+12461-p0,cap25,54,backward,54,,,53,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,21
+12461-p0,cap25,55,backward,55,,,54,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,21
+12461-p0,cap25,56,backward,56,,,55,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,20
+12461-p0,cap25,57,backward,57,,,56,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),20
+12461-p0,cap25,58,backward,58,,,57,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),20
+12461-p0,cap25,59,backward,59,,,58,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,20
+12461-p0,cap25,60,backward,60,,,59,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,20
+12461-p0,cap25,61,backward,61,,,60,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,19
+12461-p0,cap25,62,backward,62,,,61,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),19
+12461-p0,cap25,63,backward,63,,,62,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),19
+12461-p0,cap25,64,backward,64,,,63,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,19
+12461-p0,cap25,65,backward,65,,,64,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,19
+12461-p0,cap25,66,backward,66,,,65,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,18
+12461-p0,cap25,67,backward,67,,,66,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),18
+12461-p0,cap25,68,backward,68,,,67,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),18
+12461-p0,cap25,69,backward,69,,,68,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,18
+12461-p0,cap25,70,backward,70,,,69,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,18
+12461-p0,cap25,71,backward,71,,,70,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,17
+12461-p0,cap25,72,backward,72,,,71,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),17
+12461-p0,cap25,73,backward,73,,,72,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),17
+12461-p0,cap25,74,backward,74,,,73,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,17
+12461-p0,cap25,75,backward,75,,,74,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,17
+12461-p0,cap25,76,backward,76,,,75,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,16
+12461-p0,cap25,77,backward,77,,,76,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),16
+12461-p0,cap25,78,backward,78,,,77,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),16
+12461-p0,cap25,79,backward,79,,,78,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,16
+12461-p0,cap25,80,backward,80,,,79,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,16
+12461-p0,cap25,81,backward,81,,,80,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,15
+12461-p0,cap25,82,backward,82,,,81,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),15
+12461-p0,cap25,83,backward,83,,,82,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),15
+12461-p0,cap25,84,backward,84,,,83,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,15
+12461-p0,cap25,85,backward,85,,,84,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,15
+12461-p0,cap25,86,backward,86,,,85,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,14
+12461-p0,cap25,87,backward,87,,,86,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),14
+12461-p0,cap25,88,backward,88,,,87,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),14
+12461-p0,cap25,89,backward,89,,,88,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,14
+12461-p0,cap25,90,backward,90,,,89,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,14
+12461-p0,cap25,91,backward,91,,,90,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,13
+12461-p0,cap25,92,backward,92,,,91,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),13
+12461-p0,cap25,93,backward,93,,,92,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),13
+12461-p0,cap25,94,backward,94,,,93,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,13
+12461-p0,cap25,95,backward,95,,,94,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,13
+12461-p0,cap25,96,backward,96,,,95,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,12
+12461-p0,cap25,97,backward,97,,,96,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),12
+12461-p0,cap25,98,backward,98,,,97,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),12
+12461-p0,cap25,99,backward,99,,,98,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,12
+12461-p0,cap25,100,backward,100,,,99,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,12
+12461-p0,cap25,101,backward,101,,,100,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,11
+12461-p0,cap25,102,backward,102,,,101,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),11
+12461-p0,cap25,103,backward,103,,,102,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),11
+12461-p0,cap25,104,backward,104,,,103,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,11
+12461-p0,cap25,105,backward,105,,,104,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,11
+12461-p0,cap25,106,backward,106,,,105,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,10
+12461-p0,cap25,107,backward,107,,,106,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),10
+12461-p0,cap25,108,backward,108,,,107,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),10
+12461-p0,cap25,109,backward,109,,,108,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,10
+12461-p0,cap25,110,backward,110,,,109,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,10
+12461-p0,cap25,111,backward,111,,,110,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,9
+12461-p0,cap25,112,backward,112,,,111,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),9
+12461-p0,cap25,113,backward,113,,,112,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),9
+12461-p0,cap25,114,backward,114,,,113,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,9
+12461-p0,cap25,115,backward,115,,,114,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,9
+12461-p0,cap25,116,backward,116,,,115,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,8
+12461-p0,cap25,117,backward,117,,,116,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),8
+12461-p0,cap25,118,backward,118,,,117,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),8
+12461-p0,cap25,119,backward,119,,,118,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,8
+12461-p0,cap25,120,backward,120,,,119,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,8
+12461-p0,cap25,121,backward,121,,,120,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,7
+12461-p0,cap25,122,backward,122,,,121,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),7
+12461-p0,cap25,123,backward,123,,,122,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),7
+12461-p0,cap25,124,backward,124,,,123,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,7
+12461-p0,cap25,125,backward,125,,,124,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,7
+12461-p0,cap25,126,backward,126,,,125,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,6
+12461-p0,cap25,127,backward,127,,,126,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),6
+12461-p0,cap25,128,backward,128,,,127,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),6
+12461-p0,cap25,129,backward,129,,,128,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,6
+12461-p0,cap25,130,backward,130,,,129,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,6
+12461-p0,cap25,131,backward,131,,,130,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,5
+12461-p0,cap25,132,backward,132,,,131,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),5
+12461-p0,cap25,133,backward,133,,,132,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),5
+12461-p0,cap25,134,backward,134,,,133,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,5
+12461-p0,cap25,135,backward,135,,,134,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,5
+12461-p0,cap25,136,backward,136,,,135,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,4
+12461-p0,cap25,137,backward,137,,,136,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),4
+12461-p0,cap25,138,backward,138,,,137,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),4
+12461-p0,cap25,139,backward,139,,,138,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,4
+12461-p0,cap25,140,backward,140,,,139,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,4
+12461-p0,cap25,141,backward,141,,,140,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,3
+12461-p0,cap25,142,backward,142,,,141,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),3
+12461-p0,cap25,143,backward,143,,,142,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),3
+12461-p0,cap25,144,backward,144,,,143,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,3
+12461-p0,cap25,145,backward,145,,,144,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,3
+12461-p0,cap25,146,backward,146,,,145,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,2
+12461-p0,cap25,147,backward,147,,,146,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),2
+12461-p0,cap25,148,backward,148,,,147,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),2
+12461-p0,cap25,149,backward,149,,,148,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,2
+12461-p0,cap25,150,backward,150,,,149,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,2
+12461-p0,cap25,151,backward,151,,,150,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,1
+12461-p0,cap25,152,backward,152,,,151,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),1
+12461-p0,cap25,153,backward,153,,,152,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),1
+12461-p0,cap25,154,backward,154,,,153,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,1
+12461-p0,cap25,155,backward,155,,,154,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,1
+12461-p0,cap25,156,backward,156,,,155,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,0
+12461-p0,cap25,157,backward,157,,,156,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),0
+12461-p0,cap25,158,backward,158,,,157,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),0
+12461-p0,cap25,159,backward,159,,,158,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,0
+12461-p0,cap25,160,backward,160,,,159,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,0
+12461-p0,cap25,161,backward,161,,,160,gradient bucket ready; mean follows SUM,[525340672],"[[4096],[128256,4096]]","[0,1,2,3]",bfloat16,1050681344,sum,norm vector + vocabulary-width matrix,
+9228693-p0,cap25,0,backward,0,,,,gradient bucket ready; mean follows SUM,[525336576],"[[128256,4096]]","[0,1,2,3]",bfloat16,1050673152,sum,vocabulary-width matrix,
+9228693-p0,cap25,1,backward,1,,,0,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,31
+9228693-p0,cap25,2,backward,2,,,1,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),31
+9228693-p0,cap25,3,backward,3,,,2,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),31
+9228693-p0,cap25,4,backward,4,,,3,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,31
+9228693-p0,cap25,5,backward,5,,,4,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,31
+9228693-p0,cap25,6,backward,6,,,5,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,30
+9228693-p0,cap25,7,backward,7,,,6,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),30
+9228693-p0,cap25,8,backward,8,,,7,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),30
+9228693-p0,cap25,9,backward,9,,,8,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,30
+9228693-p0,cap25,10,backward,10,,,9,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,30
+9228693-p0,cap25,11,backward,11,,,10,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,29
+9228693-p0,cap25,12,backward,12,,,11,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),29
+9228693-p0,cap25,13,backward,13,,,12,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),29
+9228693-p0,cap25,14,backward,14,,,13,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,29
+9228693-p0,cap25,15,backward,15,,,14,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,29
+9228693-p0,cap25,16,backward,16,,,15,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,28
+9228693-p0,cap25,17,backward,17,,,16,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),28
+9228693-p0,cap25,18,backward,18,,,17,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),28
+9228693-p0,cap25,19,backward,19,,,18,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,28
+9228693-p0,cap25,20,backward,20,,,19,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,28
+9228693-p0,cap25,21,backward,21,,,20,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,27
+9228693-p0,cap25,22,backward,22,,,21,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),27
+9228693-p0,cap25,23,backward,23,,,22,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),27
+9228693-p0,cap25,24,backward,24,,,23,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,27
+9228693-p0,cap25,25,backward,25,,,24,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,27
+9228693-p0,cap25,26,backward,26,,,25,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,26
+9228693-p0,cap25,27,backward,27,,,26,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),26
+9228693-p0,cap25,28,backward,28,,,27,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),26
+9228693-p0,cap25,29,backward,29,,,28,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,26
+9228693-p0,cap25,30,backward,30,,,29,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,26
+9228693-p0,cap25,31,backward,31,,,30,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,25
+9228693-p0,cap25,32,backward,32,,,31,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),25
+9228693-p0,cap25,33,backward,33,,,32,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),25
+9228693-p0,cap25,34,backward,34,,,33,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,25
+9228693-p0,cap25,35,backward,35,,,34,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,25
+9228693-p0,cap25,36,backward,36,,,35,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,24
+9228693-p0,cap25,37,backward,37,,,36,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),24
+9228693-p0,cap25,38,backward,38,,,37,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),24
+9228693-p0,cap25,39,backward,39,,,38,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,24
+9228693-p0,cap25,40,backward,40,,,39,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,24
+9228693-p0,cap25,41,backward,41,,,40,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,23
+9228693-p0,cap25,42,backward,42,,,41,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),23
+9228693-p0,cap25,43,backward,43,,,42,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),23
+9228693-p0,cap25,44,backward,44,,,43,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,23
+9228693-p0,cap25,45,backward,45,,,44,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,23
+9228693-p0,cap25,46,backward,46,,,45,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,22
+9228693-p0,cap25,47,backward,47,,,46,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),22
+9228693-p0,cap25,48,backward,48,,,47,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),22
+9228693-p0,cap25,49,backward,49,,,48,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,22
+9228693-p0,cap25,50,backward,50,,,49,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,22
+9228693-p0,cap25,51,backward,51,,,50,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,21
+9228693-p0,cap25,52,backward,52,,,51,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),21
+9228693-p0,cap25,53,backward,53,,,52,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),21
+9228693-p0,cap25,54,backward,54,,,53,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,21
+9228693-p0,cap25,55,backward,55,,,54,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,21
+9228693-p0,cap25,56,backward,56,,,55,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,20
+9228693-p0,cap25,57,backward,57,,,56,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),20
+9228693-p0,cap25,58,backward,58,,,57,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),20
+9228693-p0,cap25,59,backward,59,,,58,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,20
+9228693-p0,cap25,60,backward,60,,,59,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,20
+9228693-p0,cap25,61,backward,61,,,60,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,19
+9228693-p0,cap25,62,backward,62,,,61,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),19
+9228693-p0,cap25,63,backward,63,,,62,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),19
+9228693-p0,cap25,64,backward,64,,,63,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,19
+9228693-p0,cap25,65,backward,65,,,64,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,19
+9228693-p0,cap25,66,backward,66,,,65,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,18
+9228693-p0,cap25,67,backward,67,,,66,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),18
+9228693-p0,cap25,68,backward,68,,,67,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),18
+9228693-p0,cap25,69,backward,69,,,68,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,18
+9228693-p0,cap25,70,backward,70,,,69,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,18
+9228693-p0,cap25,71,backward,71,,,70,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,17
+9228693-p0,cap25,72,backward,72,,,71,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),17
+9228693-p0,cap25,73,backward,73,,,72,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),17
+9228693-p0,cap25,74,backward,74,,,73,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,17
+9228693-p0,cap25,75,backward,75,,,74,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,17
+9228693-p0,cap25,76,backward,76,,,75,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,16
+9228693-p0,cap25,77,backward,77,,,76,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),16
+9228693-p0,cap25,78,backward,78,,,77,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),16
+9228693-p0,cap25,79,backward,79,,,78,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,16
+9228693-p0,cap25,80,backward,80,,,79,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,16
+9228693-p0,cap25,81,backward,81,,,80,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,15
+9228693-p0,cap25,82,backward,82,,,81,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),15
+9228693-p0,cap25,83,backward,83,,,82,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),15
+9228693-p0,cap25,84,backward,84,,,83,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,15
+9228693-p0,cap25,85,backward,85,,,84,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,15
+9228693-p0,cap25,86,backward,86,,,85,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,14
+9228693-p0,cap25,87,backward,87,,,86,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),14
+9228693-p0,cap25,88,backward,88,,,87,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),14
+9228693-p0,cap25,89,backward,89,,,88,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,14
+9228693-p0,cap25,90,backward,90,,,89,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,14
+9228693-p0,cap25,91,backward,91,,,90,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,13
+9228693-p0,cap25,92,backward,92,,,91,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),13
+9228693-p0,cap25,93,backward,93,,,92,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),13
+9228693-p0,cap25,94,backward,94,,,93,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,13
+9228693-p0,cap25,95,backward,95,,,94,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,13
+9228693-p0,cap25,96,backward,96,,,95,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,12
+9228693-p0,cap25,97,backward,97,,,96,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),12
+9228693-p0,cap25,98,backward,98,,,97,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),12
+9228693-p0,cap25,99,backward,99,,,98,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,12
+9228693-p0,cap25,100,backward,100,,,99,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,12
+9228693-p0,cap25,101,backward,101,,,100,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,11
+9228693-p0,cap25,102,backward,102,,,101,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),11
+9228693-p0,cap25,103,backward,103,,,102,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),11
+9228693-p0,cap25,104,backward,104,,,103,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,11
+9228693-p0,cap25,105,backward,105,,,104,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,11
+9228693-p0,cap25,106,backward,106,,,105,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,10
+9228693-p0,cap25,107,backward,107,,,106,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),10
+9228693-p0,cap25,108,backward,108,,,107,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),10
+9228693-p0,cap25,109,backward,109,,,108,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,10
+9228693-p0,cap25,110,backward,110,,,109,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,10
+9228693-p0,cap25,111,backward,111,,,110,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,9
+9228693-p0,cap25,112,backward,112,,,111,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),9
+9228693-p0,cap25,113,backward,113,,,112,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),9
+9228693-p0,cap25,114,backward,114,,,113,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,9
+9228693-p0,cap25,115,backward,115,,,114,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,9
+9228693-p0,cap25,116,backward,116,,,115,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,8
+9228693-p0,cap25,117,backward,117,,,116,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),8
+9228693-p0,cap25,118,backward,118,,,117,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),8
+9228693-p0,cap25,119,backward,119,,,118,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,8
+9228693-p0,cap25,120,backward,120,,,119,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,8
+9228693-p0,cap25,121,backward,121,,,120,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,7
+9228693-p0,cap25,122,backward,122,,,121,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),7
+9228693-p0,cap25,123,backward,123,,,122,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),7
+9228693-p0,cap25,124,backward,124,,,123,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,7
+9228693-p0,cap25,125,backward,125,,,124,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,7
+9228693-p0,cap25,126,backward,126,,,125,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,6
+9228693-p0,cap25,127,backward,127,,,126,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),6
+9228693-p0,cap25,128,backward,128,,,127,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),6
+9228693-p0,cap25,129,backward,129,,,128,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,6
+9228693-p0,cap25,130,backward,130,,,129,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,6
+9228693-p0,cap25,131,backward,131,,,130,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,5
+9228693-p0,cap25,132,backward,132,,,131,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),5
+9228693-p0,cap25,133,backward,133,,,132,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),5
+9228693-p0,cap25,134,backward,134,,,133,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,5
+9228693-p0,cap25,135,backward,135,,,134,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,5
+9228693-p0,cap25,136,backward,136,,,135,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,4
+9228693-p0,cap25,137,backward,137,,,136,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),4
+9228693-p0,cap25,138,backward,138,,,137,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),4
+9228693-p0,cap25,139,backward,139,,,138,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,4
+9228693-p0,cap25,140,backward,140,,,139,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,4
+9228693-p0,cap25,141,backward,141,,,140,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,3
+9228693-p0,cap25,142,backward,142,,,141,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),3
+9228693-p0,cap25,143,backward,143,,,142,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),3
+9228693-p0,cap25,144,backward,144,,,143,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,3
+9228693-p0,cap25,145,backward,145,,,144,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,3
+9228693-p0,cap25,146,backward,146,,,145,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,2
+9228693-p0,cap25,147,backward,147,,,146,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),2
+9228693-p0,cap25,148,backward,148,,,147,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),2
+9228693-p0,cap25,149,backward,149,,,148,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,2
+9228693-p0,cap25,150,backward,150,,,149,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,2
+9228693-p0,cap25,151,backward,151,,,150,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,1
+9228693-p0,cap25,152,backward,152,,,151,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),1
+9228693-p0,cap25,153,backward,153,,,152,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),1
+9228693-p0,cap25,154,backward,154,,,153,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,1
+9228693-p0,cap25,155,backward,155,,,154,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,1
+9228693-p0,cap25,156,backward,156,,,155,gradient bucket ready; mean follows SUM,[58724352],"[[4096],[4096,14336]]","[0,1,2,3]",bfloat16,117448704,sum,norm vector + MLP output matrix,0
+9228693-p0,cap25,157,backward,157,,,156,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),0
+9228693-p0,cap25,158,backward,158,,,157,gradient bucket ready; mean follows SUM,[58720256],"[[14336,4096]]","[0,1,2,3]",bfloat16,117440512,sum,MLP input matrix (gate vs up not observed),0
+9228693-p0,cap25,159,backward,159,,,158,gradient bucket ready; mean follows SUM,[16781312],"[[4096],[4096,4096]]","[0,1,2,3]",bfloat16,33562624,sum,norm vector + square attention matrix,0
+9228693-p0,cap25,160,backward,160,,,159,gradient bucket ready; mean follows SUM,[25165824],"[[1024,4096],[1024,4096],[4096,4096]]","[0,1,2,3]",bfloat16,50331648,sum,two KV-width + one hidden-width attention matrices,0
+9228693-p0,cap25,161,backward,161,,,160,gradient bucket ready; mean follows SUM,[525340672],"[[4096],[128256,4096]]","[0,1,2,3]",bfloat16,1050681344,sum,norm vector + vocabulary-width matrix,
+9228927-p0,128-prefill,0,prefill,,0,self_attn.o_proj,,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,1,prefill,,0,mlp.down_proj,0,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,2,prefill,,1,self_attn.o_proj,1,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,3,prefill,,1,mlp.down_proj,2,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,4,prefill,,2,self_attn.o_proj,3,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,5,prefill,,2,mlp.down_proj,4,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,6,prefill,,3,self_attn.o_proj,5,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,7,prefill,,3,mlp.down_proj,6,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,8,prefill,,4,self_attn.o_proj,7,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,9,prefill,,4,mlp.down_proj,8,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,10,prefill,,5,self_attn.o_proj,9,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,11,prefill,,5,mlp.down_proj,10,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,12,prefill,,6,self_attn.o_proj,11,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,13,prefill,,6,mlp.down_proj,12,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,14,prefill,,7,self_attn.o_proj,13,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,15,prefill,,7,mlp.down_proj,14,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,16,prefill,,8,self_attn.o_proj,15,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,17,prefill,,8,mlp.down_proj,16,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,18,prefill,,9,self_attn.o_proj,17,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,19,prefill,,9,mlp.down_proj,18,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,20,prefill,,10,self_attn.o_proj,19,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,21,prefill,,10,mlp.down_proj,20,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,22,prefill,,11,self_attn.o_proj,21,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,23,prefill,,11,mlp.down_proj,22,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,24,prefill,,12,self_attn.o_proj,23,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,25,prefill,,12,mlp.down_proj,24,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,26,prefill,,13,self_attn.o_proj,25,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,27,prefill,,13,mlp.down_proj,26,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,28,prefill,,14,self_attn.o_proj,27,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,29,prefill,,14,mlp.down_proj,28,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,30,prefill,,15,self_attn.o_proj,29,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,31,prefill,,15,mlp.down_proj,30,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,32,prefill,,16,self_attn.o_proj,31,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,33,prefill,,16,mlp.down_proj,32,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,34,prefill,,17,self_attn.o_proj,33,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,35,prefill,,17,mlp.down_proj,34,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,36,prefill,,18,self_attn.o_proj,35,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,37,prefill,,18,mlp.down_proj,36,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,38,prefill,,19,self_attn.o_proj,37,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,39,prefill,,19,mlp.down_proj,38,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,40,prefill,,20,self_attn.o_proj,39,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,41,prefill,,20,mlp.down_proj,40,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,42,prefill,,21,self_attn.o_proj,41,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,43,prefill,,21,mlp.down_proj,42,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,44,prefill,,22,self_attn.o_proj,43,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,45,prefill,,22,mlp.down_proj,44,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,46,prefill,,23,self_attn.o_proj,45,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,47,prefill,,23,mlp.down_proj,46,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,48,prefill,,24,self_attn.o_proj,47,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,49,prefill,,24,mlp.down_proj,48,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,50,prefill,,25,self_attn.o_proj,49,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,51,prefill,,25,mlp.down_proj,50,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,52,prefill,,26,self_attn.o_proj,51,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,53,prefill,,26,mlp.down_proj,52,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,54,prefill,,27,self_attn.o_proj,53,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,55,prefill,,27,mlp.down_proj,54,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,56,prefill,,28,self_attn.o_proj,55,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,57,prefill,,28,mlp.down_proj,56,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,58,prefill,,29,self_attn.o_proj,57,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,59,prefill,,29,mlp.down_proj,58,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,60,prefill,,30,self_attn.o_proj,59,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,61,prefill,,30,mlp.down_proj,60,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,62,prefill,,31,self_attn.o_proj,61,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-prefill,63,prefill,,31,mlp.down_proj,62,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9228927-p0,128-decode,0,decode,,0,self_attn.o_proj,,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,1,decode,,0,mlp.down_proj,0,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,2,decode,,1,self_attn.o_proj,1,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,3,decode,,1,mlp.down_proj,2,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,4,decode,,2,self_attn.o_proj,3,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,5,decode,,2,mlp.down_proj,4,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,6,decode,,3,self_attn.o_proj,5,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,7,decode,,3,mlp.down_proj,6,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,8,decode,,4,self_attn.o_proj,7,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,9,decode,,4,mlp.down_proj,8,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,10,decode,,5,self_attn.o_proj,9,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,11,decode,,5,mlp.down_proj,10,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,12,decode,,6,self_attn.o_proj,11,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,13,decode,,6,mlp.down_proj,12,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,14,decode,,7,self_attn.o_proj,13,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,15,decode,,7,mlp.down_proj,14,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,16,decode,,8,self_attn.o_proj,15,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,17,decode,,8,mlp.down_proj,16,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,18,decode,,9,self_attn.o_proj,17,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,19,decode,,9,mlp.down_proj,18,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,20,decode,,10,self_attn.o_proj,19,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,21,decode,,10,mlp.down_proj,20,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,22,decode,,11,self_attn.o_proj,21,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,23,decode,,11,mlp.down_proj,22,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,24,decode,,12,self_attn.o_proj,23,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,25,decode,,12,mlp.down_proj,24,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,26,decode,,13,self_attn.o_proj,25,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,27,decode,,13,mlp.down_proj,26,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,28,decode,,14,self_attn.o_proj,27,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,29,decode,,14,mlp.down_proj,28,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,30,decode,,15,self_attn.o_proj,29,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,31,decode,,15,mlp.down_proj,30,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,32,decode,,16,self_attn.o_proj,31,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,33,decode,,16,mlp.down_proj,32,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,34,decode,,17,self_attn.o_proj,33,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,35,decode,,17,mlp.down_proj,34,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,36,decode,,18,self_attn.o_proj,35,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,37,decode,,18,mlp.down_proj,36,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,38,decode,,19,self_attn.o_proj,37,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,39,decode,,19,mlp.down_proj,38,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,40,decode,,20,self_attn.o_proj,39,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,41,decode,,20,mlp.down_proj,40,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,42,decode,,21,self_attn.o_proj,41,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,43,decode,,21,mlp.down_proj,42,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,44,decode,,22,self_attn.o_proj,43,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,45,decode,,22,mlp.down_proj,44,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,46,decode,,23,self_attn.o_proj,45,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,47,decode,,23,mlp.down_proj,46,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,48,decode,,24,self_attn.o_proj,47,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,49,decode,,24,mlp.down_proj,48,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,50,decode,,25,self_attn.o_proj,49,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,51,decode,,25,mlp.down_proj,50,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,52,decode,,26,self_attn.o_proj,51,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,53,decode,,26,mlp.down_proj,52,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,54,decode,,27,self_attn.o_proj,53,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,55,decode,,27,mlp.down_proj,54,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,56,decode,,28,self_attn.o_proj,55,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,57,decode,,28,mlp.down_proj,56,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,58,decode,,29,self_attn.o_proj,57,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,59,decode,,29,mlp.down_proj,58,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,60,decode,,30,self_attn.o_proj,59,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,61,decode,,30,mlp.down_proj,60,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,62,decode,,31,self_attn.o_proj,61,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+9228927-p0,128-decode,63,decode,,31,mlp.down_proj,62,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-prefill,0,prefill,,0,self_attn.o_proj,,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,1,prefill,,0,mlp.down_proj,0,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,2,prefill,,1,self_attn.o_proj,1,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,3,prefill,,1,mlp.down_proj,2,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,4,prefill,,2,self_attn.o_proj,3,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,5,prefill,,2,mlp.down_proj,4,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,6,prefill,,3,self_attn.o_proj,5,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,7,prefill,,3,mlp.down_proj,6,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,8,prefill,,4,self_attn.o_proj,7,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,9,prefill,,4,mlp.down_proj,8,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,10,prefill,,5,self_attn.o_proj,9,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,11,prefill,,5,mlp.down_proj,10,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,12,prefill,,6,self_attn.o_proj,11,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,13,prefill,,6,mlp.down_proj,12,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,14,prefill,,7,self_attn.o_proj,13,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,15,prefill,,7,mlp.down_proj,14,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,16,prefill,,8,self_attn.o_proj,15,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,17,prefill,,8,mlp.down_proj,16,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,18,prefill,,9,self_attn.o_proj,17,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,19,prefill,,9,mlp.down_proj,18,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,20,prefill,,10,self_attn.o_proj,19,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,21,prefill,,10,mlp.down_proj,20,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,22,prefill,,11,self_attn.o_proj,21,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,23,prefill,,11,mlp.down_proj,22,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,24,prefill,,12,self_attn.o_proj,23,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,25,prefill,,12,mlp.down_proj,24,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,26,prefill,,13,self_attn.o_proj,25,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,27,prefill,,13,mlp.down_proj,26,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,28,prefill,,14,self_attn.o_proj,27,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,29,prefill,,14,mlp.down_proj,28,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,30,prefill,,15,self_attn.o_proj,29,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,31,prefill,,15,mlp.down_proj,30,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,32,prefill,,16,self_attn.o_proj,31,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,33,prefill,,16,mlp.down_proj,32,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,34,prefill,,17,self_attn.o_proj,33,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,35,prefill,,17,mlp.down_proj,34,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,36,prefill,,18,self_attn.o_proj,35,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,37,prefill,,18,mlp.down_proj,36,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,38,prefill,,19,self_attn.o_proj,37,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,39,prefill,,19,mlp.down_proj,38,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,40,prefill,,20,self_attn.o_proj,39,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,41,prefill,,20,mlp.down_proj,40,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,42,prefill,,21,self_attn.o_proj,41,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,43,prefill,,21,mlp.down_proj,42,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,44,prefill,,22,self_attn.o_proj,43,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,45,prefill,,22,mlp.down_proj,44,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,46,prefill,,23,self_attn.o_proj,45,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,47,prefill,,23,mlp.down_proj,46,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,48,prefill,,24,self_attn.o_proj,47,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,49,prefill,,24,mlp.down_proj,48,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,50,prefill,,25,self_attn.o_proj,49,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,51,prefill,,25,mlp.down_proj,50,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,52,prefill,,26,self_attn.o_proj,51,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,53,prefill,,26,mlp.down_proj,52,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,54,prefill,,27,self_attn.o_proj,53,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,55,prefill,,27,mlp.down_proj,54,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,56,prefill,,28,self_attn.o_proj,55,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,57,prefill,,28,mlp.down_proj,56,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,58,prefill,,29,self_attn.o_proj,57,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,59,prefill,,29,mlp.down_proj,58,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,60,prefill,,30,self_attn.o_proj,59,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,61,prefill,,30,mlp.down_proj,60,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,62,prefill,,31,self_attn.o_proj,61,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-prefill,63,prefill,,31,mlp.down_proj,62,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p0,128-decode,0,decode,,0,self_attn.o_proj,,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,1,decode,,0,mlp.down_proj,0,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,2,decode,,1,self_attn.o_proj,1,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,3,decode,,1,mlp.down_proj,2,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,4,decode,,2,self_attn.o_proj,3,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,5,decode,,2,mlp.down_proj,4,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,6,decode,,3,self_attn.o_proj,5,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,7,decode,,3,mlp.down_proj,6,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,8,decode,,4,self_attn.o_proj,7,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,9,decode,,4,mlp.down_proj,8,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,10,decode,,5,self_attn.o_proj,9,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,11,decode,,5,mlp.down_proj,10,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,12,decode,,6,self_attn.o_proj,11,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,13,decode,,6,mlp.down_proj,12,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,14,decode,,7,self_attn.o_proj,13,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,15,decode,,7,mlp.down_proj,14,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,16,decode,,8,self_attn.o_proj,15,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,17,decode,,8,mlp.down_proj,16,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,18,decode,,9,self_attn.o_proj,17,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,19,decode,,9,mlp.down_proj,18,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,20,decode,,10,self_attn.o_proj,19,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,21,decode,,10,mlp.down_proj,20,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,22,decode,,11,self_attn.o_proj,21,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,23,decode,,11,mlp.down_proj,22,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,24,decode,,12,self_attn.o_proj,23,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,25,decode,,12,mlp.down_proj,24,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,26,decode,,13,self_attn.o_proj,25,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,27,decode,,13,mlp.down_proj,26,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,28,decode,,14,self_attn.o_proj,27,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,29,decode,,14,mlp.down_proj,28,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,30,decode,,15,self_attn.o_proj,29,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,31,decode,,15,mlp.down_proj,30,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,32,decode,,16,self_attn.o_proj,31,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,33,decode,,16,mlp.down_proj,32,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,34,decode,,17,self_attn.o_proj,33,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,35,decode,,17,mlp.down_proj,34,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,36,decode,,18,self_attn.o_proj,35,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,37,decode,,18,mlp.down_proj,36,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,38,decode,,19,self_attn.o_proj,37,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,39,decode,,19,mlp.down_proj,38,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,40,decode,,20,self_attn.o_proj,39,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,41,decode,,20,mlp.down_proj,40,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,42,decode,,21,self_attn.o_proj,41,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,43,decode,,21,mlp.down_proj,42,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,44,decode,,22,self_attn.o_proj,43,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,45,decode,,22,mlp.down_proj,44,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,46,decode,,23,self_attn.o_proj,45,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,47,decode,,23,mlp.down_proj,46,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,48,decode,,24,self_attn.o_proj,47,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,49,decode,,24,mlp.down_proj,48,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,50,decode,,25,self_attn.o_proj,49,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,51,decode,,25,mlp.down_proj,50,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,52,decode,,26,self_attn.o_proj,51,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,53,decode,,26,mlp.down_proj,52,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,54,decode,,27,self_attn.o_proj,53,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,55,decode,,27,mlp.down_proj,54,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,56,decode,,28,self_attn.o_proj,55,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,57,decode,,28,mlp.down_proj,56,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,58,decode,,29,self_attn.o_proj,57,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,59,decode,,29,mlp.down_proj,58,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,60,decode,,30,self_attn.o_proj,59,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,61,decode,,30,mlp.down_proj,60,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,62,decode,,31,self_attn.o_proj,61,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p0,128-decode,63,decode,,31,mlp.down_proj,62,observed wait on result,"[1,1,4096]",null,"[0,1,2,3]",bfloat16,8192,sum,,
+12453-p1,128-prefill,0,prefill,,0,self_attn.o_proj,,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,1,prefill,,0,mlp.down_proj,0,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,2,prefill,,1,self_attn.o_proj,1,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,3,prefill,,1,mlp.down_proj,2,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,4,prefill,,2,self_attn.o_proj,3,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,5,prefill,,2,mlp.down_proj,4,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,6,prefill,,3,self_attn.o_proj,5,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,7,prefill,,3,mlp.down_proj,6,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,8,prefill,,4,self_attn.o_proj,7,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,9,prefill,,4,mlp.down_proj,8,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,10,prefill,,5,self_attn.o_proj,9,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,11,prefill,,5,mlp.down_proj,10,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,12,prefill,,6,self_attn.o_proj,11,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,13,prefill,,6,mlp.down_proj,12,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,14,prefill,,7,self_attn.o_proj,13,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,15,prefill,,7,mlp.down_proj,14,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,16,prefill,,8,self_attn.o_proj,15,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,17,prefill,,8,mlp.down_proj,16,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,18,prefill,,9,self_attn.o_proj,17,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,19,prefill,,9,mlp.down_proj,18,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,20,prefill,,10,self_attn.o_proj,19,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,21,prefill,,10,mlp.down_proj,20,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,22,prefill,,11,self_attn.o_proj,21,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,23,prefill,,11,mlp.down_proj,22,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,24,prefill,,12,self_attn.o_proj,23,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,25,prefill,,12,mlp.down_proj,24,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,26,prefill,,13,self_attn.o_proj,25,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,27,prefill,,13,mlp.down_proj,26,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,28,prefill,,14,self_attn.o_proj,27,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,29,prefill,,14,mlp.down_proj,28,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,30,prefill,,15,self_attn.o_proj,29,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,31,prefill,,15,mlp.down_proj,30,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,32,prefill,,16,self_attn.o_proj,31,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,33,prefill,,16,mlp.down_proj,32,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,34,prefill,,17,self_attn.o_proj,33,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,35,prefill,,17,mlp.down_proj,34,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,36,prefill,,18,self_attn.o_proj,35,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,37,prefill,,18,mlp.down_proj,36,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,38,prefill,,19,self_attn.o_proj,37,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,39,prefill,,19,mlp.down_proj,38,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,40,prefill,,20,self_attn.o_proj,39,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,41,prefill,,20,mlp.down_proj,40,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,42,prefill,,21,self_attn.o_proj,41,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,43,prefill,,21,mlp.down_proj,42,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,44,prefill,,22,self_attn.o_proj,43,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,45,prefill,,22,mlp.down_proj,44,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,46,prefill,,23,self_attn.o_proj,45,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,47,prefill,,23,mlp.down_proj,46,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,48,prefill,,24,self_attn.o_proj,47,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,49,prefill,,24,mlp.down_proj,48,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,50,prefill,,25,self_attn.o_proj,49,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,51,prefill,,25,mlp.down_proj,50,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,52,prefill,,26,self_attn.o_proj,51,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,53,prefill,,26,mlp.down_proj,52,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,54,prefill,,27,self_attn.o_proj,53,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,55,prefill,,27,mlp.down_proj,54,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,56,prefill,,28,self_attn.o_proj,55,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,57,prefill,,28,mlp.down_proj,56,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,58,prefill,,29,self_attn.o_proj,57,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,59,prefill,,29,mlp.down_proj,58,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,60,prefill,,30,self_attn.o_proj,59,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,61,prefill,,30,mlp.down_proj,60,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,62,prefill,,31,self_attn.o_proj,61,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p1,128-prefill,63,prefill,,31,mlp.down_proj,62,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,0,prefill,,0,self_attn.o_proj,,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,1,prefill,,0,mlp.down_proj,0,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,2,prefill,,1,self_attn.o_proj,1,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,3,prefill,,1,mlp.down_proj,2,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,4,prefill,,2,self_attn.o_proj,3,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,5,prefill,,2,mlp.down_proj,4,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,6,prefill,,3,self_attn.o_proj,5,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,7,prefill,,3,mlp.down_proj,6,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,8,prefill,,4,self_attn.o_proj,7,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,9,prefill,,4,mlp.down_proj,8,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,10,prefill,,5,self_attn.o_proj,9,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,11,prefill,,5,mlp.down_proj,10,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,12,prefill,,6,self_attn.o_proj,11,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,13,prefill,,6,mlp.down_proj,12,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,14,prefill,,7,self_attn.o_proj,13,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,15,prefill,,7,mlp.down_proj,14,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,16,prefill,,8,self_attn.o_proj,15,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,17,prefill,,8,mlp.down_proj,16,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,18,prefill,,9,self_attn.o_proj,17,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,19,prefill,,9,mlp.down_proj,18,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,20,prefill,,10,self_attn.o_proj,19,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,21,prefill,,10,mlp.down_proj,20,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,22,prefill,,11,self_attn.o_proj,21,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,23,prefill,,11,mlp.down_proj,22,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,24,prefill,,12,self_attn.o_proj,23,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,25,prefill,,12,mlp.down_proj,24,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,26,prefill,,13,self_attn.o_proj,25,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,27,prefill,,13,mlp.down_proj,26,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,28,prefill,,14,self_attn.o_proj,27,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,29,prefill,,14,mlp.down_proj,28,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,30,prefill,,15,self_attn.o_proj,29,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,31,prefill,,15,mlp.down_proj,30,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,32,prefill,,16,self_attn.o_proj,31,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,33,prefill,,16,mlp.down_proj,32,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,34,prefill,,17,self_attn.o_proj,33,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,35,prefill,,17,mlp.down_proj,34,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,36,prefill,,18,self_attn.o_proj,35,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,37,prefill,,18,mlp.down_proj,36,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,38,prefill,,19,self_attn.o_proj,37,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,39,prefill,,19,mlp.down_proj,38,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,40,prefill,,20,self_attn.o_proj,39,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,41,prefill,,20,mlp.down_proj,40,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,42,prefill,,21,self_attn.o_proj,41,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,43,prefill,,21,mlp.down_proj,42,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,44,prefill,,22,self_attn.o_proj,43,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,45,prefill,,22,mlp.down_proj,44,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,46,prefill,,23,self_attn.o_proj,45,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,47,prefill,,23,mlp.down_proj,46,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,48,prefill,,24,self_attn.o_proj,47,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,49,prefill,,24,mlp.down_proj,48,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,50,prefill,,25,self_attn.o_proj,49,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,51,prefill,,25,mlp.down_proj,50,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,52,prefill,,26,self_attn.o_proj,51,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,53,prefill,,26,mlp.down_proj,52,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,54,prefill,,27,self_attn.o_proj,53,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,55,prefill,,27,mlp.down_proj,54,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,56,prefill,,28,self_attn.o_proj,55,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,57,prefill,,28,mlp.down_proj,56,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,58,prefill,,29,self_attn.o_proj,57,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,59,prefill,,29,mlp.down_proj,58,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,60,prefill,,30,self_attn.o_proj,59,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,61,prefill,,30,mlp.down_proj,60,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,62,prefill,,31,self_attn.o_proj,61,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12453-p2,128-prefill,63,prefill,,31,mlp.down_proj,62,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,0,prefill,,0,self_attn.o_proj,,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,1,prefill,,0,mlp.down_proj,0,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,2,prefill,,1,self_attn.o_proj,1,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,3,prefill,,1,mlp.down_proj,2,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,4,prefill,,2,self_attn.o_proj,3,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,5,prefill,,2,mlp.down_proj,4,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,6,prefill,,3,self_attn.o_proj,5,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,7,prefill,,3,mlp.down_proj,6,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,8,prefill,,4,self_attn.o_proj,7,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,9,prefill,,4,mlp.down_proj,8,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,10,prefill,,5,self_attn.o_proj,9,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,11,prefill,,5,mlp.down_proj,10,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,12,prefill,,6,self_attn.o_proj,11,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,13,prefill,,6,mlp.down_proj,12,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,14,prefill,,7,self_attn.o_proj,13,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,15,prefill,,7,mlp.down_proj,14,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,16,prefill,,8,self_attn.o_proj,15,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,17,prefill,,8,mlp.down_proj,16,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,18,prefill,,9,self_attn.o_proj,17,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,19,prefill,,9,mlp.down_proj,18,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,20,prefill,,10,self_attn.o_proj,19,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,21,prefill,,10,mlp.down_proj,20,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,22,prefill,,11,self_attn.o_proj,21,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,23,prefill,,11,mlp.down_proj,22,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,24,prefill,,12,self_attn.o_proj,23,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,25,prefill,,12,mlp.down_proj,24,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,26,prefill,,13,self_attn.o_proj,25,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,27,prefill,,13,mlp.down_proj,26,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,28,prefill,,14,self_attn.o_proj,27,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,29,prefill,,14,mlp.down_proj,28,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,30,prefill,,15,self_attn.o_proj,29,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,31,prefill,,15,mlp.down_proj,30,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,32,prefill,,16,self_attn.o_proj,31,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,33,prefill,,16,mlp.down_proj,32,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,34,prefill,,17,self_attn.o_proj,33,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,35,prefill,,17,mlp.down_proj,34,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,36,prefill,,18,self_attn.o_proj,35,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,37,prefill,,18,mlp.down_proj,36,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,38,prefill,,19,self_attn.o_proj,37,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,39,prefill,,19,mlp.down_proj,38,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,40,prefill,,20,self_attn.o_proj,39,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,41,prefill,,20,mlp.down_proj,40,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,42,prefill,,21,self_attn.o_proj,41,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,43,prefill,,21,mlp.down_proj,42,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,44,prefill,,22,self_attn.o_proj,43,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,45,prefill,,22,mlp.down_proj,44,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,46,prefill,,23,self_attn.o_proj,45,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,47,prefill,,23,mlp.down_proj,46,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,48,prefill,,24,self_attn.o_proj,47,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,49,prefill,,24,mlp.down_proj,48,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,50,prefill,,25,self_attn.o_proj,49,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,51,prefill,,25,mlp.down_proj,50,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,52,prefill,,26,self_attn.o_proj,51,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,53,prefill,,26,mlp.down_proj,52,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,54,prefill,,27,self_attn.o_proj,53,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,55,prefill,,27,mlp.down_proj,54,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,56,prefill,,28,self_attn.o_proj,55,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,57,prefill,,28,mlp.down_proj,56,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,58,prefill,,29,self_attn.o_proj,57,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,59,prefill,,29,mlp.down_proj,58,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,60,prefill,,30,self_attn.o_proj,59,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,61,prefill,,30,mlp.down_proj,60,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,62,prefill,,31,self_attn.o_proj,61,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p0,128-prefill,63,prefill,,31,mlp.down_proj,62,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,0,prefill,,0,self_attn.o_proj,,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,1,prefill,,0,mlp.down_proj,0,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,2,prefill,,1,self_attn.o_proj,1,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,3,prefill,,1,mlp.down_proj,2,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,4,prefill,,2,self_attn.o_proj,3,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,5,prefill,,2,mlp.down_proj,4,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,6,prefill,,3,self_attn.o_proj,5,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,7,prefill,,3,mlp.down_proj,6,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,8,prefill,,4,self_attn.o_proj,7,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,9,prefill,,4,mlp.down_proj,8,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,10,prefill,,5,self_attn.o_proj,9,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,11,prefill,,5,mlp.down_proj,10,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,12,prefill,,6,self_attn.o_proj,11,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,13,prefill,,6,mlp.down_proj,12,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,14,prefill,,7,self_attn.o_proj,13,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,15,prefill,,7,mlp.down_proj,14,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,16,prefill,,8,self_attn.o_proj,15,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,17,prefill,,8,mlp.down_proj,16,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,18,prefill,,9,self_attn.o_proj,17,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,19,prefill,,9,mlp.down_proj,18,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,20,prefill,,10,self_attn.o_proj,19,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,21,prefill,,10,mlp.down_proj,20,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,22,prefill,,11,self_attn.o_proj,21,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,23,prefill,,11,mlp.down_proj,22,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,24,prefill,,12,self_attn.o_proj,23,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,25,prefill,,12,mlp.down_proj,24,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,26,prefill,,13,self_attn.o_proj,25,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,27,prefill,,13,mlp.down_proj,26,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,28,prefill,,14,self_attn.o_proj,27,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,29,prefill,,14,mlp.down_proj,28,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,30,prefill,,15,self_attn.o_proj,29,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,31,prefill,,15,mlp.down_proj,30,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,32,prefill,,16,self_attn.o_proj,31,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,33,prefill,,16,mlp.down_proj,32,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,34,prefill,,17,self_attn.o_proj,33,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,35,prefill,,17,mlp.down_proj,34,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,36,prefill,,18,self_attn.o_proj,35,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,37,prefill,,18,mlp.down_proj,36,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,38,prefill,,19,self_attn.o_proj,37,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,39,prefill,,19,mlp.down_proj,38,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,40,prefill,,20,self_attn.o_proj,39,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,41,prefill,,20,mlp.down_proj,40,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,42,prefill,,21,self_attn.o_proj,41,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,43,prefill,,21,mlp.down_proj,42,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,44,prefill,,22,self_attn.o_proj,43,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,45,prefill,,22,mlp.down_proj,44,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,46,prefill,,23,self_attn.o_proj,45,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,47,prefill,,23,mlp.down_proj,46,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,48,prefill,,24,self_attn.o_proj,47,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,49,prefill,,24,mlp.down_proj,48,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,50,prefill,,25,self_attn.o_proj,49,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,51,prefill,,25,mlp.down_proj,50,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,52,prefill,,26,self_attn.o_proj,51,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,53,prefill,,26,mlp.down_proj,52,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,54,prefill,,27,self_attn.o_proj,53,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,55,prefill,,27,mlp.down_proj,54,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,56,prefill,,28,self_attn.o_proj,55,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,57,prefill,,28,mlp.down_proj,56,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,58,prefill,,29,self_attn.o_proj,57,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,59,prefill,,29,mlp.down_proj,58,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,60,prefill,,30,self_attn.o_proj,59,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,61,prefill,,30,mlp.down_proj,60,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,62,prefill,,31,self_attn.o_proj,61,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p1,128-prefill,63,prefill,,31,mlp.down_proj,62,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,0,prefill,,0,self_attn.o_proj,,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,1,prefill,,0,mlp.down_proj,0,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,2,prefill,,1,self_attn.o_proj,1,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,3,prefill,,1,mlp.down_proj,2,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,4,prefill,,2,self_attn.o_proj,3,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,5,prefill,,2,mlp.down_proj,4,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,6,prefill,,3,self_attn.o_proj,5,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,7,prefill,,3,mlp.down_proj,6,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,8,prefill,,4,self_attn.o_proj,7,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,9,prefill,,4,mlp.down_proj,8,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,10,prefill,,5,self_attn.o_proj,9,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,11,prefill,,5,mlp.down_proj,10,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,12,prefill,,6,self_attn.o_proj,11,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,13,prefill,,6,mlp.down_proj,12,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,14,prefill,,7,self_attn.o_proj,13,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,15,prefill,,7,mlp.down_proj,14,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,16,prefill,,8,self_attn.o_proj,15,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,17,prefill,,8,mlp.down_proj,16,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,18,prefill,,9,self_attn.o_proj,17,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,19,prefill,,9,mlp.down_proj,18,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,20,prefill,,10,self_attn.o_proj,19,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,21,prefill,,10,mlp.down_proj,20,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,22,prefill,,11,self_attn.o_proj,21,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,23,prefill,,11,mlp.down_proj,22,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,24,prefill,,12,self_attn.o_proj,23,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,25,prefill,,12,mlp.down_proj,24,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,26,prefill,,13,self_attn.o_proj,25,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,27,prefill,,13,mlp.down_proj,26,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,28,prefill,,14,self_attn.o_proj,27,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,29,prefill,,14,mlp.down_proj,28,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,30,prefill,,15,self_attn.o_proj,29,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,31,prefill,,15,mlp.down_proj,30,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,32,prefill,,16,self_attn.o_proj,31,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,33,prefill,,16,mlp.down_proj,32,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,34,prefill,,17,self_attn.o_proj,33,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,35,prefill,,17,mlp.down_proj,34,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,36,prefill,,18,self_attn.o_proj,35,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,37,prefill,,18,mlp.down_proj,36,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,38,prefill,,19,self_attn.o_proj,37,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,39,prefill,,19,mlp.down_proj,38,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,40,prefill,,20,self_attn.o_proj,39,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,41,prefill,,20,mlp.down_proj,40,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,42,prefill,,21,self_attn.o_proj,41,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,43,prefill,,21,mlp.down_proj,42,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,44,prefill,,22,self_attn.o_proj,43,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,45,prefill,,22,mlp.down_proj,44,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,46,prefill,,23,self_attn.o_proj,45,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,47,prefill,,23,mlp.down_proj,46,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,48,prefill,,24,self_attn.o_proj,47,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,49,prefill,,24,mlp.down_proj,48,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,50,prefill,,25,self_attn.o_proj,49,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,51,prefill,,25,mlp.down_proj,50,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,52,prefill,,26,self_attn.o_proj,51,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,53,prefill,,26,mlp.down_proj,52,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,54,prefill,,27,self_attn.o_proj,53,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,55,prefill,,27,mlp.down_proj,54,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,56,prefill,,28,self_attn.o_proj,55,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,57,prefill,,28,mlp.down_proj,56,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,58,prefill,,29,self_attn.o_proj,57,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,59,prefill,,29,mlp.down_proj,58,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,60,prefill,,30,self_attn.o_proj,59,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,61,prefill,,30,mlp.down_proj,60,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,62,prefill,,31,self_attn.o_proj,61,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+12726-p2,128-prefill,63,prefill,,31,mlp.down_proj,62,observed wait on result,"[1,128,4096]",null,"[0,1,2,3]",bfloat16,1048576,sum,,
+9232671-p0,cap0.25,0,backward,0,,,,gradient bucket ready; mean follows SUM,[262144],"[[1024,256]]","[0,1]",float32,1048576,sum,vocabulary-width edge matrix,
+9232671-p0,cap0.25,1,backward,1,,,0,gradient bucket ready; mean follows SUM,[131328],"[[256],[256,512]]","[0,1]",float32,525312,sum,norm (specific vector unobserved); L1 MLP output matrix,1
+9232671-p0,cap0.25,2,backward,2,,,1,gradient bucket ready; mean follows SUM,[131072],"[[512,256]]","[0,1]",float32,524288,sum,L1 MLP input matrix,1
+9232671-p0,cap0.25,3,backward,3,,,2,gradient bucket ready; mean follows SUM,[131072],"[[512,256]]","[0,1]",float32,524288,sum,L1 MLP input matrix,1
+9232671-p0,cap0.25,4,backward,4,,,3,gradient bucket ready; mean follows SUM,[65792],"[[256],[256,256]]","[0,1]",float32,263168,sum,norm (specific vector unobserved); L1 attention square matrix,1
+9232671-p0,cap0.25,5,backward,5,,,4,gradient bucket ready; mean follows SUM,[65536],"[[256,256]]","[0,1]",float32,262144,sum,L1 attention square matrix,1
+9232671-p0,cap0.25,6,backward,6,,,5,gradient bucket ready; mean follows SUM,[65536],"[[256,256]]","[0,1]",float32,262144,sum,L1 attention square matrix,1
+9232671-p0,cap0.25,7,backward,7,,,6,gradient bucket ready; mean follows SUM,[65536],"[[256,256]]","[0,1]",float32,262144,sum,L1 attention square matrix,1
+9232671-p0,cap0.25,8,backward,8,,,7,gradient bucket ready; mean follows SUM,[131328],"[[256],[256,512]]","[0,1]",float32,525312,sum,norm (specific vector unobserved); L0 MLP output matrix,0
+9232671-p0,cap0.25,9,backward,9,,,8,gradient bucket ready; mean follows SUM,[131072],"[[512,256]]","[0,1]",float32,524288,sum,L0 MLP input matrix,0
+9232671-p0,cap0.25,10,backward,10,,,9,gradient bucket ready; mean follows SUM,[131072],"[[512,256]]","[0,1]",float32,524288,sum,L0 MLP input matrix,0
+9232671-p0,cap0.25,11,backward,11,,,10,gradient bucket ready; mean follows SUM,[65792],"[[256],[256,256]]","[0,1]",float32,263168,sum,norm (specific vector unobserved); L0 attention square matrix,0
+9232671-p0,cap0.25,12,backward,12,,,11,gradient bucket ready; mean follows SUM,[65536],"[[256,256]]","[0,1]",float32,262144,sum,L0 attention square matrix,0
+9232671-p0,cap0.25,13,backward,13,,,12,gradient bucket ready; mean follows SUM,[65536],"[[256,256]]","[0,1]",float32,262144,sum,L0 attention square matrix,0
+9232671-p0,cap0.25,14,backward,14,,,13,gradient bucket ready; mean follows SUM,[65536],"[[256,256]]","[0,1]",float32,262144,sum,L0 attention square matrix,0
+9232671-p0,cap0.25,15,backward,15,,,14,gradient bucket ready; mean follows SUM,[262400],"[[256],[1024,256]]","[0,1]",float32,1049600,sum,norm (specific vector unobserved); vocabulary-width edge matrix,
+9232671-p1,cap0.25,0,backward,0,,,,gradient bucket ready; mean follows SUM,[262144],"[[1024,256]]","[0,1]",float32,1048576,sum,vocabulary-width edge matrix,
+9232671-p1,cap0.25,1,backward,1,,,0,gradient bucket ready; mean follows SUM,[131328],"[[256],[256,512]]","[0,1]",float32,525312,sum,norm (specific vector unobserved); L1 MLP output matrix,1
+9232671-p1,cap0.25,2,backward,2,,,1,gradient bucket ready; mean follows SUM,[131072],"[[512,256]]","[0,1]",float32,524288,sum,L1 MLP input matrix,1
+9232671-p1,cap0.25,3,backward,3,,,2,gradient bucket ready; mean follows SUM,[131072],"[[512,256]]","[0,1]",float32,524288,sum,L1 MLP input matrix,1
+9232671-p1,cap0.25,4,backward,4,,,3,gradient bucket ready; mean follows SUM,[65792],"[[256],[256,256]]","[0,1]",float32,263168,sum,norm (specific vector unobserved); L1 attention square matrix,1
+9232671-p1,cap0.25,5,backward,5,,,4,gradient bucket ready; mean follows SUM,[65536],"[[256,256]]","[0,1]",float32,262144,sum,L1 attention square matrix,1
+9232671-p1,cap0.25,6,backward,6,,,5,gradient bucket ready; mean follows SUM,[65536],"[[256,256]]","[0,1]",float32,262144,sum,L1 attention square matrix,1
+9232671-p1,cap0.25,7,backward,7,,,6,gradient bucket ready; mean follows SUM,[65536],"[[256,256]]","[0,1]",float32,262144,sum,L1 attention square matrix,1
+9232671-p1,cap0.25,8,backward,8,,,7,gradient bucket ready; mean follows SUM,[131328],"[[256],[256,512]]","[0,1]",float32,525312,sum,norm (specific vector unobserved); L0 MLP output matrix,0
+9232671-p1,cap0.25,9,backward,9,,,8,gradient bucket ready; mean follows SUM,[131072],"[[512,256]]","[0,1]",float32,524288,sum,L0 MLP input matrix,0
+9232671-p1,cap0.25,10,backward,10,,,9,gradient bucket ready; mean follows SUM,[131072],"[[512,256]]","[0,1]",float32,524288,sum,L0 MLP input matrix,0
+9232671-p1,cap0.25,11,backward,11,,,10,gradient bucket ready; mean follows SUM,[65792],"[[256],[256,256]]","[0,1]",float32,263168,sum,norm (specific vector unobserved); L0 attention square matrix,0
+9232671-p1,cap0.25,12,backward,12,,,11,gradient bucket ready; mean follows SUM,[65536],"[[256,256]]","[0,1]",float32,262144,sum,L0 attention square matrix,0
+9232671-p1,cap0.25,13,backward,13,,,12,gradient bucket ready; mean follows SUM,[65536],"[[256,256]]","[0,1]",float32,262144,sum,L0 attention square matrix,0
+9232671-p1,cap0.25,14,backward,14,,,13,gradient bucket ready; mean follows SUM,[65536],"[[256,256]]","[0,1]",float32,262144,sum,L0 attention square matrix,0
+9232671-p1,cap0.25,15,backward,15,,,14,gradient bucket ready; mean follows SUM,[262400],"[[256],[1024,256]]","[0,1]",float32,1049600,sum,norm (specific vector unobserved); vocabulary-width edge matrix,
+9232671-p0,cap1,0,backward,0,,,,gradient bucket ready; mean follows SUM,[262144],"[[1024,256]]","[0,1]",float32,1048576,sum,vocabulary-width edge matrix,
+9232671-p0,cap1,1,backward,1,,,0,gradient bucket ready; mean follows SUM,[262400],"[[256],[256,512],[512,256]]","[0,1]",float32,1049600,sum,norm (specific vector unobserved); L1 MLP output matrix; L1 MLP input matrix,1
+9232671-p0,cap1,2,backward,2,,,1,gradient bucket ready; mean follows SUM,[262400],"[[512,256],[256],[256,256],[256,256]]","[0,1]",float32,1049600,sum,L1 MLP input matrix; norm (specific vector unobserved); L1 attention square matrix; L1 attention square matrix,1
+9232671-p0,cap1,3,backward,3,,,2,gradient bucket ready; mean follows SUM,[262400],"[[256,256],[256,256],[256],[256,512]]","[0,1]",float32,1049600,sum,L1 attention square matrix; L1 attention square matrix; norm (specific vector unobserved); L0 MLP output matrix,1;0
+9232671-p0,cap1,4,backward,4,,,3,gradient bucket ready; mean follows SUM,[262144],"[[512,256],[512,256]]","[0,1]",float32,1048576,sum,L0 MLP input matrix; L0 MLP input matrix,0
+9232671-p0,cap1,5,backward,5,,,4,gradient bucket ready; mean follows SUM,[262400],"[[256],[256,256],[256,256],[256,256],[256,256]]","[0,1]",float32,1049600,sum,norm (specific vector unobserved); L0 attention square matrix; L0 attention square matrix; L0 attention square matrix; L0 attention square matrix,0
+9232671-p0,cap1,6,backward,6,,,5,gradient bucket ready; mean follows SUM,[262400],"[[256],[1024,256]]","[0,1]",float32,1049600,sum,norm (specific vector unobserved); vocabulary-width edge matrix,
+9232671-p1,cap1,0,backward,0,,,,gradient bucket ready; mean follows SUM,[262144],"[[1024,256]]","[0,1]",float32,1048576,sum,vocabulary-width edge matrix,
+9232671-p1,cap1,1,backward,1,,,0,gradient bucket ready; mean follows SUM,[262400],"[[256],[256,512],[512,256]]","[0,1]",float32,1049600,sum,norm (specific vector unobserved); L1 MLP output matrix; L1 MLP input matrix,1
+9232671-p1,cap1,2,backward,2,,,1,gradient bucket ready; mean follows SUM,[262400],"[[512,256],[256],[256,256],[256,256]]","[0,1]",float32,1049600,sum,L1 MLP input matrix; norm (specific vector unobserved); L1 attention square matrix; L1 attention square matrix,1
+9232671-p1,cap1,3,backward,3,,,2,gradient bucket ready; mean follows SUM,[262400],"[[256,256],[256,256],[256],[256,512]]","[0,1]",float32,1049600,sum,L1 attention square matrix; L1 attention square matrix; norm (specific vector unobserved); L0 MLP output matrix,1;0
+9232671-p1,cap1,4,backward,4,,,3,gradient bucket ready; mean follows SUM,[262144],"[[512,256],[512,256]]","[0,1]",float32,1048576,sum,L0 MLP input matrix; L0 MLP input matrix,0
+9232671-p1,cap1,5,backward,5,,,4,gradient bucket ready; mean follows SUM,[262400],"[[256],[256,256],[256,256],[256,256],[256,256]]","[0,1]",float32,1049600,sum,norm (specific vector unobserved); L0 attention square matrix; L0 attention square matrix; L0 attention square matrix; L0 attention square matrix,0
+9232671-p1,cap1,6,backward,6,,,5,gradient bucket ready; mean follows SUM,[262400],"[[256],[1024,256]]","[0,1]",float32,1049600,sum,norm (specific vector unobserved); vocabulary-width edge matrix,
+9228651-p0,cap0.25,0,backward,0,,,,gradient bucket ready; mean follows SUM,[262144],"[[1024,256]]","[0,1]",float32,1048576,sum,vocabulary-width edge matrix,
+9228651-p0,cap0.25,1,backward,1,,,0,gradient bucket ready; mean follows SUM,[131328],"[[256],[256,512]]","[0,1]",float32,525312,sum,norm (specific vector unobserved); L1 MLP output matrix,1
+9228651-p0,cap0.25,2,backward,2,,,1,gradient bucket ready; mean follows SUM,[131072],"[[512,256]]","[0,1]",float32,524288,sum,L1 MLP input matrix,1
+9228651-p0,cap0.25,3,backward,3,,,2,gradient bucket ready; mean follows SUM,[131072],"[[512,256]]","[0,1]",float32,524288,sum,L1 MLP input matrix,1
+9228651-p0,cap0.25,4,backward,4,,,3,gradient bucket ready; mean follows SUM,[65792],"[[256],[256,256]]","[0,1]",float32,263168,sum,norm (specific vector unobserved); L1 attention square matrix,1
+9228651-p0,cap0.25,5,backward,5,,,4,gradient bucket ready; mean follows SUM,[65536],"[[256,256]]","[0,1]",float32,262144,sum,L1 attention square matrix,1
+9228651-p0,cap0.25,6,backward,6,,,5,gradient bucket ready; mean follows SUM,[65536],"[[256,256]]","[0,1]",float32,262144,sum,L1 attention square matrix,1
+9228651-p0,cap0.25,7,backward,7,,,6,gradient bucket ready; mean follows SUM,[65536],"[[256,256]]","[0,1]",float32,262144,sum,L1 attention square matrix,1
+9228651-p0,cap0.25,8,backward,8,,,7,gradient bucket ready; mean follows SUM,[131328],"[[256],[256,512]]","[0,1]",float32,525312,sum,norm (specific vector unobserved); L0 MLP output matrix,0
+9228651-p0,cap0.25,9,backward,9,,,8,gradient bucket ready; mean follows SUM,[131072],"[[512,256]]","[0,1]",float32,524288,sum,L0 MLP input matrix,0
+9228651-p0,cap0.25,10,backward,10,,,9,gradient bucket ready; mean follows SUM,[131072],"[[512,256]]","[0,1]",float32,524288,sum,L0 MLP input matrix,0
+9228651-p0,cap0.25,11,backward,11,,,10,gradient bucket ready; mean follows SUM,[65792],"[[256],[256,256]]","[0,1]",float32,263168,sum,norm (specific vector unobserved); L0 attention square matrix,0
+9228651-p0,cap0.25,12,backward,12,,,11,gradient bucket ready; mean follows SUM,[65536],"[[256,256]]","[0,1]",float32,262144,sum,L0 attention square matrix,0
+9228651-p0,cap0.25,13,backward,13,,,12,gradient bucket ready; mean follows SUM,[65536],"[[256,256]]","[0,1]",float32,262144,sum,L0 attention square matrix,0
+9228651-p0,cap0.25,14,backward,14,,,13,gradient bucket ready; mean follows SUM,[65536],"[[256,256]]","[0,1]",float32,262144,sum,L0 attention square matrix,0
+9228651-p0,cap0.25,15,backward,15,,,14,gradient bucket ready; mean follows SUM,[262400],"[[256],[1024,256]]","[0,1]",float32,1049600,sum,norm (specific vector unobserved); vocabulary-width edge matrix,

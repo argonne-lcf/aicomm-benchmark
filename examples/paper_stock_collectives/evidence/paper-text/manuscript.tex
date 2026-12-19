@@ -1,0 +1,109 @@
+\documentclass[conference,letterpaper,10pt]{IEEEtran}
+\usepackage[letterpaper,top=.75in,bottom=1in,left=.625in,right=.625in,columnsep=.25in,footskip=.43in]{geometry}
+\usepackage{graphicx,booktabs,url,array,balance,amsmath,amssymb}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\makeatletter\let\tabinput\@@input\makeatother
+\renewcommand{\ttdefault}{cmtt}
+\urlstyle{same}
+\setlength{\emergencystretch}{1em}
+\renewcommand{\baselinestretch}{1}
+\pagestyle{plain}
+\pdfinfo{/Title (From Gradient Buckets to Cache Transfers: Characterizing AI Application Communication with AIComm) /Subject (Communication contracts, replay timing, and portability)}
+\newcommand{\pct}{\%}
+\begin{document}
+\title{From Gradient Buckets to Cache Transfers: Characterizing AI Application Communication with AIComm}
+\author{\IEEEauthorblockN{Working manuscript}\IEEEauthorblockA{Author information pending}}
+\maketitle\thispagestyle{plain}
+\typeout{LAYOUT paper=\the\paperwidth,\the\paperheight; text=\the\textwidth,\the\textheight; column=\the\columnwidth; gutter=\the\columnsep}
+\makeatletter\typeout{BODY size=\f@size; baseline=\the\baselineskip; left=\the\oddsidemargin; top=\the\topmargin; head=\the\headheight,\the\headsep}\makeatother
+\begin{abstract}
+A tensor-parallel decoder and a data-parallel trainer can issue the same SUM and ask different things of the network. The decoder waits for a partial activation before the next computation can use it; the trainer can release a gradient bucket while later gradients are still being computed. We study how to configure AIComm from these application operations and how to check the resulting replay. For each workload we follow the data from the native model to the communicating ranks, identify the dependency that closes the operation, and compare latency at that position rather than average across the model. In a new four-GPU experiment, the full pretrained Llama model executes the same tensor-parallel forward twice: once through its native functional SUM and wait, and once through AIComm extensions that dispatch those calls at their original sites. At the first layer's MLP output in one-token decode, an 8\,KiB SUM-to-wait interval took 0.663\,ms direct and 0.762\,ms through the registry. Both paths returned identical activation bytes in a separate audit. In an isolated prefill replay, an exceptional 3.077\,ms AIComm reduction did not recur on a fresh allocation. In sharded Llama training on two Intel GPUs, AIComm reproduced the captured gather and reduce-scatter buffers exactly; matching the list-based API separated the cost of the buffer representation from registry dispatch. For expert routing, reconstructing the transfers requires metadata and uneven per-peer splits as well as activations. For cache migration, reproducing the byte count is insufficient: both the destination bytes and which cache regions were selected matter. We distinguish AIComm's shipped features from adapters added for these experiments, and in-model measurements from isolated direct and registry calls. In a prospective test, the cap favored by isolated replay also gave the shorter native training step in both cap orders on Tara and Aurora; same-cap repeats were bitwise stable on Tara, but changing the rebuilt layout changed 161 of 291 SGD update tensors. On Aurora, same-cap repeats differed under default kernel settings without enforced determinism. In a fresh four-GPU placement test, splitting ranks across two Aurora hosts shortened the typical decode SUM interval yet lengthened the synchronized token from 248.7 to 257.7 ms. On Tara both intervals increased. In a held-out expert-routing test, preserving the peer splits recovered the nominal slowest isolated call more often than matching sent volume alone, but neither method reliably identified the slowest call inside the model.
+\end{abstract}
+\begin{IEEEkeywords}collective communication, distributed training, tensor parallelism, expert routing, key/value cache, benchmarking\end{IEEEkeywords}
+
+\section{Introduction}
+At the end of a distributed backward pass, all ranks need the reduced gradient of a parameter before they update it. They need not wait for the last gradient to begin that communication: the reducer groups gradients into buckets and releases each bucket when it is ready. By contrast, in a tensor-parallel decoder the ranks hold partial results of one computation. The next computation needs their sum. A benchmark that knows only ``four ranks, SUM'' cannot distinguish a gradient update from a forward dependency. Changing the message-size distribution alone cannot turn one into the other.
+
+AIComm makes it possible to exercise collective communication through the same framework used to run a distributed model~\cite{aicomm,featProc}. The difficult step is deciding what to ask the benchmark to do. For a mixture of experts, an all-to-all with random splits can move the right total volume while sending tokens to the wrong experts. For a serving connector, one READ can select pieces of several buffers that share storage. Repeating a point-to-point send of the same number of bytes is not that READ. We start with the operation in the running application and use the benchmark to answer three questions:
+\begin{enumerate}
+\item Which tensors move, between which ranks, and what does the application do with the result?
+\item Which parts of that operation can stock AIComm express? Where is an extension necessary, and what does the extension check?
+\item At the same operation position, how long do the native application and the replay take, and what changes when we remove the application's readiness, compute, or validation work?
+\end{enumerate}
+
+The distinction in the third question matters. Where a model timestamp exists, we report what the timestamp encloses. A hook-to-callback interval in a real backward pass includes time an operation spends in flight. A matched blocking call made outside the model measures something else. Where only the latter is available we give both isolated times, not an invented application latency.
+
+\section{Choosing the workloads and the measurements}
+DLIO first profiles individual applications and then abstracts their I/O patterns into a benchmark; it returns to an application to test an optimization selected with the benchmark~\cite{dlio}. Devarajan and Mohror distinguish the workload phase from the lower-level calls that implement it~\cite{characterize}. Stimulus separates the cost of an operator from the performance of an application using it~\cite{stimulus}. We adopt these experimental choices for communication. Our analogue of an I/O signature is an ordered set of collective or transfer operations with a producer, a consumer and an observable completion boundary. We do not use I/O throughput or whole-model wall time as a proxy for communication.
+
+\begin{table*}[t]\centering\small\caption{How to read a workload signature. A timing point belongs to the unit in the third column, not to the entire training step or request.}\label{tab:selection}
+\begin{tabular}{@{}L{1.4in}L{1.52in}L{1.80in}L{1.85in}@{}}\toprule
+Application phase & Data and participants & Unit to compare & Mistake avoided \\\midrule
+Llama data-parallel backward & Gradient buffer, replicated model ranks & Bucket at its steady-state ordinal; SUM or SUM followed by mean & Timing a synchronous call as an asynchronous gradient hook \\
+Sharded Llama training & Parameter shards and gradient shards, two XPU ranks & Each named parameter-group gather or gradient reduce-scatter & Charging a flat-to-list representation change to the registry \\
+Llama tensor-parallel prefill/decode & Partial hidden states, tensor-parallel group & Functional SUM and its consuming wait, by position and context length & Treating an entire forward pass as collective latency \\
+Qwen mixture-of-experts routing & Counts, assignments, weights and activations, partitioned by expert owner & Each exchange in dispatch and reverse combine; splits on every peer & Validating only the total number of transferred tokens \\
+Llama prefill-to-decode handoff & Keys and values, producer to consumer & A layer's key or value tensor, in transfer order & Substituting a bidirectional ping-pong for a one-way migration \\
+Native vLLM cache pull & Selected registered blocks/regions at two endpoints & One prepared READ through completion; separately check notification and lifetime & Inventing independent latency for each selected block \\\bottomrule
+\end{tabular}\end{table*}
+
+Table~\ref{tab:selection} gives the sampling unit. We use a pretrained model for the dense and tensor-parallel Llama experiments. A reduced Qwen router supplies real token assignments in a smaller model; it is not a production expert-parallel engine. A cache built by a Transformers model supplies the input to a generic handoff. Separately, vLLM supplies the selections, handles and notifications of an actual serving connector. The latter is not a larger instance of the former. We choose mechanisms for their different communication requirements, not to estimate how often they occur across the population of AI jobs.
+
+\begin{figure*}[t]\centering\includegraphics[width=.97\textwidth]{figures/operation-workflow.pdf}\caption{From a model operation to a comparison. The model supplies the communication signature. Its own clock includes application activity; the two isolated clocks compare prescribed calls without that activity. A separate in-model registry experiment can instead keep the consumer on the execution path.}\label{fig:operation-workflow}\end{figure*}
+\subsection{What the three clocks represent}
+Figure~\ref{fig:operation-workflow} separates the application trace from the two isolated controls.
+\textit{Application.} Record the native collective or data-transfer boundary while executing the model. Preserve readiness and overlap unless the capture explicitly synchronizes; report intrusive snapshots as correctness evidence. \textit{Matched direct.} Use the application's descriptor to call the backend outside the model. Use the same buffers, grouping, operation order and completion rule as the corresponding AIComm experiment, with rank-valued payloads where the experiment tests reduction rather than gradient equality. \textit{AIComm.} Invoke the actual registry function, not a direct call with an AIComm label. Isolated replay and invoking the registry from inside the model are separate experiments. A dash in an application column means that a comparable clock was not acquired; it never means zero latency.
+
+For aligned sample $s$, rank $r$, path $p$ and operation $j$, let $d_{p,s,r,j}$ be the elapsed duration. Unless indicated otherwise, the reported operation time is $t_{p,j}=\mathrm{median}_s\max_r d_{p,s,r,j}$. Compare the separate medians as $100(t_{A,j}/t_{D,j}-1)$, where $A$ and $D$ denote AIComm and matched direct. Always read the absolute times alongside the percentage. A consumer-side READ has one host stopwatch; no maximum over idle peers is taken. Sequence times have their own timers and are not sums of the plotted points. Positions within one process are dependent observations, not independent replicates for a confidence interval.
+\subsection{Hardware and software}
+The Tara primary accelerator comparisons use four CUDA ranks on a single host (two for generic KV). The dense and TP cases load pretrained Llama-3.1-8B-Instruct with Torch 2.12 and Transformers 4.57.3; the primary CPU control spans two hosts. Allocation pairs for TP, full DDP, generic KV, CPU and isolated native READ each reuse physical hosts within their respective pair; the two primary MoE allocations do not. For the targeted TP repeat (12453 vs.\ 12726), the six source/configuration hashes, weights/index, rank descriptors, Torch/Transformers versions and logged NCCL 2.29.7+cuda13.2 match; the physical host changes. The historical primary dataset does not uniformly identify accelerator SKU, driver build, NIC or route. We do not fill missing inventory from present-day system descriptions.
+
+On Aurora, the tested accelerator is an Intel Data Center GPU Max 1550. The XPU software inventory records Torch 2.13.0a0+gitcf30153, Level Zero driver 1.6.33578+77 and the site's frameworks/2026.1.0 module. Native ports use XCCL and XPU events, with local rank mapped to the visible whole-device ordinal in composite mode. Single-host four-rank runs use devices 0--3; the two-host reduced XPU run uses device 0 on each host. Aurora's model config, index and four weight shards match the six Llama checkpoint checksums. The two-host CPU/Gloo runner is unchanged; both site and pinned Transformers are tested on different host pairs. Each of these original XPU configurations represents one fresh group, not the full Tara replication design. An MPI launch of these ranks does not identify the communication backend of the measured tensor operation.
+
+\input{features/features.tex}
+\input{features/call-map.tex}
+\section{Communication in the application and in replay}
+\input{cases/dense/dense.tex}
+\input{cases/live/live.tex}
+\input{cases/fsdp/fsdp.tex}
+\input{cases/moekv/moekv.tex}
+\section{Using the operation measurements}
+\subsection{Would a larger gradient bucket help?}
+The communication-only and application questions have different answers. At a nominal 25\,MiB cap the full Llama reducer produced 162 buckets; at 100\,MiB it produced 98. Both moved exactly 16,060,522,496 logical gradient bytes per rank. Bucket 0 contained a single $128256\times4096$ BF16 parameter in both layouts: 1,050,673,152 bytes. A cap therefore does not mean every collective is bounded by that number of bytes. A synthetic sweep ending at the cap would omit the largest observed operation.
+
+In Tara job 12461, process 0, that first blocking SUM was 5.010\,ms direct and 4.924\,ms through AIComm at the smaller cap; at the larger cap it was 4.943 and 4.923\,ms. The corresponding \emph{sequence} dropped from 78.664 to 77.585\,ms direct and from 78.639 to 77.641\,ms in AIComm. The source archive retains the two sequence timers for every case in \emph{cap-sequence-pairs.csv}. In each of the four allocation/process comparisons, both controls ranked the larger cap first: the reduction in sequence time was 1.067--1.465\,ms direct and 0.999--1.355\,ms through the registry. This is a useful choice between \emph{isolated communication schedules}. It does not establish that the larger cap shortens the optimizer step: grouping more gradients can postpone the time at which a bucket becomes ready. Selecting a cap for training requires the in-model readiness trace, not just that ranking.
+
+\subsection{When an accurate time would answer the wrong question}
+On four Aurora devices the reduced Llama backward case with a 0.25\,MiB cap occasionally returned the wrong SUM. A failure-only diagnostic localized the first recorded error to bucket 11 at iteration 10 in the blocking registry path. Adding a barrier after verification and before refilling the buffers did not remove the failure: in a second allocation three of four unfenced and one of four fenced launches failed. The mechanism is unresolved. Excluding these timings is a consequence of the numerical result, not a timing-outlier rule. Passing full-model runs are separate cases, not evidence that this small-cap failure was fixed.
+
+The same reasoning applies to a cache. With default settings, Aurora's producer and consumer independently computed different Llama cache tensors even before transfer. Nevertheless, every tensor sent by the producer arrived unchanged. Hashing sender and receiver buffers tests transport; regenerating a reference at the receiver also tests the calculation that produced the reference. In job 9232671, enabling deterministic PyTorch algorithms restored the independent reference at both context lengths, without changing the equality criterion. The change identifies a reproducible configuration, not a defective kernel. Native vLLM/NIXL on Aurora was not tested successfully: no compatible NIXL stack was available. Neither the generic handoff nor the deterministic result is evidence about that connector.
+
+\input{decision-intro.tex}
+\input{ddp/result.tex}
+\input{moe/result.tex}
+\input{moe/frontier.tex}
+\input{tp/result.tex}
+\input{ddpcheck/result.tex}
+\input{tpcheck/result.tex}
+\section{Relation to other benchmarks}
+A collective microbenchmark such as NCCL Tests~\cite{nccl} can reveal how performance changes with size and rank count without running the model. PARAM-Comms already supports communication replay from PyTorch traces~\cite{param}; Mystique reconstructs distributed execution and distinguishes asynchronous callbacks from blocking communication~\cite{mystique}. Chakra represents dependencies and storage relationships, and ASTRA-sim models hierarchical execution and communication~\cite{chakra,astra}. Our contribution is not a new trace format. It is an experimentally checked mapping from individual operations in these application executions to particular AIComm paths, including when the mapping fails. We did not benchmark these tools against one another. PagedAttention and DistServe motivate treating cache storage and transfer as separate concerns~\cite{paged,distserve}; timing our cache transfers does not measure their serving throughput.
+
+\section{Limitations and conclusion}
+The measured inputs cover particular shapes, sequences, placements and software revisions. Changing context length, routing assignments, engine version, or how a framework waits for a collective can change the communication being compared. Repeated processes on a host pair do not sample independent network topologies. An in-flight interval can contain queueing and instrumentation; an isolated timer omits model contention. Neither is a measurement of wire utilization. Features in the catalog without an application-derived comparison remain capabilities, not validated workload results. The cap decision is supported by direct native step measurements, not by extrapolating communication latency to training throughput. No experiment establishes time to a target loss or end-to-end serving speedup.
+
+The practical unit of replay is the operation \emph{and its consumer}. For dense training this means a particular bucket and completion callback; for inference it means the reduction and wait at a forward position; for routing it means the actual rank splits in dispatch and combine; for a cache it means the specific producer bytes or registered selections. These distinctions tell an AIComm user what to configure, which direct comparison to run, and when not to trust a plausible latency.
+\IEEEtriggeratref{11}\begin{thebibliography}{99}
+\bibitem{aicomm} Argonne Leadership Computing Facility, ``AI Communication Benchmark,'' software documentation. \url{https://github.com/argonne-lcf/aicomm-benchmark}.
+\bibitem{nccl} NVIDIA, ``NCCL Tests,'' software documentation. \url{https://github.com/NVIDIA/nccl-tests}.
+\bibitem{param} Meta, ``PARAM benchmark: Communication benchmarks,'' software documentation, \url{https://github.com/facebookresearch/param/tree/main/train/comms/pt}.
+\bibitem{mystique} M. Liang \emph{et al.}, ``Mystique: Enabling accurate and scalable generation of production AI benchmarks,'' in \emph{Proc. ISCA}, 2023, doi:10.1145/3579371.3589072.
+\bibitem{chakra} S. Sridharan \emph{et al.}, ``MLCommons Chakra: Advancing performance benchmarking and co-design using standardized execution traces,'' in \emph{Proc. MLSys}, Industry Track, 2026.
+\bibitem{astra} W. Won \emph{et al.}, ``ASTRA-sim2.0: Modeling hierarchical networks and disaggregated systems for large-model training at scale,'' arXiv:2303.14006v1, 2023.
+\bibitem{paged} W. Kwon \emph{et al.}, ``Efficient memory management for large language model serving with PagedAttention,'' arXiv:2309.06180v1, 2023.
+\bibitem{distserve} Y. Zhong \emph{et al.}, ``DistServe: Disaggregating prefill and decoding for goodput-optimized large language model serving,'' arXiv:2401.09670v3, 2024.
+\bibitem{dlio} H. Devarajan, H. Zheng, A. Kougkas, X.-H. Sun, and V. Vishwanath, ``DLIO: A Data-Centric Benchmark for Scientific Deep Learning Applications,'' CCGrid, 2021, doi:10.1109/CCGrid51090.2021.00018.
+\bibitem{characterize} H. Devarajan and K. Mohror, ``Extracting and Characterizing I/O Behavior of HPC Workloads,'' IEEE CLUSTER, 2022, doi:10.1109/CLUSTER51413.2022.00037.
+\bibitem{stimulus} H. Devarajan, A. Kougkas, H. Zheng, V. Vishwanath, and X.-H. Sun, ``Stimulus: Accelerate Data Management for Scientific AI Applications in HPC,'' CCGrid, 2022, doi:10.1109/CCGrid54584.2022.00020.
+\input{features/refs.tex}
+\end{thebibliography}
+\end{document}

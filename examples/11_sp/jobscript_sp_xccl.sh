@@ -24,14 +24,13 @@ else
     SCRIPT_DIR="$(cd "$(dirname "$SRC")" && pwd -P)"
 fi
 
-EXAMPLES_DIR="$SCRIPT_DIR/.."
-WORKDIR="$EXAMPLES_DIR"
-cd "$WORKDIR"
+WORKDIR="$(cd "$SCRIPT_DIR/../.." && pwd)" || exit 2
+cd "$WORKDIR" || exit 2
 
 # ============================================================================
 # ENVIRONMENT VARIABLES
 # ============================================================================
-export PYTHONPATH="$WORKDIR/..:$PYTHONPATH"
+export PYTHONPATH="$WORKDIR${PYTHONPATH:+:$PYTHONPATH}"
 export CCL_ATL_TRANSPORT=mpi
 export CCL_ATL_SHM=0
 export CCL_PROCESS_LAUNCHER=pmix
@@ -60,7 +59,7 @@ mkdir -p "$RUN_LOG_DIR"
 # ============================================================================
 # JOB EXECUTION
 # ============================================================================
-CONFIG_NAME="SP"
+CONFIG_NAME="11_sp_xccl"
 
 NNODES=$(grep -c '[^[:space:]]' < "$PBS_NODEFILE") || { printf 'Invalid or empty PBS nodefile: %s\n' "$PBS_NODEFILE" >&2; exit 1; }
 RANKS_PER_NODE=4
@@ -70,7 +69,7 @@ mpiexec --np ${NRANKS} \
         -ppn ${RANKS_PER_NODE} \
         --depth 16 \
         --cpu-bind depth \
-        python3 -m aicomm_benchmark.aicomm_main --config-path="$SCRIPT_DIR" --config-name="$CONFIG_NAME" 2>&1 | tee "$TERMINAL_LOG_FILE"
+        python3 -m aicomm_benchmark --config-path="$SCRIPT_DIR" --config-name="$CONFIG_NAME" 2>&1 | tee "$TERMINAL_LOG_FILE"
 
 EXIT_STATUS=${PIPESTATUS[0]}
 exit $EXIT_STATUS

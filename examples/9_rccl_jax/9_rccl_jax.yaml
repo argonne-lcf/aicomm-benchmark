@@ -1,11 +1,13 @@
-framework        : jax
-ccl_backend      : nccl
-extended_logging : off
-barrier          : off
-device_type      : gpu
-memory_source    : gpu
+framework: jax
+ccl_backend: nccl
+extended_logging: off
+barrier: off
+device_type: gpu
+memory_source: gpu
 
-order_of_run: [allreduce-jax,allgather-jax]
+order_of_run:
+  - allreduce-jax
+  - allgather-jax
 
 #, allgather-scale, reducescatter-scale, broadcast-scale, reduce-scale, alltoall-scale, alltoallsingle-scale, gather-scale, scatter-scale, barrier-scale]
 
@@ -13,7 +15,15 @@ allreduce-jax:
   comm_group: flatview
   num_compute_nodes: 2
   num_devices_per_node: 8
-  device_ids_per_node: [0,1,2,3,4,5,6,7 ]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
   verify_correctness: off
   collective:
     collective_name: allreduce
@@ -25,15 +35,23 @@ allreduce-jax:
     add_mxm_compute: off
     payload:
       dtype: float32
-      count: 
-      buffer_size: 100KB 
+      count:
+      buffer_size: 100KB
 
- 
+
 allgather-jax:
   comm_group: flatview
   num_compute_nodes: 2
   num_devices_per_node: 8
-  device_ids_per_node: [0,1,2,3,4,5,6,7 ]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
   verify_correctness: off
   collective:
     collective_name: allgather
@@ -45,5 +63,5 @@ allgather-jax:
     add_mxm_compute: off
     payload:
       dtype: float32
-      count: 
-      buffer_size: 100KB 
+      count:
+      buffer_size: 100KB

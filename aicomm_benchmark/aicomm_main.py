@@ -37,7 +37,7 @@ from mpi4py import MPI
 from pathlib import Path
 from time import perf_counter
 from omegaconf import DictConfig, OmegaConf
-# aicomm packages
+# aicomm_benchmark packages
 from aicomm_benchmark.comm import setup_communication_groups
 from aicomm_benchmark.utils.utility import AICOMMLogger, Profile, dummy_mxm_compute
 from aicomm_benchmark.analysis.correctness import check_collective_correctness
@@ -120,7 +120,7 @@ def main(cfg: DictConfig):
         if not log_dir:
             log_dir = os.path.join(
                 os.getcwd(), "logs", f"run_{time.strftime('%Y%m%d_%H%M%S')}")
-            print(f"[aicomm] RUN_LOG_DIR not set; logging to {log_dir}",
+            print(f"[aicomm_benchmark] RUN_LOG_DIR not set; logging to {log_dir}",
                   flush=True)
         os.makedirs(log_dir, exist_ok=True)
     else:
@@ -969,13 +969,13 @@ def main(cfg: DictConfig):
         try:
             dist.destroy_process_group()
         except Exception as exc:                       # pragma: no cover
-            print(f"[aicomm] destroy_process_group raised (ignored): {exc}",
+            print(f"[aicomm_benchmark] destroy_process_group raised (ignored): {exc}",
                   flush=True)
     if framework == "jax":
         try:
             jdist.shutdown()
         except Exception as exc:                       # pragma: no cover
-            print(f"[aicomm] jax shutdown raised (ignored): {exc}", flush=True)
+            print(f"[aicomm_benchmark] jax shutdown raised (ignored): {exc}", flush=True)
     reset_times()
 
     # Rank 0 hosts the c10d TCPStore. Without this barrier it can os._exit
@@ -992,7 +992,7 @@ def main(cfg: DictConfig):
         while not _treq.Test() and time.time() < _tdeadline:
             time.sleep(0.01)
     except Exception as exc:                           # pragma: no cover
-        print(f"[aicomm] teardown barrier raised (ignored): {exc}", flush=True)
+        print(f"[aicomm_benchmark] teardown barrier raised (ignored): {exc}", flush=True)
 
     # Flush stdio before _exit: os._exit skips atexit handlers and buffers.
     sys.stdout.flush()

@@ -1,0 +1,13 @@
+site,repeat,traffic,timing_target,max_pressure_bytes,pressure_ops,measured_nominal_op,op_hit,pressure_ranks_at_measured_op,measured_nominal_rank,rank_hit
+Frontier,0,exact,direct,109056,1:4,0,False,0:1:2:3,1,True
+Frontier,0,uniform,direct,119296,9,0,False,0:1:2:3,1,True
+Frontier,0,exact,native,109056,1:4,0,False,0:1:2:3,0,True
+Frontier,0,uniform,native,119296,9,0,False,0:1:2:3,0,True
+Frontier,1,exact,direct,109056,1:4,0,False,0:1:2:3,2,True
+Frontier,1,uniform,direct,119296,9,0,False,0:1:2:3,2,True
+Frontier,1,exact,native,109056,1:4,0,False,0:1:2:3,1,True
+Frontier,1,uniform,native,119296,9,0,False,0:1:2:3,1,True
+Frontier,2,exact,direct,109056,1:4,0,False,0:1:2:3,3,True
+Frontier,2,uniform,direct,119296,9,0,False,0:1:2:3,3,True
+Frontier,2,exact,native,109056,1:4,0,False,0:1:2:3,2,True
+Frontier,2,uniform,native,119296,9,0,False,0:1:2:3,2,True
