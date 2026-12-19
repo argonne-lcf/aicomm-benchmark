@@ -17,18 +17,18 @@ conda activate base
 # ============================================================================
 # DIRECTORY SETUP
 # ============================================================================
-SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-if [ -n "$PBS_O_WORKDIR" ]; then
-    cd "$PBS_O_WORKDIR"
+if [[ ${PBS_ENVIRONMENT:-} == PBS_BATCH && -n ${PBS_O_WORKDIR:-} ]]; then
+    SCRIPT_DIR=$PBS_O_WORKDIR
+else
+    SCRIPT_DIR=$(cd "$(dirname "$0")" && pwd)
 fi
-EXAMPLES_DIR="$SCRIPT_DIR/../.."
-WORKDIR="$EXAMPLES_DIR"
-cd "$WORKDIR"
+WORKDIR="$(cd "$SCRIPT_DIR/../../.." && pwd)" || exit 2
+cd "$WORKDIR" || exit 2
 
 # ============================================================================
 # ENVIRONMENT VARIABLES
 # ============================================================================
-export PYTHONPATH="$WORKDIR/..:$PYTHONPATH"
+export PYTHONPATH="$WORKDIR${PYTHONPATH:+:$PYTHONPATH}"
 export CCL_ATL_TRANSPORT=ofi
 export CCL_ATL_SHM=1
 export CCL_PROCESS_LAUNCHER=pmix
@@ -70,7 +70,7 @@ mpiexec --np ${NRANKS} \
         -ppn ${RANKS_PER_NODE} \
         --depth 16 \
         --cpu-bind depth \
-        python3 -m aicomm_benchmark.aicomm_main --config-path="$SCRIPT_DIR" --config-name="$CONFIG_NAME" 2>&1 | tee "$TERMINAL_LOG_FILE"
+        python3 -m aicomm_benchmark --config-path="$SCRIPT_DIR" --config-name="$CONFIG_NAME" 2>&1 | tee "$TERMINAL_LOG_FILE"
 
 EXIT_STATUS=${PIPESTATUS[0]}
 exit $EXIT_STATUS

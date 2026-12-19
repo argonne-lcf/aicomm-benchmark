@@ -1,0 +1,91 @@
+"""Read-only native connector tracing; no forced synchronization or replay."""
+import os
+if os.environ.get('AFC_NATIVE_TRACE'):
+    import json
+    import time
+    from pathlib import Path
+    import numpy as np
+    from vllm.distributed.nixl_utils import NixlWrapper
+    from vllm.distributed.kv_transfer.kv_connector.v1.nixl.base_worker import NixlBaseConnectorWorker
+    root = Path(os.environ['AFC_NATIVE_TRACE'])
+    root.mkdir(parents=True, exist_ok=True)
+    def emit(kind, **fields):
+        fields.update(kind=kind, pid=os.getpid(), endpoint=os.environ.get('AFC_ENDPOINT'), monotonic_ns=time.monotonic_ns())
+        with (root / ('trace-%s.jsonl' % os.getpid())).open('a') as f:
+            f.write(json.dumps(fields, default=str) + '\n')
+    def descriptors(value):
+        if isinstance(value, np.ndarray):
+            return value.tolist()
+        if isinstance(value, (list, tuple)):
+            return [list(x) if isinstance(x, tuple) else str(x) for x in value]
+        return str(value)
+    from describe import describe
+    native_caches={}
+    prepared={}
+    transfers={}
+    original_register = NixlBaseConnectorWorker.register_kv_caches
+    def register(self, kv_caches, *args, **kwargs):
+        native_caches.update(kv_caches)
+        emit('register_native_kv', caches=describe(kv_caches))
+        return original_register(self, kv_caches, *args, **kwargs)
+    NixlBaseConnectorWorker.register_kv_caches = register
+    original_prep = NixlWrapper.prep_xfer_dlist
+    def prep(self, agent_name, xfer_list, *args, **kwargs):
+        result = original_prep(self, agent_name, xfer_list, *args, **kwargs)
+        prepared[id(result)]=descriptors(xfer_list)
+        emit('prep', agent=self.name, peer=agent_name, handle=str(id(result)), descriptors=descriptors(xfer_list), args=str(args), kwargs=kwargs)
+        return result
+    NixlWrapper.prep_xfer_dlist = prep
+    import importlib.util
+    from hybrid_contract import selected, validate
+    source=Path(os.environ['AFC_COLLECTIVES_SOURCE'])
+    spec=importlib.util.spec_from_file_location('actual_hybrid_collectives',source)
+    registry=importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(registry)
+    COLLECTIVES=registry.COLLECTIVES
+    original_make = NixlWrapper.make_prepped_xfer
+    @registry.register_collective('live_hybrid_nixl_make')
+    def live_make(tensor, op=None, group=None, dist=None, log=None, framework='pytorch', *, agent, operation, local_side, local_indices, remote_side, remote_indices, native_args, native_kwargs):
+        assert operation=='READ' and op is None and group is None and framework=='pytorch'
+        a=selected(prepared[id(local_side)],np.asarray(local_indices).tolist())
+        b=selected(prepared[id(remote_side)],np.asarray(remote_indices).tolist())
+        size=validate(a,b)
+        assert len(native_caches)==24 and not native_args and isinstance(native_kwargs.get('notif_msg'),bytes)
+        result=original_make(agent,operation,local_side,local_indices,remote_side,remote_indices,*native_args,**native_kwargs)
+        emit('live_registry_make',handle=str(id(result)),directed_bytes=size,notification_hex=native_kwargs['notif_msg'].hex(),registry_source_sha256=__import__('hashlib').sha256(source.read_bytes()).hexdigest())
+        return result
+    def make(self, operation, local_side, local_indices, remote_side, remote_indices, *args, **kwargs):
+        result=COLLECTIVES['live_hybrid_nixl_make'](None,agent=self,operation=operation,local_side=local_side,local_indices=local_indices,remote_side=remote_side,remote_indices=remote_indices,native_args=args,native_kwargs=kwargs)
+        transfers[id(result)]=(id(local_side),np.asarray(local_indices).tolist())
+        emit('make', agent=self.name, operation=operation, handle=str(id(result)), local_side=str(id(local_side)), remote_side=str(id(remote_side)), local_indices=np.asarray(local_indices).tolist(), remote_indices=np.asarray(remote_indices).tolist(), args=str(args), kwargs=kwargs)
+        return result
+    NixlWrapper.make_prepped_xfer = make
+    original_transfer=NixlWrapper.transfer
+    def transfer(self, handle, *args, **kwargs):
+        result=original_transfer(self, handle, *args, **kwargs)
+        emit('transfer', agent=self.name, handle=str(id(handle)), state=result)
+        return result
+    NixlWrapper.transfer=transfer
+    original_check=NixlWrapper.check_xfer_state
+    seen_done=set()
+    def check(self, handle, *args, **kwargs):
+        result=original_check(self, handle, *args, **kwargs)
+        key=(id(self),id(handle))
+        if result=='DONE' and key not in seen_done:
+            seen_done.add(key)
+            if os.environ.get('AFC_ENDPOINT')=='consumer':
+                from snapshot_helpers import snapshot_selected
+                side,indices=transfers[id(handle)]
+                records=snapshot_selected(native_caches,prepared[side],indices,root,'consumer')
+                emit('snapshot_before_compute',handle=str(id(handle)),records=records)
+            emit('complete', agent=self.name, handle=str(id(handle)), state=result)
+        return result
+    NixlWrapper.check_xfer_state=check
+    from vllm.v1.worker.gpu_worker import Worker
+    def afc_snapshot_hybrid(self,groups):
+        from snapshot_helpers import snapshot_producer
+        records=snapshot_producer(native_caches,prepared,groups,root)
+        emit('snapshot_before_handoff',records=records)
+        return records
+    Worker.afc_snapshot_hybrid=afc_snapshot_hybrid
+    emit('instrumentation_ready')

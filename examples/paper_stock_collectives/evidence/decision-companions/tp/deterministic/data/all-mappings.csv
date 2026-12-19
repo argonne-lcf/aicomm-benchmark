@@ -1,0 +1,17 @@
+site,job,ppn,subrun,rank,host,local_index,gpu,uuid,backend
+Aurora,9234230,4,0,0,x4300c6s0b0n0,0,Intel(R) Data Center GPU Max 1550,7c910260-2f1f-a7b0-0000-000000000000,xccl
+Aurora,9234230,4,0,1,x4300c6s0b0n0,1,Intel(R) Data Center GPU Max 1550,e1c41e65-c954-a103-0000-000000000000,xccl
+Aurora,9234230,4,0,2,x4300c6s0b0n0,2,Intel(R) Data Center GPU Max 1550,ed3363bf-5a4e-fc12-0000-000000000000,xccl
+Aurora,9234230,4,0,3,x4300c6s0b0n0,3,Intel(R) Data Center GPU Max 1550,155ab22f-1453-af3c-0000-000000000000,xccl
+Aurora,9234230,2,0,0,x4300c6s0b0n0,0,Intel(R) Data Center GPU Max 1550,7c910260-2f1f-a7b0-0000-000000000000,xccl
+Aurora,9234230,2,0,1,x4300c6s0b0n0,1,Intel(R) Data Center GPU Max 1550,e1c41e65-c954-a103-0000-000000000000,xccl
+Aurora,9234230,2,0,2,x4300c6s1b0n0,0,Intel(R) Data Center GPU Max 1550,3582cd56-6312-7756-0000-000000000000,xccl
+Aurora,9234230,2,0,3,x4300c6s1b0n0,1,Intel(R) Data Center GPU Max 1550,fe40bf22-d8cc-5338-0000-000000000000,xccl
+Aurora,9234230,2,1,0,x4300c6s0b0n0,0,Intel(R) Data Center GPU Max 1550,7c910260-2f1f-a7b0-0000-000000000000,xccl
+Aurora,9234230,2,1,1,x4300c6s0b0n0,1,Intel(R) Data Center GPU Max 1550,e1c41e65-c954-a103-0000-000000000000,xccl
+Aurora,9234230,2,1,2,x4300c6s1b0n0,0,Intel(R) Data Center GPU Max 1550,3582cd56-6312-7756-0000-000000000000,xccl
+Aurora,9234230,2,1,3,x4300c6s1b0n0,1,Intel(R) Data Center GPU Max 1550,fe40bf22-d8cc-5338-0000-000000000000,xccl
+Aurora,9234230,4,1,0,x4300c6s0b0n0,0,Intel(R) Data Center GPU Max 1550,7c910260-2f1f-a7b0-0000-000000000000,xccl
+Aurora,9234230,4,1,1,x4300c6s0b0n0,1,Intel(R) Data Center GPU Max 1550,e1c41e65-c954-a103-0000-000000000000,xccl
+Aurora,9234230,4,1,2,x4300c6s0b0n0,2,Intel(R) Data Center GPU Max 1550,ed3363bf-5a4e-fc12-0000-000000000000,xccl
+Aurora,9234230,4,1,3,x4300c6s0b0n0,3,Intel(R) Data Center GPU Max 1550,155ab22f-1453-af3c-0000-000000000000,xccl

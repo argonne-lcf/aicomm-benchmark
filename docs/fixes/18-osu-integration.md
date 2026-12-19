@@ -126,7 +126,7 @@ as a plausible `0.00x` ratio.
 First measured comparison, AIComm XCCL against MPI:
 
 ```
-collective            bytes   aicomm B/s      osu B/s    ratio  status
+collective            bytes   AIComm B/s      osu B/s    ratio  status
 sendrecv            4194304    7.196e+09    2.315e+10    0.31x  ok
 ```
 

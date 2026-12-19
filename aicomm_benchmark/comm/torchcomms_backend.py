@@ -812,7 +812,7 @@ class TorchCommsGroup:
 
 
 def build(device, device_type: str = "gpu", transport: str | None = None,
-          name: str = "aicomm", timeout=None) -> TorchCommsDist:
+          name: str = "aicomm_benchmark", timeout=None) -> TorchCommsDist:
     """Create the world communicator and wrap it in the dist facade.
 
     torchcomms derives rank/world size from ``RANK``/``WORLD_SIZE`` and

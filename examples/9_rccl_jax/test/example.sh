@@ -15,7 +15,7 @@ module load rocm/6.2.4
 eval "$(/sw/frontier/miniforge3/23.11.0-0/bin/conda shell.bash hook)"
 conda activate jax_env-frontier
 
-export PYTHONPATH=/lustre/orion/gen008/proj-shared/kaushik/aicomm-test/packs:/lustre/orion/gen008/proj-shared/kaushik/aicomm-test/aicomm
+# Use the site environment (and any PYTHONPATH configured for its packages).
 export LD_LIBRARY_PATH=/opt/rocm-6.2.4/lib:/opt/rocm-6.2.4/lib64:$LD_LIBRARY_PATH
 
 export XLA_PYTHON_CLIENT_PREALLOCATE=false

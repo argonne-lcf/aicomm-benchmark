@@ -1,0 +1,25 @@
+\subsection{Held-out tensor-parallel placement}
+
+We fixed the model and group at four GPUs and changed only rank placement within a site: ranks 0--3 on one host versus ranks 0--1 and 2--3 on two hosts. Full BF16 Llama-3.1-8B-Instruct used its pretrained checkpoint and native Transformers TP plan. Each of the 32 layers supplied two functional SUMs: attention output then MLP down projection. Each rank supplied 1,048,576 logical bytes per SUM for the 128-token prefill and 8,192 for the single cached decode token. These are tensor bytes, not wire traffic. The AIComm extensions dispatched the real model tensor and returned the original functional SUM and wait results; they did not synthesize input or add a wait.
+
+A separate audit hashed every post-wait payload before timing. At each position we took the maximum rank-local device event interval from launch to native wait, then the median across four measured pairs in each of two fresh process groups (eight pairs total). Two warmups and the audit were excluded per group. The phase summary is the median across 64 position medians, not forward latency. Replicates share one allocation per site; no confidence interval or cross-site speed comparison is implied.
+
+\textbf{Tara.} NVIDIA GH200 120GB with NCCL. No validated placement contrast; local-only timing. Both local subruns passed in job 12881. The two-host launch recorded all four GPU mappings and NCCL Socket channels on \texttt{bond0}, but no rank completed the prerequisite SUM by the 530-s timeout (launcher 124; PBS exit 1). This is not an RDMA measurement or evidence of a model failure. Local prefill: 3.126 vs. 3.134~ms (native vs. registry). Local decode: 3.222 vs. 3.241~ms (native vs. registry).
+
+\textbf{Aurora.} No validated placement contrast; neither placement yielded accepted timing. Both placements on Intel Max 1550 GPUs with PyTorch XCCL passed the four-rank probe and loaded the verified model. With identical input IDs and matching logical descriptors, the post-wait BF16 output hashes differed between live registry and native at every prefill position on every rank (256/256 per placement). The mismatch occurred in the excluded audit, before measured pairs (job 9234191, both launches 143, PBS exit 1). This test does not isolate the source of the differing model activations, nor prove a registry or transport defect.
+
+\textbf{Aurora: separately frozen deterministic retry.} Job 9234230 enabled strict PyTorch deterministic algorithms, retained the original payload and logit gates, and passed all four process launches (PBS exit 0). All 2,048 audited rank-position SUM outputs matched across native and registry. This is a new configuration, not a retroactive pass for job 9234191.
+
+For prefill, the native interval changed from 537 to 626~$\mu$s (split/local 1.166); registry changed from 543 to 623~$\mu$s (1.148). The registry/native ratio of placement ratios was 0.985. Placement direction agreed at 63/64 positions; individual ratios of ratios ranged from 0.80 to 1.26.
+
+For decode, the native interval changed from 2253 to 633~$\mu$s (split/local 0.281); registry changed from 2252 to 651~$\mu$s (0.289). The registry/native ratio of placement ratios was 1.029. Placement direction agreed at 64/64 positions; individual ratios of ratios ranged from 0.74 to 1.28.
+
+Within-process decode medians make the spread visible. Taking the median across 64 position medians separately for each fresh process group, native local intervals were 2612 and 1754~$\mu$s; split intervals were 645 and 632~$\mu$s. The corresponding registry medians were 2637 and 1811 locally and 670 and 670 split. Both groups gave the same direction; the magnitude of the local change between groups is unexplained.
+
+Thus the registry preserved both phase-level placement decisions on this Aurora allocation: splitting ranks increased the prefill interval but decreased the decode interval. This latter result measures the native launch-to-wait stream interval under model execution; it does not imply faster cross-host transport or faster decoding end to end. Backend identification (XCCL) does not establish a particular fabric or wire route.
+
+\begin{figure*}[t]\centering
+
+\includegraphics[width=0.95\textwidth]{tp/placement.pdf}
+
+\caption{Tara: absolute event times for the only validated placement. Aurora: split/local ratios in the separate deterministic configuration, with parity at one. Each position is a native attention (even) or MLP (odd) functional SUM. Panels have independent vertical scales; no missing baseline or failed audit is imputed.}\label{fig:tp-placement}\end{figure*}

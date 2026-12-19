@@ -101,7 +101,7 @@ def compare(collective: str, size_bytes: int, aicomm_bps: float | None,
 
 
 HEADER = (
-    f"{'collective':<16} {'bytes':>10} {'aicomm B/s':>12} "
+    f"{'collective':<16} {'bytes':>10} {'AIComm B/s':>12} "
     f"{'osu B/s':>12} {'ratio':>8}  status"
 )
 

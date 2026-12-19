@@ -1,0 +1,17 @@
+site,repeat,target,predictor,target_op,pred_op,target_ops,pred_ops,rank_at_op,target_rank,pred_rank,target_ranks,pred_ranks,op_intersection,rank_intersection
+Frontier,0,direct,exact,0,0,0,0,0,1,1,0:1:2:3,0:1:2:3,1,1
+Frontier,0,direct,uniform,0,0,0,0,0,1,1,0:1:2:3,0:1:2:3,1,1
+Frontier,0,native,exact,0,0,0,0,0,0,1,0,0:1:2:3,1,1
+Frontier,0,native,uniform,0,0,0,0,0,0,1,0,0:1:2:3,1,1
+Frontier,1,direct,exact,0,0,0,0,0,2,1,0:1:2:3,0:1:2:3,1,1
+Frontier,1,direct,uniform,0,0,0,0,0,2,3,0:1:2:3,0:1:2:3,1,1
+Frontier,1,native,exact,0,0,0,0,0,1,1,1,0:1:2:3,1,1
+Frontier,1,native,uniform,0,0,0,0,0,1,3,1,0:1:2:3,1,1
+Frontier,2,direct,exact,0,0,0,0,0,3,2,0:1:2:3,0:1:2:3,1,1
+Frontier,2,direct,uniform,0,0,0,0,0,3,1,0:1:2:3,0:1:2:3,1,1
+Frontier,2,native,exact,0,0,0,0,0,2,2,0:2,0:1:2:3,1,1
+Frontier,2,native,uniform,0,0,0,0,0,2,1,0:2,0:1:2:3,1,1
+Frontier,median,direct,exact,0,0,0,0,0,3,1,0:1:2:3,0:1:2:3,1,1
+Frontier,median,direct,uniform,0,0,0,0,0,3,3,0:1:2:3,0:1:2:3,1,1
+Frontier,median,native,exact,0,0,0,0,0,0,1,0:3,0:1:2:3,1,1
+Frontier,median,native,uniform,0,0,0,0,0,0,3,0:3,0:1:2:3,1,1

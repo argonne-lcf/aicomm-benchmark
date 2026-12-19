@@ -6,9 +6,8 @@ on:
       - 'pyproject.toml'
       - 'MANIFEST.in'
       - 'aicomm_benchmark/**'
-      - 'aicomm/**'
-      - 'dl_comm/**'
       - 'tools/test_distribution.py'
+      - 'examples/paper_stock_collectives/**'
       - '.github/workflows/publish.yml'
   workflow_dispatch:
     inputs:
@@ -32,22 +31,28 @@ jobs:
       - run: python -m pip install build twine
       - run: python -m build
       - run: python -m twine check dist/*
+      - name: Verify paper inventory from the source distribution
+        run: |
+          scratch=$(mktemp -d)
+          tar -xzf dist/*.tar.gz -C "$scratch" --strip-components=1
+          cd "$scratch/examples/paper_stock_collectives"
+          python verify.py
       - name: Install and validate wheel outside checkout
         run: |
-          python -m venv /tmp/aicomm-wheel
-          /tmp/aicomm-wheel/bin/python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
-          /tmp/aicomm-wheel/bin/python -m pip install mpi4py-mpich pytest
-          /tmp/aicomm-wheel/bin/python -m pip install dist/*.whl
+          python -m venv /tmp/aicomm-benchmark-wheel
+          /tmp/aicomm-benchmark-wheel/bin/python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          /tmp/aicomm-benchmark-wheel/bin/python -m pip install mpi4py-mpich pytest
+          /tmp/aicomm-benchmark-wheel/bin/python -m pip install dist/*.whl
           cd /tmp
-          /tmp/aicomm-wheel/bin/python "$GITHUB_WORKSPACE/tools/test_distribution.py" -v
+          /tmp/aicomm-benchmark-wheel/bin/python "$GITHUB_WORKSPACE/tools/test_distribution.py" -v
       - name: Install and validate source distribution outside checkout
         run: |
-          python -m venv /tmp/aicomm-sdist
-          /tmp/aicomm-sdist/bin/python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
-          /tmp/aicomm-sdist/bin/python -m pip install mpi4py-mpich pytest
-          /tmp/aicomm-sdist/bin/python -m pip install dist/*.tar.gz
+          python -m venv /tmp/aicomm-benchmark-sdist
+          /tmp/aicomm-benchmark-sdist/bin/python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          /tmp/aicomm-benchmark-sdist/bin/python -m pip install mpi4py-mpich pytest
+          /tmp/aicomm-benchmark-sdist/bin/python -m pip install dist/*.tar.gz
           cd /tmp
-          /tmp/aicomm-sdist/bin/python "$GITHUB_WORKSPACE/tools/test_distribution.py" -v
+          /tmp/aicomm-benchmark-sdist/bin/python "$GITHUB_WORKSPACE/tools/test_distribution.py" -v
       - uses: actions/upload-artifact@v4
         with:
           name: python-distributions

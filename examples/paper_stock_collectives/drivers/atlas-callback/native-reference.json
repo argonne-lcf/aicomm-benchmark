@@ -1,0 +1,7933 @@
+{
+  "world_size": 4,
+  "parameter_count": 8030261248,
+  "software": {
+    "torch": "2.12.0+cu130",
+    "transformers": "4.57.3",
+    "cuda": "13.0"
+  },
+  "templates": {
+    "25": [
+      {
+        "operation": "allreduce",
+        "bucket_index": 0,
+        "shape": [
+          525336576
+        ],
+        "numel": 525336576,
+        "dtype": "bfloat16",
+        "logical_bytes": 1050673152,
+        "parameter_shapes": [
+          [
+            128256,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": null
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 1,
+        "shape": [
+          58724352
+        ],
+        "numel": 58724352,
+        "dtype": "bfloat16",
+        "logical_bytes": 117448704,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 0
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 2,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 1
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 3,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 2
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 4,
+        "shape": [
+          16781312
+        ],
+        "numel": 16781312,
+        "dtype": "bfloat16",
+        "logical_bytes": 33562624,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 3
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 5,
+        "shape": [
+          25165824
+        ],
+        "numel": 25165824,
+        "dtype": "bfloat16",
+        "logical_bytes": 50331648,
+        "parameter_shapes": [
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 4
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 6,
+        "shape": [
+          58724352
+        ],
+        "numel": 58724352,
+        "dtype": "bfloat16",
+        "logical_bytes": 117448704,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 5
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 7,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 6
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 8,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 7
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 9,
+        "shape": [
+          16781312
+        ],
+        "numel": 16781312,
+        "dtype": "bfloat16",
+        "logical_bytes": 33562624,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 8
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 10,
+        "shape": [
+          25165824
+        ],
+        "numel": 25165824,
+        "dtype": "bfloat16",
+        "logical_bytes": 50331648,
+        "parameter_shapes": [
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 9
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 11,
+        "shape": [
+          58724352
+        ],
+        "numel": 58724352,
+        "dtype": "bfloat16",
+        "logical_bytes": 117448704,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 10
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 12,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 11
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 13,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 12
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 14,
+        "shape": [
+          16781312
+        ],
+        "numel": 16781312,
+        "dtype": "bfloat16",
+        "logical_bytes": 33562624,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 13
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 15,
+        "shape": [
+          25165824
+        ],
+        "numel": 25165824,
+        "dtype": "bfloat16",
+        "logical_bytes": 50331648,
+        "parameter_shapes": [
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 14
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 16,
+        "shape": [
+          58724352
+        ],
+        "numel": 58724352,
+        "dtype": "bfloat16",
+        "logical_bytes": 117448704,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 15
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 17,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 16
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 18,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 17
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 19,
+        "shape": [
+          16781312
+        ],
+        "numel": 16781312,
+        "dtype": "bfloat16",
+        "logical_bytes": 33562624,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 18
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 20,
+        "shape": [
+          25165824
+        ],
+        "numel": 25165824,
+        "dtype": "bfloat16",
+        "logical_bytes": 50331648,
+        "parameter_shapes": [
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 19
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 21,
+        "shape": [
+          58724352
+        ],
+        "numel": 58724352,
+        "dtype": "bfloat16",
+        "logical_bytes": 117448704,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 20
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 22,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 21
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 23,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 22
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 24,
+        "shape": [
+          16781312
+        ],
+        "numel": 16781312,
+        "dtype": "bfloat16",
+        "logical_bytes": 33562624,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 23
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 25,
+        "shape": [
+          25165824
+        ],
+        "numel": 25165824,
+        "dtype": "bfloat16",
+        "logical_bytes": 50331648,
+        "parameter_shapes": [
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 24
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 26,
+        "shape": [
+          58724352
+        ],
+        "numel": 58724352,
+        "dtype": "bfloat16",
+        "logical_bytes": 117448704,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 25
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 27,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 26
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 28,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 27
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 29,
+        "shape": [
+          16781312
+        ],
+        "numel": 16781312,
+        "dtype": "bfloat16",
+        "logical_bytes": 33562624,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 28
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 30,
+        "shape": [
+          25165824
+        ],
+        "numel": 25165824,
+        "dtype": "bfloat16",
+        "logical_bytes": 50331648,
+        "parameter_shapes": [
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 29
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 31,
+        "shape": [
+          58724352
+        ],
+        "numel": 58724352,
+        "dtype": "bfloat16",
+        "logical_bytes": 117448704,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 30
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 32,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 31
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 33,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 32
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 34,
+        "shape": [
+          16781312
+        ],
+        "numel": 16781312,
+        "dtype": "bfloat16",
+        "logical_bytes": 33562624,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 33
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 35,
+        "shape": [
+          25165824
+        ],
+        "numel": 25165824,
+        "dtype": "bfloat16",
+        "logical_bytes": 50331648,
+        "parameter_shapes": [
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 34
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 36,
+        "shape": [
+          58724352
+        ],
+        "numel": 58724352,
+        "dtype": "bfloat16",
+        "logical_bytes": 117448704,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 35
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 37,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 36
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 38,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 37
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 39,
+        "shape": [
+          16781312
+        ],
+        "numel": 16781312,
+        "dtype": "bfloat16",
+        "logical_bytes": 33562624,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 38
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 40,
+        "shape": [
+          25165824
+        ],
+        "numel": 25165824,
+        "dtype": "bfloat16",
+        "logical_bytes": 50331648,
+        "parameter_shapes": [
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 39
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 41,
+        "shape": [
+          58724352
+        ],
+        "numel": 58724352,
+        "dtype": "bfloat16",
+        "logical_bytes": 117448704,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 40
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 42,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 41
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 43,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 42
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 44,
+        "shape": [
+          16781312
+        ],
+        "numel": 16781312,
+        "dtype": "bfloat16",
+        "logical_bytes": 33562624,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 43
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 45,
+        "shape": [
+          25165824
+        ],
+        "numel": 25165824,
+        "dtype": "bfloat16",
+        "logical_bytes": 50331648,
+        "parameter_shapes": [
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 44
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 46,
+        "shape": [
+          58724352
+        ],
+        "numel": 58724352,
+        "dtype": "bfloat16",
+        "logical_bytes": 117448704,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 45
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 47,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 46
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 48,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 47
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 49,
+        "shape": [
+          16781312
+        ],
+        "numel": 16781312,
+        "dtype": "bfloat16",
+        "logical_bytes": 33562624,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 48
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 50,
+        "shape": [
+          25165824
+        ],
+        "numel": 25165824,
+        "dtype": "bfloat16",
+        "logical_bytes": 50331648,
+        "parameter_shapes": [
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 49
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 51,
+        "shape": [
+          58724352
+        ],
+        "numel": 58724352,
+        "dtype": "bfloat16",
+        "logical_bytes": 117448704,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 50
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 52,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 51
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 53,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 52
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 54,
+        "shape": [
+          16781312
+        ],
+        "numel": 16781312,
+        "dtype": "bfloat16",
+        "logical_bytes": 33562624,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 53
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 55,
+        "shape": [
+          25165824
+        ],
+        "numel": 25165824,
+        "dtype": "bfloat16",
+        "logical_bytes": 50331648,
+        "parameter_shapes": [
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 54
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 56,
+        "shape": [
+          58724352
+        ],
+        "numel": 58724352,
+        "dtype": "bfloat16",
+        "logical_bytes": 117448704,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 55
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 57,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 56
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 58,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 57
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 59,
+        "shape": [
+          16781312
+        ],
+        "numel": 16781312,
+        "dtype": "bfloat16",
+        "logical_bytes": 33562624,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 58
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 60,
+        "shape": [
+          25165824
+        ],
+        "numel": 25165824,
+        "dtype": "bfloat16",
+        "logical_bytes": 50331648,
+        "parameter_shapes": [
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 59
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 61,
+        "shape": [
+          58724352
+        ],
+        "numel": 58724352,
+        "dtype": "bfloat16",
+        "logical_bytes": 117448704,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 60
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 62,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 61
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 63,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 62
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 64,
+        "shape": [
+          16781312
+        ],
+        "numel": 16781312,
+        "dtype": "bfloat16",
+        "logical_bytes": 33562624,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 63
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 65,
+        "shape": [
+          25165824
+        ],
+        "numel": 25165824,
+        "dtype": "bfloat16",
+        "logical_bytes": 50331648,
+        "parameter_shapes": [
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 64
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 66,
+        "shape": [
+          58724352
+        ],
+        "numel": 58724352,
+        "dtype": "bfloat16",
+        "logical_bytes": 117448704,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 65
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 67,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 66
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 68,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 67
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 69,
+        "shape": [
+          16781312
+        ],
+        "numel": 16781312,
+        "dtype": "bfloat16",
+        "logical_bytes": 33562624,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 68
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 70,
+        "shape": [
+          25165824
+        ],
+        "numel": 25165824,
+        "dtype": "bfloat16",
+        "logical_bytes": 50331648,
+        "parameter_shapes": [
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 69
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 71,
+        "shape": [
+          58724352
+        ],
+        "numel": 58724352,
+        "dtype": "bfloat16",
+        "logical_bytes": 117448704,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 70
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 72,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 71
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 73,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 72
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 74,
+        "shape": [
+          16781312
+        ],
+        "numel": 16781312,
+        "dtype": "bfloat16",
+        "logical_bytes": 33562624,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 73
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 75,
+        "shape": [
+          25165824
+        ],
+        "numel": 25165824,
+        "dtype": "bfloat16",
+        "logical_bytes": 50331648,
+        "parameter_shapes": [
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 74
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 76,
+        "shape": [
+          58724352
+        ],
+        "numel": 58724352,
+        "dtype": "bfloat16",
+        "logical_bytes": 117448704,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 75
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 77,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 76
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 78,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 77
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 79,
+        "shape": [
+          16781312
+        ],
+        "numel": 16781312,
+        "dtype": "bfloat16",
+        "logical_bytes": 33562624,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 78
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 80,
+        "shape": [
+          25165824
+        ],
+        "numel": 25165824,
+        "dtype": "bfloat16",
+        "logical_bytes": 50331648,
+        "parameter_shapes": [
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 79
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 81,
+        "shape": [
+          58724352
+        ],
+        "numel": 58724352,
+        "dtype": "bfloat16",
+        "logical_bytes": 117448704,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 80
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 82,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 81
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 83,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 82
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 84,
+        "shape": [
+          16781312
+        ],
+        "numel": 16781312,
+        "dtype": "bfloat16",
+        "logical_bytes": 33562624,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 83
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 85,
+        "shape": [
+          25165824
+        ],
+        "numel": 25165824,
+        "dtype": "bfloat16",
+        "logical_bytes": 50331648,
+        "parameter_shapes": [
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 84
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 86,
+        "shape": [
+          58724352
+        ],
+        "numel": 58724352,
+        "dtype": "bfloat16",
+        "logical_bytes": 117448704,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 85
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 87,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 86
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 88,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 87
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 89,
+        "shape": [
+          16781312
+        ],
+        "numel": 16781312,
+        "dtype": "bfloat16",
+        "logical_bytes": 33562624,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 88
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 90,
+        "shape": [
+          25165824
+        ],
+        "numel": 25165824,
+        "dtype": "bfloat16",
+        "logical_bytes": 50331648,
+        "parameter_shapes": [
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 89
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 91,
+        "shape": [
+          58724352
+        ],
+        "numel": 58724352,
+        "dtype": "bfloat16",
+        "logical_bytes": 117448704,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 90
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 92,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 91
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 93,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 92
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 94,
+        "shape": [
+          16781312
+        ],
+        "numel": 16781312,
+        "dtype": "bfloat16",
+        "logical_bytes": 33562624,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 93
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 95,
+        "shape": [
+          25165824
+        ],
+        "numel": 25165824,
+        "dtype": "bfloat16",
+        "logical_bytes": 50331648,
+        "parameter_shapes": [
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 94
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 96,
+        "shape": [
+          58724352
+        ],
+        "numel": 58724352,
+        "dtype": "bfloat16",
+        "logical_bytes": 117448704,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 95
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 97,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 96
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 98,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 97
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 99,
+        "shape": [
+          16781312
+        ],
+        "numel": 16781312,
+        "dtype": "bfloat16",
+        "logical_bytes": 33562624,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 98
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 100,
+        "shape": [
+          25165824
+        ],
+        "numel": 25165824,
+        "dtype": "bfloat16",
+        "logical_bytes": 50331648,
+        "parameter_shapes": [
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 99
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 101,
+        "shape": [
+          58724352
+        ],
+        "numel": 58724352,
+        "dtype": "bfloat16",
+        "logical_bytes": 117448704,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 100
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 102,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 101
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 103,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 102
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 104,
+        "shape": [
+          16781312
+        ],
+        "numel": 16781312,
+        "dtype": "bfloat16",
+        "logical_bytes": 33562624,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 103
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 105,
+        "shape": [
+          25165824
+        ],
+        "numel": 25165824,
+        "dtype": "bfloat16",
+        "logical_bytes": 50331648,
+        "parameter_shapes": [
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 104
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 106,
+        "shape": [
+          58724352
+        ],
+        "numel": 58724352,
+        "dtype": "bfloat16",
+        "logical_bytes": 117448704,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 105
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 107,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 106
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 108,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 107
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 109,
+        "shape": [
+          16781312
+        ],
+        "numel": 16781312,
+        "dtype": "bfloat16",
+        "logical_bytes": 33562624,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 108
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 110,
+        "shape": [
+          25165824
+        ],
+        "numel": 25165824,
+        "dtype": "bfloat16",
+        "logical_bytes": 50331648,
+        "parameter_shapes": [
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 109
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 111,
+        "shape": [
+          58724352
+        ],
+        "numel": 58724352,
+        "dtype": "bfloat16",
+        "logical_bytes": 117448704,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 110
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 112,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 111
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 113,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 112
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 114,
+        "shape": [
+          16781312
+        ],
+        "numel": 16781312,
+        "dtype": "bfloat16",
+        "logical_bytes": 33562624,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 113
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 115,
+        "shape": [
+          25165824
+        ],
+        "numel": 25165824,
+        "dtype": "bfloat16",
+        "logical_bytes": 50331648,
+        "parameter_shapes": [
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 114
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 116,
+        "shape": [
+          58724352
+        ],
+        "numel": 58724352,
+        "dtype": "bfloat16",
+        "logical_bytes": 117448704,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 115
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 117,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 116
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 118,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 117
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 119,
+        "shape": [
+          16781312
+        ],
+        "numel": 16781312,
+        "dtype": "bfloat16",
+        "logical_bytes": 33562624,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 118
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 120,
+        "shape": [
+          25165824
+        ],
+        "numel": 25165824,
+        "dtype": "bfloat16",
+        "logical_bytes": 50331648,
+        "parameter_shapes": [
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 119
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 121,
+        "shape": [
+          58724352
+        ],
+        "numel": 58724352,
+        "dtype": "bfloat16",
+        "logical_bytes": 117448704,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 120
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 122,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 121
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 123,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 122
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 124,
+        "shape": [
+          16781312
+        ],
+        "numel": 16781312,
+        "dtype": "bfloat16",
+        "logical_bytes": 33562624,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 123
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 125,
+        "shape": [
+          25165824
+        ],
+        "numel": 25165824,
+        "dtype": "bfloat16",
+        "logical_bytes": 50331648,
+        "parameter_shapes": [
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 124
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 126,
+        "shape": [
+          58724352
+        ],
+        "numel": 58724352,
+        "dtype": "bfloat16",
+        "logical_bytes": 117448704,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 125
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 127,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 126
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 128,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 127
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 129,
+        "shape": [
+          16781312
+        ],
+        "numel": 16781312,
+        "dtype": "bfloat16",
+        "logical_bytes": 33562624,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 128
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 130,
+        "shape": [
+          25165824
+        ],
+        "numel": 25165824,
+        "dtype": "bfloat16",
+        "logical_bytes": 50331648,
+        "parameter_shapes": [
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 129
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 131,
+        "shape": [
+          58724352
+        ],
+        "numel": 58724352,
+        "dtype": "bfloat16",
+        "logical_bytes": 117448704,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 130
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 132,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 131
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 133,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 132
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 134,
+        "shape": [
+          16781312
+        ],
+        "numel": 16781312,
+        "dtype": "bfloat16",
+        "logical_bytes": 33562624,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 133
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 135,
+        "shape": [
+          25165824
+        ],
+        "numel": 25165824,
+        "dtype": "bfloat16",
+        "logical_bytes": 50331648,
+        "parameter_shapes": [
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 134
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 136,
+        "shape": [
+          58724352
+        ],
+        "numel": 58724352,
+        "dtype": "bfloat16",
+        "logical_bytes": 117448704,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 135
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 137,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 136
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 138,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 137
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 139,
+        "shape": [
+          16781312
+        ],
+        "numel": 16781312,
+        "dtype": "bfloat16",
+        "logical_bytes": 33562624,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 138
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 140,
+        "shape": [
+          25165824
+        ],
+        "numel": 25165824,
+        "dtype": "bfloat16",
+        "logical_bytes": 50331648,
+        "parameter_shapes": [
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 139
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 141,
+        "shape": [
+          58724352
+        ],
+        "numel": 58724352,
+        "dtype": "bfloat16",
+        "logical_bytes": 117448704,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 140
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 142,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 141
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 143,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 142
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 144,
+        "shape": [
+          16781312
+        ],
+        "numel": 16781312,
+        "dtype": "bfloat16",
+        "logical_bytes": 33562624,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 143
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 145,
+        "shape": [
+          25165824
+        ],
+        "numel": 25165824,
+        "dtype": "bfloat16",
+        "logical_bytes": 50331648,
+        "parameter_shapes": [
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 144
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 146,
+        "shape": [
+          58724352
+        ],
+        "numel": 58724352,
+        "dtype": "bfloat16",
+        "logical_bytes": 117448704,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 145
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 147,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 146
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 148,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 147
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 149,
+        "shape": [
+          16781312
+        ],
+        "numel": 16781312,
+        "dtype": "bfloat16",
+        "logical_bytes": 33562624,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 148
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 150,
+        "shape": [
+          25165824
+        ],
+        "numel": 25165824,
+        "dtype": "bfloat16",
+        "logical_bytes": 50331648,
+        "parameter_shapes": [
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 149
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 151,
+        "shape": [
+          58724352
+        ],
+        "numel": 58724352,
+        "dtype": "bfloat16",
+        "logical_bytes": 117448704,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 150
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 152,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 151
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 153,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 152
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 154,
+        "shape": [
+          16781312
+        ],
+        "numel": 16781312,
+        "dtype": "bfloat16",
+        "logical_bytes": 33562624,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 153
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 155,
+        "shape": [
+          25165824
+        ],
+        "numel": 25165824,
+        "dtype": "bfloat16",
+        "logical_bytes": 50331648,
+        "parameter_shapes": [
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 154
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 156,
+        "shape": [
+          58724352
+        ],
+        "numel": 58724352,
+        "dtype": "bfloat16",
+        "logical_bytes": 117448704,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 155
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 157,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 156
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 158,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 157
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 159,
+        "shape": [
+          16781312
+        ],
+        "numel": 16781312,
+        "dtype": "bfloat16",
+        "logical_bytes": 33562624,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 158
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 160,
+        "shape": [
+          25165824
+        ],
+        "numel": 25165824,
+        "dtype": "bfloat16",
+        "logical_bytes": 50331648,
+        "parameter_shapes": [
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 159
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 161,
+        "shape": [
+          525340672
+        ],
+        "numel": 525340672,
+        "dtype": "bfloat16",
+        "logical_bytes": 1050681344,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            128256,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 160
+      }
+    ],
+    "100": [
+      {
+        "operation": "allreduce",
+        "bucket_index": 0,
+        "shape": [
+          525336576
+        ],
+        "numel": 525336576,
+        "dtype": "bfloat16",
+        "logical_bytes": 1050673152,
+        "parameter_shapes": [
+          [
+            128256,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": null
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 1,
+        "shape": [
+          58724352
+        ],
+        "numel": 58724352,
+        "dtype": "bfloat16",
+        "logical_bytes": 117448704,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 0
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 2,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 1
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 3,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 2
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 4,
+        "shape": [
+          100671488
+        ],
+        "numel": 100671488,
+        "dtype": "bfloat16",
+        "logical_bytes": 201342976,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 3
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 5,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 4
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 6,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 5
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 7,
+        "shape": [
+          100671488
+        ],
+        "numel": 100671488,
+        "dtype": "bfloat16",
+        "logical_bytes": 201342976,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 6
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 8,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 7
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 9,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 8
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 10,
+        "shape": [
+          100671488
+        ],
+        "numel": 100671488,
+        "dtype": "bfloat16",
+        "logical_bytes": 201342976,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 9
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 11,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 10
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 12,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 11
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 13,
+        "shape": [
+          100671488
+        ],
+        "numel": 100671488,
+        "dtype": "bfloat16",
+        "logical_bytes": 201342976,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 12
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 14,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 13
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 15,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 14
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 16,
+        "shape": [
+          100671488
+        ],
+        "numel": 100671488,
+        "dtype": "bfloat16",
+        "logical_bytes": 201342976,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 15
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 17,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 16
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 18,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 17
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 19,
+        "shape": [
+          100671488
+        ],
+        "numel": 100671488,
+        "dtype": "bfloat16",
+        "logical_bytes": 201342976,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 18
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 20,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 19
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 21,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 20
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 22,
+        "shape": [
+          100671488
+        ],
+        "numel": 100671488,
+        "dtype": "bfloat16",
+        "logical_bytes": 201342976,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 21
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 23,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 22
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 24,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 23
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 25,
+        "shape": [
+          100671488
+        ],
+        "numel": 100671488,
+        "dtype": "bfloat16",
+        "logical_bytes": 201342976,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 24
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 26,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 25
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 27,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 26
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 28,
+        "shape": [
+          100671488
+        ],
+        "numel": 100671488,
+        "dtype": "bfloat16",
+        "logical_bytes": 201342976,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 27
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 29,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 28
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 30,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 29
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 31,
+        "shape": [
+          100671488
+        ],
+        "numel": 100671488,
+        "dtype": "bfloat16",
+        "logical_bytes": 201342976,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 30
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 32,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 31
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 33,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 32
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 34,
+        "shape": [
+          100671488
+        ],
+        "numel": 100671488,
+        "dtype": "bfloat16",
+        "logical_bytes": 201342976,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 33
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 35,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 34
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 36,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 35
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 37,
+        "shape": [
+          100671488
+        ],
+        "numel": 100671488,
+        "dtype": "bfloat16",
+        "logical_bytes": 201342976,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 36
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 38,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 37
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 39,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 38
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 40,
+        "shape": [
+          100671488
+        ],
+        "numel": 100671488,
+        "dtype": "bfloat16",
+        "logical_bytes": 201342976,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 39
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 41,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 40
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 42,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 41
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 43,
+        "shape": [
+          100671488
+        ],
+        "numel": 100671488,
+        "dtype": "bfloat16",
+        "logical_bytes": 201342976,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 42
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 44,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 43
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 45,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 44
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 46,
+        "shape": [
+          100671488
+        ],
+        "numel": 100671488,
+        "dtype": "bfloat16",
+        "logical_bytes": 201342976,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 45
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 47,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 46
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 48,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 47
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 49,
+        "shape": [
+          100671488
+        ],
+        "numel": 100671488,
+        "dtype": "bfloat16",
+        "logical_bytes": 201342976,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 48
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 50,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 49
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 51,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 50
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 52,
+        "shape": [
+          100671488
+        ],
+        "numel": 100671488,
+        "dtype": "bfloat16",
+        "logical_bytes": 201342976,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 51
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 53,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 52
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 54,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 53
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 55,
+        "shape": [
+          100671488
+        ],
+        "numel": 100671488,
+        "dtype": "bfloat16",
+        "logical_bytes": 201342976,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 54
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 56,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 55
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 57,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 56
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 58,
+        "shape": [
+          100671488
+        ],
+        "numel": 100671488,
+        "dtype": "bfloat16",
+        "logical_bytes": 201342976,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 57
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 59,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 58
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 60,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 59
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 61,
+        "shape": [
+          100671488
+        ],
+        "numel": 100671488,
+        "dtype": "bfloat16",
+        "logical_bytes": 201342976,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 60
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 62,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 61
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 63,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 62
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 64,
+        "shape": [
+          100671488
+        ],
+        "numel": 100671488,
+        "dtype": "bfloat16",
+        "logical_bytes": 201342976,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 63
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 65,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 64
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 66,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 65
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 67,
+        "shape": [
+          100671488
+        ],
+        "numel": 100671488,
+        "dtype": "bfloat16",
+        "logical_bytes": 201342976,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 66
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 68,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 67
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 69,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 68
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 70,
+        "shape": [
+          100671488
+        ],
+        "numel": 100671488,
+        "dtype": "bfloat16",
+        "logical_bytes": 201342976,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 69
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 71,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 70
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 72,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 71
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 73,
+        "shape": [
+          100671488
+        ],
+        "numel": 100671488,
+        "dtype": "bfloat16",
+        "logical_bytes": 201342976,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 72
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 74,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 73
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 75,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 74
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 76,
+        "shape": [
+          100671488
+        ],
+        "numel": 100671488,
+        "dtype": "bfloat16",
+        "logical_bytes": 201342976,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 75
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 77,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 76
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 78,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 77
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 79,
+        "shape": [
+          100671488
+        ],
+        "numel": 100671488,
+        "dtype": "bfloat16",
+        "logical_bytes": 201342976,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 78
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 80,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 79
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 81,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 80
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 82,
+        "shape": [
+          100671488
+        ],
+        "numel": 100671488,
+        "dtype": "bfloat16",
+        "logical_bytes": 201342976,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 81
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 83,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 82
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 84,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 83
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 85,
+        "shape": [
+          100671488
+        ],
+        "numel": 100671488,
+        "dtype": "bfloat16",
+        "logical_bytes": 201342976,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 84
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 86,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 85
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 87,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 86
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 88,
+        "shape": [
+          100671488
+        ],
+        "numel": 100671488,
+        "dtype": "bfloat16",
+        "logical_bytes": 201342976,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 87
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 89,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 88
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 90,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 89
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 91,
+        "shape": [
+          100671488
+        ],
+        "numel": 100671488,
+        "dtype": "bfloat16",
+        "logical_bytes": 201342976,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 90
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 92,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 91
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 93,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 92
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 94,
+        "shape": [
+          100671488
+        ],
+        "numel": 100671488,
+        "dtype": "bfloat16",
+        "logical_bytes": 201342976,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            4096
+          ],
+          [
+            4096,
+            14336
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 93
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 95,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 94
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 96,
+        "shape": [
+          58720256
+        ],
+        "numel": 58720256,
+        "dtype": "bfloat16",
+        "logical_bytes": 117440512,
+        "parameter_shapes": [
+          [
+            14336,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 95
+      },
+      {
+        "operation": "allreduce",
+        "bucket_index": 97,
+        "shape": [
+          567287808
+        ],
+        "numel": 567287808,
+        "dtype": "bfloat16",
+        "logical_bytes": 1134575616,
+        "parameter_shapes": [
+          [
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            1024,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            4096
+          ],
+          [
+            128256,
+            4096
+          ]
+        ],
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "backend": "nccl",
+        "reduction": "sum",
+        "ddp_post_reduce_scale": 0.25,
+        "predecessor": 96
+      }
+    ]
+  }
+}

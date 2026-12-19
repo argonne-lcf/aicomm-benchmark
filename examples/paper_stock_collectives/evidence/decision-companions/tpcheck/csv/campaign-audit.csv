@@ -1,0 +1,11 @@
+site,job,ppn,group,n_unique_processes,strict,scheduler_hosts,measured_first_modes
+Tara,12912,2,0,4,True,x4818c4s2b1n0/x4818c4s6b0n0,DRDR
+Tara,12912,2,1,4,True,x4818c4s2b1n0/x4818c4s6b0n0,RDRD
+Tara,12913,2,0,4,True,x4818c4s2b1n0/x4818c4s6b0n0,DRDR
+Tara,12913,2,1,4,True,x4818c4s2b1n0/x4818c4s6b0n0,RDRD
+Tara,12913,4,0,4,True,x4818c4s2b1n0/x4818c4s6b0n0,DRDR
+Tara,12913,4,1,4,True,x4818c4s2b1n0/x4818c4s6b0n0,RDRD
+Aurora,9234401,2,0,4,True,x4008c2s5b0n0/x4008c5s2b0n0,DRDR
+Aurora,9234401,2,1,4,True,x4008c2s5b0n0/x4008c5s2b0n0,RDRD
+Aurora,9234401,4,0,4,True,x4008c2s5b0n0/x4008c5s2b0n0,DRDR
+Aurora,9234401,4,1,4,True,x4008c2s5b0n0/x4008c5s2b0n0,RDRD

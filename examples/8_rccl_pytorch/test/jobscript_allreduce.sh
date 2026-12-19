@@ -14,7 +14,7 @@
 
 # Load recommended modules
 module load cray-python
-export PYTHONPATH=/opt/cray/pe/python/3.11.7/:/lustre/orion/gen008/proj-shared/kaushik/aicomm-test/packs:/lustre/orion/gen008/proj-shared/kaushik/aicomm-test/aicomm-pip
+# Use the site environment (and any PYTHONPATH configured for its packages).
  
 
 # Set rendezvous variables

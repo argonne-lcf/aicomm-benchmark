@@ -16,16 +16,19 @@ module load frameworks
 # ============================================================================
 # DIRECTORY SETUP
 # ============================================================================
-SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-EXAMPLES_DIR="$SCRIPT_DIR/.."
-WORKDIR="$EXAMPLES_DIR"
-cd "$WORKDIR"
+if [[ ${PBS_ENVIRONMENT:-} == PBS_BATCH && -n ${PBS_O_WORKDIR:-} ]]; then
+    SCRIPT_DIR=$PBS_O_WORKDIR
+else
+    SCRIPT_DIR=$(cd "$(dirname "$0")" && pwd)
+fi
+WORKDIR="$(cd "$SCRIPT_DIR/../.." && pwd)" || exit 2
+cd "$WORKDIR" || exit 2
 
 # ============================================================================
 # ENVIRONMENT VARIABLES
 # ============================================================================
 unset PYTHONPATH
-export PYTHONPATH="$WORKDIR/.."
+export PYTHONPATH="$WORKDIR"
 export CPU_BINDING="list:4:9:14:19"
 export CCL_ATL_TRANSPORT=mpi
 export CCL_ATL_SHM=0
@@ -62,7 +65,7 @@ NRANKS=$(( NNODES * RANKS_PER_NODE ))
 mpiexec --np ${NRANKS} \
         -ppn ${RANKS_PER_NODE} \
         --cpu-bind ${CPU_BINDING} \
-        python3 -m aicomm_benchmark.aicomm_main --config-path="$SCRIPT_DIR" --config-name=config 2>&1 | tee "$TERMINAL_LOG_FILE"
+        python3 -m aicomm_benchmark --config-path="$SCRIPT_DIR" --config-name=config 2>&1 | tee "$TERMINAL_LOG_FILE"
 
 EXIT_STATUS=${PIPESTATUS[0]}
 exit $EXIT_STATUS

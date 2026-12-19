@@ -1,17 +1,31 @@
-framework        : pytorch
-ccl_backend      : ccl
-extended_logging : off
-barrier          : on
-device_type      : gpu
-memory_source    : gpu
+framework: pytorch
+ccl_backend: ccl
+extended_logging: off
+barrier: on
+device_type: gpu
+memory_source: gpu
 
-order_of_run: [ allreduce-scale, allgather-scale, reducescatter-scale, broadcast-scale, reduce-scale, alltoall-scale, alltoallsingle-scale, gather-scale, scatter-scale, barrier-scale]
+order_of_run:
+  - allreduce-scale
+  - allgather-scale
+  - reducescatter-scale
+  - broadcast-scale
+  - reduce-scale
+  - alltoall-scale
+  - alltoallsingle-scale
+  - gather-scale
+  - scatter-scale
+  - barrier-scale
 
 allreduce-scale:
   comm_group: across_node
   num_compute_nodes: 512
   num_devices_per_node: 4
-  device_ids_per_node: [0,1,2,3]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
   verify_correctness: on
   collective:
     collective_name: allreduce
@@ -23,14 +37,18 @@ allreduce-scale:
     add_mxm_compute: off
     payload:
       dtype: float32
-      count: 
+      count:
       buffer_size: 1KB
 
 allgather-scale:
   comm_group: across_node
   num_compute_nodes: 512
   num_devices_per_node: 4
-  device_ids_per_node: [0,1,2,3]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
   verify_correctness: on
   collective:
     collective_name: allgather
@@ -42,14 +60,18 @@ allgather-scale:
     add_mxm_compute: off
     payload:
       dtype: float32
-      count: 
+      count:
       buffer_size: 1KB
 
 reducescatter-scale:
   comm_group: across_node
   num_compute_nodes: 512
   num_devices_per_node: 4
-  device_ids_per_node: [0,1,2,3]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
   verify_correctness: on
   collective:
     collective_name: reducescatter
@@ -61,14 +83,18 @@ reducescatter-scale:
     add_mxm_compute: off
     payload:
       dtype: float32
-      count: 
+      count:
       buffer_size: 1KB
 
 broadcast-scale:
   comm_group: across_node
   num_compute_nodes: 512
   num_devices_per_node: 4
-  device_ids_per_node: [0,1,2,3]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
   verify_correctness: on
   collective:
     collective_name: broadcast
@@ -80,14 +106,18 @@ broadcast-scale:
     add_mxm_compute: off
     payload:
       dtype: float32
-      count: 
+      count:
       buffer_size: 1KB
 
 reduce-scale:
   comm_group: across_node
   num_compute_nodes: 512
   num_devices_per_node: 4
-  device_ids_per_node: [0,1,2,3]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
   verify_correctness: on
   collective:
     collective_name: reduce
@@ -99,14 +129,18 @@ reduce-scale:
     add_mxm_compute: off
     payload:
       dtype: float32
-      count: 
+      count:
       buffer_size: 1KB
 
 alltoall-scale:
   comm_group: across_node
   num_compute_nodes: 512
   num_devices_per_node: 4
-  device_ids_per_node: [0,1,2,3]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
   verify_correctness: on
   collective:
     collective_name: alltoall
@@ -118,14 +152,18 @@ alltoall-scale:
     add_mxm_compute: off
     payload:
       dtype: float32
-      count: 
+      count:
       buffer_size: 1KB
 
 alltoallsingle-scale:
   comm_group: across_node
   num_compute_nodes: 512
   num_devices_per_node: 4
-  device_ids_per_node: [0,1,2,3]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
   verify_correctness: on
   collective:
     collective_name: alltoallsingle
@@ -137,14 +175,18 @@ alltoallsingle-scale:
     add_mxm_compute: off
     payload:
       dtype: float32
-      count: 
+      count:
       buffer_size: 1KB
 
 gather-scale:
   comm_group: across_node
   num_compute_nodes: 512
   num_devices_per_node: 4
-  device_ids_per_node: [0,1,2,3]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
   verify_correctness: on
   collective:
     collective_name: gather
@@ -156,14 +198,18 @@ gather-scale:
     add_mxm_compute: off
     payload:
       dtype: float32
-      count: 
+      count:
       buffer_size: 1KB
 
 scatter-scale:
   comm_group: across_node
   num_compute_nodes: 512
   num_devices_per_node: 4
-  device_ids_per_node: [0,1,2,3]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
   verify_correctness: on
   collective:
     collective_name: scatter
@@ -175,14 +221,18 @@ scatter-scale:
     add_mxm_compute: off
     payload:
       dtype: float32
-      count: 
+      count:
       buffer_size: 1KB
 
 barrier-scale:
   comm_group: across_node
   num_compute_nodes: 512
   num_devices_per_node: 4
-  device_ids_per_node: [0,1,2,3]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
   verify_correctness: on
   collective:
     collective_name: barrier
@@ -194,5 +244,5 @@ barrier-scale:
     add_mxm_compute: off
     payload:
       dtype: float32
-      count: 
+      count:
       buffer_size: 1KB

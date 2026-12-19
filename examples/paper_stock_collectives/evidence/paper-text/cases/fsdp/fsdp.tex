@@ -1,0 +1,17 @@
+\subsection{Sharded training: materializing parameters and returning gradient shards}\label{sec:sharded}
+Two MPI ranks on \texttt{x4502c7s3b0n0} (rank~0: XPU~0; rank~1: XPU~1, composite-device numbering) trained a randomly initialized one-layer Transformers Llama (width~32, FFN~64, 16 tokens per rank, FP32) with PyTorch FSDP2 and XCCL. Both the decoder layer and root were fully sharded and resharded after forward. Native parameter-group hooks associate each call with its ordered parameter names. AllGather (AG) materializes parameters; ReduceScatter (RS) sums gradient shards, with native FSDP postdivision outside the call. On each rank, every measured replay output matched its complete native buffer byte-for-byte. Rank-ordered shard concatenation and independent FP32 sum-and-slice reconstruction also reproduced the retained native outputs.
+Table~\ref{tab:fsdp} follows the parameter groups from the first forward gather through the last backward scatter.
+\begin{table*}[t]\centering\small\caption{One sharded Llama update on Aurora, job 9232897. The native and replay columns have different measurement contexts: the former samples the instrumented update, the latter three replay the captured buffers. Flat and List distinguish the two backend APIs before attributing a difference to AIComm.}\label{tab:fsdp}
+\begin{tabular}{rllrr|rrrr}
+\hline
+ & & & \multicolumn{2}{c|}{Bytes/rank} & \multicolumn{4}{c}{Completed time ($\mu$s)}\\
+\# & Phase & Op/group & In & Out & Native & Flat & List & AIComm\\\hline
+0 & Fwd & AG/root & 16448 & 32896 & 506.5 & 240.2 & 319.7 & 321.4\\
+1 & Fwd & AG/layer & 18560 & 37120 & 308.8 & 242.9 & 318.8 & 320.5\\
+2 & Bwd & AG/root & 16448 & 32896 & 456.5 & 237.9 & 316.4 & 319.0\\
+3 & Bwd & AG/layer & 18560 & 37120 & 389.4 & 239.5 & 318.9 & 320.1\\
+4 & Bwd & RS/layer & 37120 & 18560 & 448.3 & 242.0 & 338.8 & 338.6\\
+5 & Bwd & RS/root & 32896 & 16448 & 235.3 & 244.6 & 340.1 & 344.5\\
+\hline\end{tabular}
+\end{table*}
+Times are medians of aligned maximum rank-local host durations through XPU synchronization, not dispatch times. Native: three instrumented updates after one warmup. For each retained call, three measured repetitions followed one excluded warmup per control (nine observations per row/control, one allocation). Flat repeats FSDP's tensor API and gather alias; List is direct PyTorch with stock-equivalent list allocation and slicing; AIComm calls the unchanged stock registry entries. All three controls use the original two-rank group and captured FP32 inputs. For list AG, concatenation for validation is outside the clock. Synchronizing each native call and taking full snapshots suppress overlap; these are neither uninstrumented step costs nor wire times. Setup, optimizer, and other calls outside the monitored FSDP boundaries are not inventoried. Full names, mappings, and samples: \texttt{cases/fsdp/operation.csv}, \texttt{cases/fsdp/samples.csv}, and \texttt{cases/fsdp/jobs/9232897/}.

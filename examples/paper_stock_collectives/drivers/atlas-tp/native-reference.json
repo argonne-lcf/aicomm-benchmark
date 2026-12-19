@@ -1,0 +1,5138 @@
+{
+  "rank": 0,
+  "software": {
+    "torch": "2.12.0+cu130",
+    "transformers": "4.57.3"
+  },
+  "world_size": 4,
+  "templates": {
+    "128-prefill": [
+      {
+        "index": 0,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": null,
+        "wait_seen": true
+      },
+      {
+        "index": 1,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 0,
+        "wait_seen": true
+      },
+      {
+        "index": 2,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 1,
+        "wait_seen": true
+      },
+      {
+        "index": 3,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 2,
+        "wait_seen": true
+      },
+      {
+        "index": 4,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 3,
+        "wait_seen": true
+      },
+      {
+        "index": 5,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 4,
+        "wait_seen": true
+      },
+      {
+        "index": 6,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 5,
+        "wait_seen": true
+      },
+      {
+        "index": 7,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 6,
+        "wait_seen": true
+      },
+      {
+        "index": 8,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 7,
+        "wait_seen": true
+      },
+      {
+        "index": 9,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 8,
+        "wait_seen": true
+      },
+      {
+        "index": 10,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 9,
+        "wait_seen": true
+      },
+      {
+        "index": 11,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 10,
+        "wait_seen": true
+      },
+      {
+        "index": 12,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 11,
+        "wait_seen": true
+      },
+      {
+        "index": 13,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 12,
+        "wait_seen": true
+      },
+      {
+        "index": 14,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 13,
+        "wait_seen": true
+      },
+      {
+        "index": 15,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 14,
+        "wait_seen": true
+      },
+      {
+        "index": 16,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 15,
+        "wait_seen": true
+      },
+      {
+        "index": 17,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 16,
+        "wait_seen": true
+      },
+      {
+        "index": 18,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 17,
+        "wait_seen": true
+      },
+      {
+        "index": 19,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 18,
+        "wait_seen": true
+      },
+      {
+        "index": 20,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 19,
+        "wait_seen": true
+      },
+      {
+        "index": 21,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 20,
+        "wait_seen": true
+      },
+      {
+        "index": 22,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 21,
+        "wait_seen": true
+      },
+      {
+        "index": 23,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 22,
+        "wait_seen": true
+      },
+      {
+        "index": 24,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 23,
+        "wait_seen": true
+      },
+      {
+        "index": 25,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 24,
+        "wait_seen": true
+      },
+      {
+        "index": 26,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 25,
+        "wait_seen": true
+      },
+      {
+        "index": 27,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 26,
+        "wait_seen": true
+      },
+      {
+        "index": 28,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 27,
+        "wait_seen": true
+      },
+      {
+        "index": 29,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 28,
+        "wait_seen": true
+      },
+      {
+        "index": 30,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 29,
+        "wait_seen": true
+      },
+      {
+        "index": 31,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 30,
+        "wait_seen": true
+      },
+      {
+        "index": 32,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 31,
+        "wait_seen": true
+      },
+      {
+        "index": 33,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 32,
+        "wait_seen": true
+      },
+      {
+        "index": 34,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 33,
+        "wait_seen": true
+      },
+      {
+        "index": 35,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 34,
+        "wait_seen": true
+      },
+      {
+        "index": 36,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 35,
+        "wait_seen": true
+      },
+      {
+        "index": 37,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 36,
+        "wait_seen": true
+      },
+      {
+        "index": 38,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 37,
+        "wait_seen": true
+      },
+      {
+        "index": 39,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 38,
+        "wait_seen": true
+      },
+      {
+        "index": 40,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 39,
+        "wait_seen": true
+      },
+      {
+        "index": 41,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 40,
+        "wait_seen": true
+      },
+      {
+        "index": 42,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 41,
+        "wait_seen": true
+      },
+      {
+        "index": 43,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 42,
+        "wait_seen": true
+      },
+      {
+        "index": 44,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 43,
+        "wait_seen": true
+      },
+      {
+        "index": 45,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 44,
+        "wait_seen": true
+      },
+      {
+        "index": 46,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 45,
+        "wait_seen": true
+      },
+      {
+        "index": 47,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 46,
+        "wait_seen": true
+      },
+      {
+        "index": 48,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 47,
+        "wait_seen": true
+      },
+      {
+        "index": 49,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 48,
+        "wait_seen": true
+      },
+      {
+        "index": 50,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 49,
+        "wait_seen": true
+      },
+      {
+        "index": 51,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 50,
+        "wait_seen": true
+      },
+      {
+        "index": 52,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 51,
+        "wait_seen": true
+      },
+      {
+        "index": 53,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 52,
+        "wait_seen": true
+      },
+      {
+        "index": 54,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 53,
+        "wait_seen": true
+      },
+      {
+        "index": 55,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 54,
+        "wait_seen": true
+      },
+      {
+        "index": 56,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 55,
+        "wait_seen": true
+      },
+      {
+        "index": 57,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 56,
+        "wait_seen": true
+      },
+      {
+        "index": 58,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 57,
+        "wait_seen": true
+      },
+      {
+        "index": 59,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 58,
+        "wait_seen": true
+      },
+      {
+        "index": 60,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 59,
+        "wait_seen": true
+      },
+      {
+        "index": 61,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 60,
+        "wait_seen": true
+      },
+      {
+        "index": 62,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 61,
+        "wait_seen": true
+      },
+      {
+        "index": 63,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          128,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 1048576,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 62,
+        "wait_seen": true
+      }
+    ],
+    "128-decode": [
+      {
+        "index": 0,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": null,
+        "wait_seen": true
+      },
+      {
+        "index": 1,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 0,
+        "wait_seen": true
+      },
+      {
+        "index": 2,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 1,
+        "wait_seen": true
+      },
+      {
+        "index": 3,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 2,
+        "wait_seen": true
+      },
+      {
+        "index": 4,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 3,
+        "wait_seen": true
+      },
+      {
+        "index": 5,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 4,
+        "wait_seen": true
+      },
+      {
+        "index": 6,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 5,
+        "wait_seen": true
+      },
+      {
+        "index": 7,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 6,
+        "wait_seen": true
+      },
+      {
+        "index": 8,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 7,
+        "wait_seen": true
+      },
+      {
+        "index": 9,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 8,
+        "wait_seen": true
+      },
+      {
+        "index": 10,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 9,
+        "wait_seen": true
+      },
+      {
+        "index": 11,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 10,
+        "wait_seen": true
+      },
+      {
+        "index": 12,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 11,
+        "wait_seen": true
+      },
+      {
+        "index": 13,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 12,
+        "wait_seen": true
+      },
+      {
+        "index": 14,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 13,
+        "wait_seen": true
+      },
+      {
+        "index": 15,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 14,
+        "wait_seen": true
+      },
+      {
+        "index": 16,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 15,
+        "wait_seen": true
+      },
+      {
+        "index": 17,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 16,
+        "wait_seen": true
+      },
+      {
+        "index": 18,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 17,
+        "wait_seen": true
+      },
+      {
+        "index": 19,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 18,
+        "wait_seen": true
+      },
+      {
+        "index": 20,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 19,
+        "wait_seen": true
+      },
+      {
+        "index": 21,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 20,
+        "wait_seen": true
+      },
+      {
+        "index": 22,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 21,
+        "wait_seen": true
+      },
+      {
+        "index": 23,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 22,
+        "wait_seen": true
+      },
+      {
+        "index": 24,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 23,
+        "wait_seen": true
+      },
+      {
+        "index": 25,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 24,
+        "wait_seen": true
+      },
+      {
+        "index": 26,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 25,
+        "wait_seen": true
+      },
+      {
+        "index": 27,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 26,
+        "wait_seen": true
+      },
+      {
+        "index": 28,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 27,
+        "wait_seen": true
+      },
+      {
+        "index": 29,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 28,
+        "wait_seen": true
+      },
+      {
+        "index": 30,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 29,
+        "wait_seen": true
+      },
+      {
+        "index": 31,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 30,
+        "wait_seen": true
+      },
+      {
+        "index": 32,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 31,
+        "wait_seen": true
+      },
+      {
+        "index": 33,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 32,
+        "wait_seen": true
+      },
+      {
+        "index": 34,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 33,
+        "wait_seen": true
+      },
+      {
+        "index": 35,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 34,
+        "wait_seen": true
+      },
+      {
+        "index": 36,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 35,
+        "wait_seen": true
+      },
+      {
+        "index": 37,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 36,
+        "wait_seen": true
+      },
+      {
+        "index": 38,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 37,
+        "wait_seen": true
+      },
+      {
+        "index": 39,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 38,
+        "wait_seen": true
+      },
+      {
+        "index": 40,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 39,
+        "wait_seen": true
+      },
+      {
+        "index": 41,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 40,
+        "wait_seen": true
+      },
+      {
+        "index": 42,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 41,
+        "wait_seen": true
+      },
+      {
+        "index": 43,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 42,
+        "wait_seen": true
+      },
+      {
+        "index": 44,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 43,
+        "wait_seen": true
+      },
+      {
+        "index": 45,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 44,
+        "wait_seen": true
+      },
+      {
+        "index": 46,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 45,
+        "wait_seen": true
+      },
+      {
+        "index": 47,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 46,
+        "wait_seen": true
+      },
+      {
+        "index": 48,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 47,
+        "wait_seen": true
+      },
+      {
+        "index": 49,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 48,
+        "wait_seen": true
+      },
+      {
+        "index": 50,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 49,
+        "wait_seen": true
+      },
+      {
+        "index": 51,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 50,
+        "wait_seen": true
+      },
+      {
+        "index": 52,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 51,
+        "wait_seen": true
+      },
+      {
+        "index": 53,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 52,
+        "wait_seen": true
+      },
+      {
+        "index": 54,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 53,
+        "wait_seen": true
+      },
+      {
+        "index": 55,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 54,
+        "wait_seen": true
+      },
+      {
+        "index": 56,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 55,
+        "wait_seen": true
+      },
+      {
+        "index": 57,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 56,
+        "wait_seen": true
+      },
+      {
+        "index": 58,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 57,
+        "wait_seen": true
+      },
+      {
+        "index": 59,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 58,
+        "wait_seen": true
+      },
+      {
+        "index": 60,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 59,
+        "wait_seen": true
+      },
+      {
+        "index": 61,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 60,
+        "wait_seen": true
+      },
+      {
+        "index": 62,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 61,
+        "wait_seen": true
+      },
+      {
+        "index": 63,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 62,
+        "wait_seen": true
+      }
+    ],
+    "512-prefill": [
+      {
+        "index": 0,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": null,
+        "wait_seen": true
+      },
+      {
+        "index": 1,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 0,
+        "wait_seen": true
+      },
+      {
+        "index": 2,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 1,
+        "wait_seen": true
+      },
+      {
+        "index": 3,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 2,
+        "wait_seen": true
+      },
+      {
+        "index": 4,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 3,
+        "wait_seen": true
+      },
+      {
+        "index": 5,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 4,
+        "wait_seen": true
+      },
+      {
+        "index": 6,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 5,
+        "wait_seen": true
+      },
+      {
+        "index": 7,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 6,
+        "wait_seen": true
+      },
+      {
+        "index": 8,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 7,
+        "wait_seen": true
+      },
+      {
+        "index": 9,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 8,
+        "wait_seen": true
+      },
+      {
+        "index": 10,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 9,
+        "wait_seen": true
+      },
+      {
+        "index": 11,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 10,
+        "wait_seen": true
+      },
+      {
+        "index": 12,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 11,
+        "wait_seen": true
+      },
+      {
+        "index": 13,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 12,
+        "wait_seen": true
+      },
+      {
+        "index": 14,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 13,
+        "wait_seen": true
+      },
+      {
+        "index": 15,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 14,
+        "wait_seen": true
+      },
+      {
+        "index": 16,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 15,
+        "wait_seen": true
+      },
+      {
+        "index": 17,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 16,
+        "wait_seen": true
+      },
+      {
+        "index": 18,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 17,
+        "wait_seen": true
+      },
+      {
+        "index": 19,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 18,
+        "wait_seen": true
+      },
+      {
+        "index": 20,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 19,
+        "wait_seen": true
+      },
+      {
+        "index": 21,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 20,
+        "wait_seen": true
+      },
+      {
+        "index": 22,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 21,
+        "wait_seen": true
+      },
+      {
+        "index": 23,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 22,
+        "wait_seen": true
+      },
+      {
+        "index": 24,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 23,
+        "wait_seen": true
+      },
+      {
+        "index": 25,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 24,
+        "wait_seen": true
+      },
+      {
+        "index": 26,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 25,
+        "wait_seen": true
+      },
+      {
+        "index": 27,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 26,
+        "wait_seen": true
+      },
+      {
+        "index": 28,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 27,
+        "wait_seen": true
+      },
+      {
+        "index": 29,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 28,
+        "wait_seen": true
+      },
+      {
+        "index": 30,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 29,
+        "wait_seen": true
+      },
+      {
+        "index": 31,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 30,
+        "wait_seen": true
+      },
+      {
+        "index": 32,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 31,
+        "wait_seen": true
+      },
+      {
+        "index": 33,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 32,
+        "wait_seen": true
+      },
+      {
+        "index": 34,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 33,
+        "wait_seen": true
+      },
+      {
+        "index": 35,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 34,
+        "wait_seen": true
+      },
+      {
+        "index": 36,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 35,
+        "wait_seen": true
+      },
+      {
+        "index": 37,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 36,
+        "wait_seen": true
+      },
+      {
+        "index": 38,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 37,
+        "wait_seen": true
+      },
+      {
+        "index": 39,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 38,
+        "wait_seen": true
+      },
+      {
+        "index": 40,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 39,
+        "wait_seen": true
+      },
+      {
+        "index": 41,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 40,
+        "wait_seen": true
+      },
+      {
+        "index": 42,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 41,
+        "wait_seen": true
+      },
+      {
+        "index": 43,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 42,
+        "wait_seen": true
+      },
+      {
+        "index": 44,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 43,
+        "wait_seen": true
+      },
+      {
+        "index": 45,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 44,
+        "wait_seen": true
+      },
+      {
+        "index": 46,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 45,
+        "wait_seen": true
+      },
+      {
+        "index": 47,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 46,
+        "wait_seen": true
+      },
+      {
+        "index": 48,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 47,
+        "wait_seen": true
+      },
+      {
+        "index": 49,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 48,
+        "wait_seen": true
+      },
+      {
+        "index": 50,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 49,
+        "wait_seen": true
+      },
+      {
+        "index": 51,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 50,
+        "wait_seen": true
+      },
+      {
+        "index": 52,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 51,
+        "wait_seen": true
+      },
+      {
+        "index": 53,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 52,
+        "wait_seen": true
+      },
+      {
+        "index": 54,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 53,
+        "wait_seen": true
+      },
+      {
+        "index": 55,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 54,
+        "wait_seen": true
+      },
+      {
+        "index": 56,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 55,
+        "wait_seen": true
+      },
+      {
+        "index": 57,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 56,
+        "wait_seen": true
+      },
+      {
+        "index": 58,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 57,
+        "wait_seen": true
+      },
+      {
+        "index": 59,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 58,
+        "wait_seen": true
+      },
+      {
+        "index": 60,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 59,
+        "wait_seen": true
+      },
+      {
+        "index": 61,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 60,
+        "wait_seen": true
+      },
+      {
+        "index": 62,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 61,
+        "wait_seen": true
+      },
+      {
+        "index": 63,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          512,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 4194304,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 62,
+        "wait_seen": true
+      }
+    ],
+    "512-decode": [
+      {
+        "index": 0,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": null,
+        "wait_seen": true
+      },
+      {
+        "index": 1,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 0,
+        "wait_seen": true
+      },
+      {
+        "index": 2,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 1,
+        "wait_seen": true
+      },
+      {
+        "index": 3,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 2,
+        "wait_seen": true
+      },
+      {
+        "index": 4,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 3,
+        "wait_seen": true
+      },
+      {
+        "index": 5,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 4,
+        "wait_seen": true
+      },
+      {
+        "index": 6,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 5,
+        "wait_seen": true
+      },
+      {
+        "index": 7,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 6,
+        "wait_seen": true
+      },
+      {
+        "index": 8,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 7,
+        "wait_seen": true
+      },
+      {
+        "index": 9,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 8,
+        "wait_seen": true
+      },
+      {
+        "index": 10,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 9,
+        "wait_seen": true
+      },
+      {
+        "index": 11,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 10,
+        "wait_seen": true
+      },
+      {
+        "index": 12,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 11,
+        "wait_seen": true
+      },
+      {
+        "index": 13,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 12,
+        "wait_seen": true
+      },
+      {
+        "index": 14,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 13,
+        "wait_seen": true
+      },
+      {
+        "index": 15,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 14,
+        "wait_seen": true
+      },
+      {
+        "index": 16,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 15,
+        "wait_seen": true
+      },
+      {
+        "index": 17,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 16,
+        "wait_seen": true
+      },
+      {
+        "index": 18,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 17,
+        "wait_seen": true
+      },
+      {
+        "index": 19,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 18,
+        "wait_seen": true
+      },
+      {
+        "index": 20,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 19,
+        "wait_seen": true
+      },
+      {
+        "index": 21,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 20,
+        "wait_seen": true
+      },
+      {
+        "index": 22,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 21,
+        "wait_seen": true
+      },
+      {
+        "index": 23,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 22,
+        "wait_seen": true
+      },
+      {
+        "index": 24,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 23,
+        "wait_seen": true
+      },
+      {
+        "index": 25,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 24,
+        "wait_seen": true
+      },
+      {
+        "index": 26,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 25,
+        "wait_seen": true
+      },
+      {
+        "index": 27,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 26,
+        "wait_seen": true
+      },
+      {
+        "index": 28,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 27,
+        "wait_seen": true
+      },
+      {
+        "index": 29,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 28,
+        "wait_seen": true
+      },
+      {
+        "index": 30,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 29,
+        "wait_seen": true
+      },
+      {
+        "index": 31,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 30,
+        "wait_seen": true
+      },
+      {
+        "index": 32,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 31,
+        "wait_seen": true
+      },
+      {
+        "index": 33,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 32,
+        "wait_seen": true
+      },
+      {
+        "index": 34,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 33,
+        "wait_seen": true
+      },
+      {
+        "index": 35,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 34,
+        "wait_seen": true
+      },
+      {
+        "index": 36,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 35,
+        "wait_seen": true
+      },
+      {
+        "index": 37,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 36,
+        "wait_seen": true
+      },
+      {
+        "index": 38,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 37,
+        "wait_seen": true
+      },
+      {
+        "index": 39,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 38,
+        "wait_seen": true
+      },
+      {
+        "index": 40,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 39,
+        "wait_seen": true
+      },
+      {
+        "index": 41,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 40,
+        "wait_seen": true
+      },
+      {
+        "index": 42,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 41,
+        "wait_seen": true
+      },
+      {
+        "index": 43,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 42,
+        "wait_seen": true
+      },
+      {
+        "index": 44,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 43,
+        "wait_seen": true
+      },
+      {
+        "index": 45,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 44,
+        "wait_seen": true
+      },
+      {
+        "index": 46,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 45,
+        "wait_seen": true
+      },
+      {
+        "index": 47,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 46,
+        "wait_seen": true
+      },
+      {
+        "index": 48,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 47,
+        "wait_seen": true
+      },
+      {
+        "index": 49,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 48,
+        "wait_seen": true
+      },
+      {
+        "index": 50,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 49,
+        "wait_seen": true
+      },
+      {
+        "index": 51,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 50,
+        "wait_seen": true
+      },
+      {
+        "index": 52,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 51,
+        "wait_seen": true
+      },
+      {
+        "index": 53,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 52,
+        "wait_seen": true
+      },
+      {
+        "index": 54,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 53,
+        "wait_seen": true
+      },
+      {
+        "index": 55,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 54,
+        "wait_seen": true
+      },
+      {
+        "index": 56,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 55,
+        "wait_seen": true
+      },
+      {
+        "index": 57,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 56,
+        "wait_seen": true
+      },
+      {
+        "index": 58,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 57,
+        "wait_seen": true
+      },
+      {
+        "index": 59,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 58,
+        "wait_seen": true
+      },
+      {
+        "index": 60,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 59,
+        "wait_seen": true
+      },
+      {
+        "index": 61,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 60,
+        "wait_seen": true
+      },
+      {
+        "index": 62,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 61,
+        "wait_seen": true
+      },
+      {
+        "index": 63,
+        "operation": "allreduce",
+        "reduction": "sum",
+        "shape": [
+          1,
+          1,
+          4096
+        ],
+        "dtype": "bfloat16",
+        "logical_bytes": 8192,
+        "group_ranks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "predecessor": 62,
+        "wait_seen": true
+      }
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 #!/bin/bash -x
 #SBATCH -A GEN008
-#SBATCH -J aicomm
+#SBATCH -J aicomm_benchmark
 #SBATCH -o /dev/null
 #SBATCH -e /dev/null
 #SBATCH -t 00:10:00
@@ -16,7 +16,13 @@ RANKS_PER_NODE=8
 # ============================================================================
 # DIRECTORY SETUP
 # ============================================================================
-SCRIPT_DIR="$(pwd)"
+if [[ -n ${SLURM_SUBMIT_DIR:-} ]]; then
+    SCRIPT_DIR=$SLURM_SUBMIT_DIR
+elif [[ ${PBS_ENVIRONMENT:-} == PBS_BATCH && -n ${PBS_O_WORKDIR:-} ]]; then
+    SCRIPT_DIR=$PBS_O_WORKDIR
+else
+    SCRIPT_DIR=$(cd "$(dirname "$0")" && pwd)
+fi
 RUN_TIMESTAMP="$(date '+%Y%m%d_%H%M%S_%6N')"
 RUN_LOG_DIR="$SCRIPT_DIR/logs/run_${RUN_TIMESTAMP}"
 export RUN_LOG_DIR
@@ -38,7 +44,8 @@ eval "$(/sw/frontier/miniforge3/23.11.0-0/bin/conda shell.bash hook)"
 conda activate jax_env-frontier
 
 export PATH=$CONDA_PREFIX/bin:$PATH
-export PYTHONPATH=/opt/cray/pe/python/3.11.7/:/lustre/orion/gen008/proj-shared/kaushik/aicomm-test/packs:/lustre/orion/gen008/proj-shared/kaushik/aicomm-test/aicomm
+# Keep the site Python packages; import the benchmark from the submitted checkout.
+export PYTHONPATH="$(cd "$SCRIPT_DIR/../.." && pwd)${PYTHONPATH:+:$PYTHONPATH}"
 export LD_LIBRARY_PATH=/opt/rocm-6.2.4/lib:/opt/rocm-6.2.4/lib64:$LD_LIBRARY_PATH
 
  
@@ -62,7 +69,7 @@ export COORDINATOR_PORT=1234
 # JOB EXECUTION
 # ============================================================================
 srun --ntasks=16 --gpus-per-task=1 --cpus-per-task=1 --export=ALL \
-  python3 -m aicomm_benchmark.aicomm_main \
+  python3 -m aicomm_benchmark \
   --config-path="$SCRIPT_DIR" \
   --config-name=9_rccl_jax \
   -- \

@@ -1,4 +1,4 @@
-# Finding 06 — allgather and reduce_scatter bandwidth differs 12× between two DLcomm harnesses
+# Finding 06 — allgather and reduce_scatter bandwidth differs 12× between two AIComm harnesses
 
 **Status:** open. Both harnesses are self-consistent; they disagree on what the
 `bytes` term means. No numbers from the two should be placed in the same table
@@ -21,13 +21,13 @@ difference and the remainder is a harness difference.
 ## Cause
 
 Both compute `algbw = bytes / t` then multiply by the same nccl-tests factor
-`(n−1)/n`, verified identical in `dl_comm.analysis.bandwidth.busbw_factor` and
+`(n−1)/n`, verified identical in the benchmark (now `aicomm_benchmark.analysis.bandwidth.busbw_factor`) and
 `probe_tc03._busbw_factor`. They disagree on `bytes`:
 
 - `probe_tc03._bench` passes `moved_multiplier=world` for
   `all_gather_single` and `reduce_scatter_single`, so `bytes` is the **output**
   buffer, `4 MiB × 12 = 48 MiB`.
-- DLcomm's `algorithmic_bandwidth(buffer_size, t)` uses the configured
+- AIComm's `algorithmic_bandwidth(buffer_size, t)` uses the configured
   per-rank buffer, `4 MiB`.
 
 Recomputing from the measured median confirms the arithmetic, with no residual:
@@ -50,8 +50,8 @@ contamination — but the device state differs between the two loops.
 ## Which convention is right
 
 nccl-tests defines allgather `algbw` on the **per-rank** `sendcount`, not on
-the gathered output, which is DLcomm's convention. The reference factor table
-in `docs/findings/03` was checked against DLcomm and agrees for every op; it
+the gathered output, which is AIComm's convention. The reference factor table
+in `docs/findings/03` was checked against AIComm and agrees for every op; it
 does not cover the `bytes` term, which is where this disagreement lives.
 
 On that reading `probe_tc03` overstates allgather and reduce_scatter by the
@@ -71,9 +71,9 @@ Until this is resolved:
 - The finding-04 table is **suspect for `all_gather_single` and
   `reduce_scatter_single` only**. Its other four operations pass `bytes`
   without a multiplier and are unaffected.
-- Example 17's numbers (jobs 8826362, 8826378) use DLcomm's own convention
+- Example 17's numbers (jobs 8826362, 8826378) use AIComm's own convention
   consistently and are internally comparable across scales.
-- Cross-layer comparisons in the other findings all come from the DLcomm
+- Cross-layer comparisons in the other findings all come from the AIComm
   harness, so they are not affected.
 
 ## Next step

@@ -42,8 +42,19 @@
 # -----------------------------------------------------------------------------
 set -uo pipefail
 
-PROJ="${PROJ:-$PWD}"
-REPO="${REPO:-$PROJ/aicomm}"
+SUBMIT_DIR="${PBS_O_WORKDIR:-$PWD}"
+PROJ="${PROJ:-$SUBMIT_DIR}"
+# Submit from the checkout or this example; REPO overrides both defaults.
+if [[ -z ${REPO:-} ]]; then
+    if [[ -d "$SUBMIT_DIR/aicomm_benchmark" ]]; then
+        REPO="$SUBMIT_DIR"
+    else
+        REPO="$(cd "$SUBMIT_DIR/../.." && pwd)"
+    fi
+fi
+[[ -f "$REPO/examples/19_nixl_remote_rdma/jobscript_nixl_remote.sh" ]] || {
+    printf 'Cannot locate benchmark checkout; set REPO to its root.\n' >&2; exit 2;
+}
 
 # Activate the project venv unless the caller already supplied an interpreter.
 # PBS starts a login shell whose `python3` on this system is old enough to
@@ -100,7 +111,7 @@ fi
 # no bootstrap of its own). Rather than forcing it into that venv, point at a
 # `pip install --target` directory. Without it the whole run exits 0 per rank
 # after printing NIXL_REMOTE_SKIP, and the gates correctly report NO_RECORDS.
-export PYTHONPATH="${PYTHONPATH:-}:$REPO${EXTRA_PYTHONPATH:+:$EXTRA_PYTHONPATH}"
+export PYTHONPATH="$REPO${PYTHONPATH:+:$PYTHONPATH}${EXTRA_PYTHONPATH:+:$EXTRA_PYTHONPATH}"
 
 # ---------------------------------------------------------------------------
 # Slingshot/CXI fabric configuration for the LIBFABRIC backend.

@@ -1,0 +1,6 @@
+era,site,job,local_host,peer_host,prior_job,prior_local,prior_peer,shared_hosts
+prior,Aurora,9234230,x4300c6s0b0n0,x4300c6s1b0n0,9234230,x4300c6s0b0n0,x4300c6s1b0n0,"x4300c6s0b0n0,x4300c6s1b0n0"
+prior,Tara,12881,x4819c4s2b0n0,x4819c4s1b1n0,12881,x4819c4s2b0n0,x4819c4s1b1n0,"x4819c4s1b1n0,x4819c4s2b0n0"
+new,Aurora,9234401,x4008c2s5b0n0,x4008c5s2b0n0,9234230,x4300c6s0b0n0,x4300c6s1b0n0,
+new,Tara,12912,x4818c4s2b1n0,x4818c4s6b0n0,12881,x4819c4s2b0n0,x4819c4s1b1n0,
+new,Tara,12913,x4818c4s2b1n0,x4818c4s6b0n0,12881,x4819c4s2b0n0,x4819c4s1b1n0,

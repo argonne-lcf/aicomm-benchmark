@@ -17,18 +17,18 @@ conda activate base
 # ============================================================================
 # DIRECTORY SETUP
 # ============================================================================
-SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-if [ -n "$PBS_O_WORKDIR" ]; then
-    cd "$PBS_O_WORKDIR"
+if [[ ${PBS_ENVIRONMENT:-} == PBS_BATCH && -n ${PBS_O_WORKDIR:-} ]]; then
+    SCRIPT_DIR=$PBS_O_WORKDIR
+else
+    SCRIPT_DIR=$(cd "$(dirname "$0")" && pwd)
 fi
-EXAMPLES_DIR="$SCRIPT_DIR"
-WORKDIR="$EXAMPLES_DIR"
-cd "$WORKDIR"
+WORKDIR="$(cd "$SCRIPT_DIR/../.." && pwd)" || exit 2
+cd "$WORKDIR" || exit 2
 
 # ============================================================================
 # ENVIRONMENT VARIABLES
 # ============================================================================
-export PYTHONPATH="$WORKDIR/..:$PYTHONPATH"
+export PYTHONPATH="$WORKDIR${PYTHONPATH:+:$PYTHONPATH}"
 export MPICH_GPU_SUPPORT_ENABLED=0
 export TORCH_CUDA_ARCH_LIST="8.0"
 export NCCL_DEBUG=INFO
@@ -43,7 +43,7 @@ export CUDA_LAUNCH_BLOCKING=1
 # LOG DIRECTORY SETUP
 # ============================================================================
 RUN_TIMESTAMP=$(date '+%Y%m%d_%H%M%S')
-RUN_LOG_DIR="$EXAMPLES_DIR/logs/run_${RUN_TIMESTAMP}"
+RUN_LOG_DIR="$SCRIPT_DIR/logs/run_${RUN_TIMESTAMP}"
 export RUN_LOG_DIR
 export TERMINAL_LOG_FILE="$RUN_LOG_DIR/terminal_output.log"
 export AICOMM_LOG_DIR="$RUN_LOG_DIR"
@@ -68,7 +68,7 @@ mpiexec --np ${NRANKS} \
         -ppn ${RANKS_PER_NODE} \
         --depth 16 \
         --cpu-bind depth \
-        python3 -m aicomm_benchmark.aicomm_main --config-path="$EXAMPLES_DIR" --config-name="$CONFIG_NAME" 2>&1 | tee "$TERMINAL_LOG_FILE"
+        python3 -m aicomm_benchmark --config-path="$SCRIPT_DIR" --config-name="$CONFIG_NAME" 2>&1 | tee "$TERMINAL_LOG_FILE"
 
 EXIT_STATUS=${PIPESTATUS[0]}
 exit $EXIT_STATUS

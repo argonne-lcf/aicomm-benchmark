@@ -1,5 +1,8 @@
 include README.md pyproject.toml
 recursive-include aicomm_benchmark *.cpp *.cu *.hpp *.h *.sh
-recursive-include examples *.py *.sh *.md *.yaml *.yml *.json *.cpp *.hpp
+recursive-include examples *.py *.sh *.md *.yaml *.yml *.json *.cpp *.hpp *.cu *.c *.pbs *.sbatch
+# Paper run indexes, verification evidence, and driver inputs accompany the launchers.
+recursive-include examples/paper_stock_collectives *.csv *.csv.gz *.tsv *.txt *.sha256 *.source *.tex
+recursive-include scripts *.sh
 recursive-include tools *.py *.sh
 recursive-include docs *.md

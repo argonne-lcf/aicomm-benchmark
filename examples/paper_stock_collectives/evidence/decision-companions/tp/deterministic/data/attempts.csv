@@ -1,0 +1,5 @@
+site,job,ppn,subrun,exit,mapped,probe_pass,model_identity,rankfiles,paired_rank_positions,payload_mismatches
+Aurora,9234230,4,0,0,4,4,4,4,512,0
+Aurora,9234230,2,0,0,4,4,4,4,512,0
+Aurora,9234230,2,1,0,4,4,4,4,512,0
+Aurora,9234230,4,1,0,4,4,4,4,512,0

@@ -1,0 +1,11 @@
+job,evidence,request,reads,directed_bytes_per_read,native_notification_cleanup,before_native_make_rejections,observed_reuse,clock
+12490,live-native-registry-dispatch,0-b9a08a01,1,16777216,True,,,not a latency measurement
+12491,live-native-registry-dispatch,0-b4f0a214,1,16777216,True,,,not a latency measurement
+12529,crossnode-live-native-connector,0-a1eb8ac6,1,16777216,True,,,not a latency measurement
+12493,native-expired-lease,0-9342e1d4,0,,,,,not a latency measurement
+12494,native-expired-lease,0-b3caecc7,0,,,,,not a latency measurement
+12496,native-block-reuse,0-8e3c7ccf,1,16777216,True,,native original block IDs,not a latency measurement
+12497,native-block-reuse,0-a61ae7d5,1,16777216,True,,native original block IDs,not a latency measurement
+12504,independent-kv-lifetime,,3,16777216,,,controlled changed payload,not a latency measurement
+12505,independent-kv-lifetime,,3,16777216,,,controlled changed payload,not a latency measurement
+12534,live-producer-owned-gate,0-a9237aa5,1,16777216,,2,,not a latency measurement

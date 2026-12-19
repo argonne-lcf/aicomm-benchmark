@@ -1,17 +1,31 @@
-framework        : pytorch
-ccl_backend      : ccl
-extended_logging : off
-barrier          : on
-device_type      : gpu
-memory_source           : host
+framework: pytorch
+ccl_backend: ccl
+extended_logging: off
+barrier: on
+device_type: gpu
+memory_source: host
 
-order_of_run: [within-node-allgather, across-node-allreduce]
+order_of_run:
+  - within-node-allgather
+  - across-node-allreduce
 
 within-node-allgather:
   comm_group: within_node
   num_compute_nodes: 2
   num_devices_per_node: 12
-  device_ids_per_node: [0,1,2,3,4,5,6,7,8,9,10,11]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
   verify_correctness: on
   collective:
     collective_name: allgather
@@ -23,14 +37,26 @@ within-node-allgather:
     add_mxm_compute: on
     payload:
       dtype: float32
-      count: 
+      count:
       buffer_size: 512KB
 
 across-node-allreduce:
   comm_group: across_node
   num_compute_nodes: 2
   num_devices_per_node: 12
-  device_ids_per_node: [0,1,2,3,4,5,6,7,8,9,10,11]
+  device_ids_per_node:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
   verify_correctness: on
   collective:
     collective_name: allreduce
@@ -42,5 +68,5 @@ across-node-allreduce:
     add_mxm_compute: on
     payload:
       dtype: float32
-      count: 
+      count:
       buffer_size: 512KB

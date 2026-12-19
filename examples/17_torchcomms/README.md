@@ -1,6 +1,6 @@
 # Example 17 — torchcomms through the standard runner
 
-Runs torchcomms as a AIComm backend through `aicomm_benchmark.aicomm_main`, driven by
+Runs torchcomms as an AIComm backend through `aicomm_benchmark.aicomm_main`, driven by
 YAML like every other example. One Aurora node, 12 XPU ranks.
 
 ## Contents
@@ -27,7 +27,7 @@ alone through the normal AIComm entry point, so the backend is exercised
 through the same configuration, verification and reporting path as
 `torch.distributed`.
 
-Use this one to check that torchcomms behaves as a AIComm backend; use example
+Use this one to check that torchcomms behaves as an AIComm backend; use example
 16 to compare it against the other layers.
 
 ## Which build is on `PYTHONPATH` decides what runs
@@ -41,7 +41,7 @@ This is the single most important variable in this example.
 
 With the default stack, expect one of the five sections to pass and four to
 report the operation as unsupported. That is the shipped build's limitation,
-not a AIComm defect, and it is the reason the two operations that work
+not an AIComm defect, and it is the reason the two operations that work
 everywhere are ordered first in `order_of_run`.
 
 The jobscript prints `TC_VERSION`, `TORCH_VERSION` and `TC_PATH` before

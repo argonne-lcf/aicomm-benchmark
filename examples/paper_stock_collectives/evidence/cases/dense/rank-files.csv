@@ -1,0 +1,15 @@
+run,job,process,hosts,folder,files
+12461-p0,12461,0,x4820c4s6b1n0;x4820c4s6b1n0;x4820c4s6b1n0;x4820c4s6b1n0,application-fidelity-results/12461/cap-25/repeat-0,rank-00000.json;rank-00001.json;rank-00002.json;rank-00003.json
+9228693-p0,9228693,0,x4502c4s3b0n0;x4502c4s3b0n0;x4502c4s3b0n0;x4502c4s3b0n0,aicomm-aurora-20261218/hardware/results/9228693/xpu-full,rank-00000.json;rank-00001.json;rank-00002.json;rank-00003.json
+9228927-p0,9228927,0,x4009c7s6b0n0;x4009c7s6b0n0;x4009c7s6b0n0;x4009c7s6b0n0,aicomm-aurora-20261218/hardware/results/9228927/xpu-tp,rank-00000.json;rank-00001.json;rank-00002.json;rank-00003.json
+12453-p0,12453,0,x4820c4s6b1n0;x4820c4s6b1n0;x4820c4s6b1n0;x4820c4s6b1n0,application-fidelity-results/12453/repeat-0,rank-00000.json;rank-00001.json;rank-00002.json;rank-00003.json
+12453-p1,12453,1,x4820c4s6b1n0;x4820c4s6b1n0;x4820c4s6b1n0;x4820c4s6b1n0,application-fidelity-results/12453/repeat-1,rank-00000.json;rank-00001.json;rank-00002.json;rank-00003.json
+12453-p2,12453,2,x4820c4s6b1n0;x4820c4s6b1n0;x4820c4s6b1n0;x4820c4s6b1n0,application-fidelity-results/12453/repeat-2,rank-00000.json;rank-00001.json;rank-00002.json;rank-00003.json
+12726-p0,12726,0,x4820c4s5b0n0;x4820c4s5b0n0;x4820c4s5b0n0;x4820c4s5b0n0,aicomm-aurora-20261218/tara/12726/repeat-0,rank-00000.json;rank-00001.json;rank-00002.json;rank-00003.json
+12726-p1,12726,1,x4820c4s5b0n0;x4820c4s5b0n0;x4820c4s5b0n0;x4820c4s5b0n0,aicomm-aurora-20261218/tara/12726/repeat-1,rank-00000.json;rank-00001.json;rank-00002.json;rank-00003.json
+12726-p2,12726,2,x4820c4s5b0n0;x4820c4s5b0n0;x4820c4s5b0n0;x4820c4s5b0n0,aicomm-aurora-20261218/tara/12726/repeat-2,rank-00000.json;rank-00001.json;rank-00002.json;rank-00003.json
+9232671-p0,9232671,0,x4300c2s1b0n0;x4300c2s2b0n0,aicomm-aurora-20261218/mpi-followup/results/9232671/cap0.25-r0,rank0.json;rank1.json
+9232671-p1,9232671,1,x4300c2s1b0n0;x4300c2s2b0n0,aicomm-aurora-20261218/mpi-followup/results/9232671/cap0.25-r1,rank0.json;rank1.json
+9232671-p0,9232671,0,x4300c2s1b0n0;x4300c2s2b0n0,aicomm-aurora-20261218/mpi-followup/results/9232671/cap1-r0,rank0.json;rank1.json
+9232671-p1,9232671,1,x4300c2s1b0n0;x4300c2s2b0n0,aicomm-aurora-20261218/mpi-followup/results/9232671/cap1-r1,rank0.json;rank1.json
+9228651-p0,9228651,0,x4220c3s4b0n0;x4220c3s5b0n0,aicomm-aurora-20261218/hardware/results/9228651/cap0.25-repeat0,rank0.json;rank1.json

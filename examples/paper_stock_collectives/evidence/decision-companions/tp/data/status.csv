@@ -1,0 +1,5 @@
+site,job,ppn,status,detail
+Tara,12881,4,validated,four ranks; two fresh processes per rank; eight measured pairs
+Tara,12881,2,not measured,"placement exit [['2.0', '124']]"
+Aurora,9234191,4,not measured,"placement exit [['4.0', '143']]"
+Aurora,9234191,2,not measured,"placement exit [['2.0', '143']]"
