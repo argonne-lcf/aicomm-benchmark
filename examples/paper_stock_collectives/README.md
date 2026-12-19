@@ -1,16 +1,26 @@
 # Paper experiments: native references, registry extensions and stock controls
 
+| Choose a machine | Scheduler and communication backend |
+|---|---|
+| [Tara](machines/tara/) | PBS · NVIDIA CUDA / NCCL |
+| [Aurora](machines/aurora/) | PBS · Intel XPU / XCCL |
+| [Frontier](machines/frontier/) | Slurm · AMD ROCm / RCCL |
+
+For a model or communication pattern, start with the [workload references](WORKLOADS.md). The machine folders hold submission scripts; `configs/`, `drivers/` and `evidence/` are shared so that cross-machine comparisons refer to the same inputs.
+
 **Start with [runs.csv](runs.csv)** for the ordered figure/table → operation → site/job → driver map. Its 83 rows span 72 distinct scheduler IDs, including failed prerequisites, earlier supporting experiments and post-paper controls; a row is not an independent timing sample. Figures 1–2 and Tables I–III describe design/capability rather than an allocation. For commands, required inputs and limits by family see [DRIVERS.md](DRIVERS.md).
 
-**Source edition:** *From Gradient Buckets to Cache Transfers: Characterizing AI Application Communication with AIComm*, December 19 review package `20261219T002537Z-72d46b`. The reviewed `manuscript.pdf` and `aicomm-decision-source.zip` are identified by full SHA-256 in [bundles.csv](bundles.csv). The [manuscript text](evidence/paper-text/manuscript.tex) and all 17 included TeX fragments are supplied verbatim, including [the capability appendix](evidence/paper-text/features/features.tex), [call map](evidence/paper-text/features/call-map.tex), and typeset table bodies; this is a reading copy, not a complete LaTeX build tree. This is the Frontier-inclusive decision/confirmation edition, not the earlier operation-first manuscript. The earlier [`../13_for_paper/`](../13_for_paper/) directory is a scaling/algorithm YAML suite (sections A–F), **not** the application experiment suite here. The current paper's capability appendix inventories 19 of its config files / 210 ordered task entries at revision `59b1650efafd81183d22aae207206b51e37e5a74`; these are configuration definitions, not 210 native application measurements.
+**Source edition:** *From Gradient Buckets to Cache Transfers: Characterizing AI Application Communication with AIComm*, December 19 review package `20261219T002537Z-72d46b`. The reviewed `manuscript.pdf` and `aicomm-decision-source.zip` are identified by full SHA-256 in [bundles.csv](catalog/bundles.csv). The [manuscript text](evidence/paper-text/manuscript.tex) and all 17 included TeX fragments are supplied verbatim, including [the capability appendix](evidence/paper-text/features/features.tex), [call map](evidence/paper-text/features/call-map.tex), and typeset table bodies; this is a reading copy, not a complete LaTeX build tree. This is the Frontier-inclusive decision/confirmation edition, not the earlier operation-first manuscript. The earlier [`../13_for_paper/`](../13_for_paper/) directory is a scaling/algorithm YAML suite (sections A–F), **not** the application experiment suite here. The current paper's capability appendix inventories 19 of its config files / 210 ordered task entries at revision `59b1650efafd81183d22aae207206b51e37e5a74`; these are configuration definitions, not 210 native application measurements.
+
+Ancillary indexes live in [`catalog/`](catalog/). In those indexes, `path` (in `sources.csv`), `local_copy`, and nonempty `local_exact_copy` are relative to this example directory, **not** to `catalog/`. In `runs.csv`, `driver_under_drivers` is relative to `drivers/`. A bare ancillary CSV name in the `evidence` column of `runs.csv` refers to the matching index in `catalog/`. Archive members, execution members and other historical source labels retain their original names. From this directory, `sha256sum -c catalog/inventory.sha256` checks the primary run map and all ancillary indexes.
 
 | Offline index | What it contains |
 |---|---|
-| [paper-tables.csv](paper-tables.csv) | Every CSV member of the reviewed paper source: 47, including feature appendix, rank, descriptor, routing and aligned-sample tables. `local_copy` is always present. Large tables use gzip; row counts, original byte lengths and **uncompressed** SHA-256 are recorded. |
-| [companion-tables.csv](companion-tables.csv) | 47 additional placement, TP and DDP confirmation tables, including attempts, rank mappings, per-position pairs, token timing and numerical gates, matched to their original decision/follow-up bundles. |
-| [operation-atlas-runs.csv](operation-atlas-runs.csv) | 358 distinct campaign/job/repeat/config/phase/clock/path strata covering 22,276 operation-position contrasts. Source-rank labels refer to the historical companion, not local paths. |
-| [aurora-sublaunches.csv](aurora-sublaunches.csv), [nixl-sources.csv](nixl-sources.csv) | Per-arm recorded exits; job-specific native source identities. No failed timing row is replaced by a surrogate. |
-| [sources.csv](sources.csv), [stock-proof.csv](stock-proof.csv) | File-to-source and original/portable hashes; separate post-paper wheel and result digests for two verified CLI controls per job. |
+| [paper-tables.csv](catalog/paper-tables.csv) | Every CSV member of the reviewed paper source: 47, including feature appendix, rank, descriptor, routing and aligned-sample tables. `local_copy` is always present. Large tables use gzip; row counts, original byte lengths and **uncompressed** SHA-256 are recorded. |
+| [companion-tables.csv](catalog/companion-tables.csv) | 47 additional placement, TP and DDP confirmation tables, including attempts, rank mappings, per-position pairs, token timing and numerical gates, matched to their original decision/follow-up bundles. |
+| [operation-atlas-runs.csv](catalog/operation-atlas-runs.csv) | 358 distinct campaign/job/repeat/config/phase/clock/path strata covering 22,276 operation-position contrasts. Source-rank labels refer to the historical companion, not local paths. |
+| [aurora-sublaunches.csv](catalog/aurora-sublaunches.csv), [nixl-sources.csv](catalog/nixl-sources.csv) | Per-arm recorded exits; job-specific native source identities. No failed timing row is replaced by a surrogate. |
+| [sources.csv](catalog/sources.csv), [stock-proof.csv](catalog/stock-proof.csv) | File-to-source and original/portable hashes; separate post-paper wheel and result digests for two verified CLI controls per job. |
 
 ```bash
 python3 verify.py                                    # no network, scheduler, PyTorch or model needed
@@ -34,15 +44,15 @@ These are two independent, single-node `aicomm_benchmark` invocations. They need
 
 ## Prepare and launch
 
-Stage this directory, including `configs/`, on a filesystem visible to the compute node. Submit **from this directory**, not the repository root. Set `AICOMM_ENV` to the absolute path of a Python environment containing the installed wheel, Hydra, PyTorch for that accelerator, and `mpi4py` linked against the launcher’s site MPI. Do not use a checkout on `PYTHONPATH` or a generic CPU PyTorch/MPI wheel. For example, in an already provisioned site environment install the feature wheel with `"$AICOMM_ENV/bin/python" -m pip install --no-index --no-deps /path/to/feature-wheel.whl` (substitute the actual file). Choose your own eligible account and writable **shared** output path outside the checkout. Example submission commands, not test results:
+Stage the full paper example on a filesystem visible to the compute node. The commands below start in `examples/paper_stock_collectives/`; each machine guide also shows how to submit directly from its machine folder. Set `AICOMM_ENV` to the absolute path of a Python environment containing the installed wheel, Hydra, PyTorch for that accelerator, and `mpi4py` linked against the launcher’s site MPI. Do not use a checkout on `PYTHONPATH` or a generic CPU PyTorch/MPI wheel. For example, in an already provisioned site environment install the feature wheel with `"$AICOMM_ENV/bin/python" -m pip install --no-index --no-deps /path/to/feature-wheel.whl` (substitute the actual file). Choose your own eligible account and writable **shared** output path outside the checkout. Example submission commands, not test results:
 
 ```bash
 export AICOMM_ENV=/absolute/path/to/site-env
 export AICOMM_OUTPUT=/absolute/shared/path/to/stock-controls
 # Set PROJECT to your site's allocation. Run only the line for that machine:
-qsub -A "$PROJECT" -v AICOMM_ENV,AICOMM_OUTPUT tara.pbs
-qsub -A "$PROJECT" -v AICOMM_ENV,AICOMM_OUTPUT aurora.pbs
-sbatch -A "$PROJECT" --export=ALL frontier.sbatch
+qsub -A "$PROJECT" -v AICOMM_ENV,AICOMM_OUTPUT machines/tara/tara.pbs
+qsub -A "$PROJECT" -v AICOMM_ENV,AICOMM_OUTPUT machines/aurora/aurora.pbs
+sbatch -A "$PROJECT" --export=ALL machines/frontier/frontier.sbatch
 ```
 
 | Site | Environment and placement used by the template |

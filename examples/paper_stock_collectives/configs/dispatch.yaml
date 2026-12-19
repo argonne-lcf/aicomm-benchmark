@@ -1,3 +1,4 @@
+# One Qwen adapter dispatch from Frontier job 6200009, replayed with synthetic values.
 framework: pytorch
 ccl_backend: nccl  # Tara and Frontier; the Aurora job overrides this to xccl.
 device_type: gpu

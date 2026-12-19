@@ -1,0 +1,17 @@
+#!/bin/bash -l
+#PBS -N stock-controls
+#PBS -q debug
+#PBS -l select=1
+#PBS -l walltime=00:15:00
+#PBS -l filesystems=home:flare
+#PBS -j oe
+# COMPOSITE exposes physical devices rather than individual tiles.
+set -eo pipefail
+module load frameworks/2026.1.0
+export ZE_FLAT_DEVICE_HIERARCHY=COMPOSITE
+set -u
+# The scheduler may spool this script elsewhere. Resolve shared inputs from the submission directory.
+cd "${PBS_O_WORKDIR:?submit from the machine folder or paper example root}"
+if [[ ! -f run-controls.sh && -f ../../run-controls.sh ]]; then cd ../..; fi
+[[ -f run-controls.sh && -f configs/dispatch.yaml ]] || { printf 'Paper example root not found.\n' >&2; exit 2; }
+exec bash run-controls.sh xccl "${PBS_JOBID}" mpiexec -n 4 --ppn 4 --cpu-bind none

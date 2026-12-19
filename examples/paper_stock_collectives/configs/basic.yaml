@@ -1,3 +1,4 @@
+# Four-rank SUM correctness control, not a measured DDP gradient bucket.
 framework: pytorch
 ccl_backend: nccl  # Tara and Frontier; the Aurora job overrides this to xccl.
 device_type: gpu

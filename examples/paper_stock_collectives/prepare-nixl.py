@@ -26,7 +26,7 @@ FAMILIES = [
 
 def stage(job, dest):
     _, driver, hookdir, n, groups, snapshot = next(f for f in FAMILIES if job in f[0].split())
-    with (BASE / 'nixl-sources.csv').open() as f:
+    with (BASE / 'catalog' / 'nixl-sources.csv').open() as f:
         rows = [r for r in csv.DictReader(f) if r['job'] == job and r['local_exact_copy']]
     files = {}
     for r in rows:
@@ -47,7 +47,7 @@ def stage(job, dest):
         path.write_bytes(data)
     print('# Run only with the pinned stack and required external inputs. See DRIVERS.md.')
     print('# Set V, OUTPUT (fresh shared path), and AFC_COLLECTIVES_SOURCE in your allocation.')
-    if hookdir: print('# Check installed vLLM worker/connector file hashes against nixl-sources.csv first.')
+    if hookdir: print('# Check installed vLLM worker/connector file hashes against catalog/nixl-sources.csv first.')
     if snapshot: print(f'# SNAPSHOT must be the complete original native output tree of job {snapshot}.')
     if job == '12500': print('export VLLM_SSM_CONV_STATE_LAYOUT=DS')
     if hookdir: print('export VLLM_WORKER_MULTIPROC_METHOD=spawn')
