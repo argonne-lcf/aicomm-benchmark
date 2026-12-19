@@ -63,7 +63,7 @@ mkdir -p "$RUN_LOG_DIR"
 # ============================================================================
 CONFIG_NAME="1_simple_flat_xccl"
 
-NNODES=`wc -l < $PBS_NODEFILE`
+NNODES=$(grep -c '[^[:space:]]' < "$PBS_NODEFILE") || { printf 'Invalid or empty PBS nodefile: %s\n' "$PBS_NODEFILE" >&2; exit 1; }
 RANKS_PER_NODE=12
 NRANKS=$(( NNODES * RANKS_PER_NODE ))
 

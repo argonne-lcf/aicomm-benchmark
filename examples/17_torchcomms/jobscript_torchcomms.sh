@@ -117,7 +117,7 @@ mkdir -p "$RUN_LOG_DIR"
 # it under a 2-node allocation rather than leaving 12 ranks idle.
 CONFIG_NAME="${AICOMM_CONFIG:-17_torchcomms_xccl}"
 
-NNODES=`wc -l < $PBS_NODEFILE`
+NNODES=$(grep -c '[^[:space:]]' < "$PBS_NODEFILE") || { printf 'Invalid or empty PBS nodefile: %s\n' "$PBS_NODEFILE" >&2; exit 1; }
 RANKS_PER_NODE=12
 NRANKS=$(( NNODES * RANKS_PER_NODE ))
 

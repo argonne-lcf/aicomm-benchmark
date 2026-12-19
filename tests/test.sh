@@ -26,7 +26,7 @@ set -u
 
 export PYTHONPATH="$WORKDIR/..:${PYTHONPATH:-}"
 
-NNODES=$(wc -l < "$PBS_NODEFILE")
+NNODES=$(grep -c '[^[:space:]]' < "$PBS_NODEFILE") || { printf 'Invalid or empty PBS nodefile: %s\n' "$PBS_NODEFILE" >&2; exit 1; }
 RANKS_PER_NODE=4
 NRANKS=$(( NNODES * RANKS_PER_NODE ))
 CPU_BINDING="list:4:9:14:19"
