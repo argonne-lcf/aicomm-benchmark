@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aicomm-benchmark"
-version = "0.5.1"
+version = "0.5.2"
 description = "Distributed GPU Communication Benchmarking Framework for Deep Learning"
 authors = [
     { name = "Musa Cim", email = "musaoguzhancim@gmail.com" },
