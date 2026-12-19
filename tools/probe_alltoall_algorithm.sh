@@ -37,7 +37,7 @@ export FI_MR_CACHE_MONITOR=userfaultfd
 # The point of the probe: make oneCCL report its algorithm choice.
 export CCL_LOG_LEVEL="${CCL_LOG_LEVEL:-info}"
 
-NNODES=$(wc -l < "$PBS_NODEFILE")
+NNODES=$(grep -c '[^[:space:]]' < "$PBS_NODEFILE") || { printf 'Invalid or empty PBS nodefile: %s\n' "$PBS_NODEFILE" >&2; exit 1; }
 RANKS_PER_NODE=12
 NRANKS=$(( NNODES * RANKS_PER_NODE ))
 MPIEXEC=/opt/cray/pals/1.8/bin/mpiexec

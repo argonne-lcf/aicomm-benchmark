@@ -75,8 +75,11 @@ LOG="$RESULTS/nixl_remote.log"
 
 # grep -c . not wc -l: a PBS nodefile with no trailing newline makes wc -l
 # return nodes-1, and 0 for a single node, which then launches nothing.
-NNODES=$(grep -c . "${PBS_NODEFILE:-/dev/null}" 2>/dev/null || echo 1)
-[[ "$NNODES" -lt 1 ]] && NNODES=1
+if [[ -n ${PBS_NODEFILE:-} ]]; then
+    NNODES=$(grep -c '[^[:space:]]' < "$PBS_NODEFILE") || { printf 'Invalid or empty PBS nodefile: %s\n' "$PBS_NODEFILE" >&2; exit 1; }
+else
+    NNODES=1
+fi
 RANKS_PER_NODE="${RANKS_PER_NODE:-4}"
 NRANKS=$(( NNODES * RANKS_PER_NODE ))
 

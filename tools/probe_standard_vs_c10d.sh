@@ -34,7 +34,7 @@ export PALS_PMI=pmix
 export TORCH_CPP_LOG_LEVEL=error
 export FI_MR_CACHE_MONITOR=userfaultfd
 
-NNODES=$(wc -l < "$PBS_NODEFILE")
+NNODES=$(grep -c '[^[:space:]]' < "$PBS_NODEFILE") || { printf 'Invalid or empty PBS nodefile: %s\n' "$PBS_NODEFILE" >&2; exit 1; }
 RANKS_PER_NODE=12
 NRANKS=$(( NNODES * RANKS_PER_NODE ))
 
