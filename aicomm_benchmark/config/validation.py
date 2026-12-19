@@ -54,6 +54,8 @@ def validate_and_calculate_buffer_size(payload_config, mode_name: str, log=None,
     if has_buffer_size:
         try:
             buffer_size_bytes = parse_buffer_size(payload_config.buffer_size)
+            if buffer_size_bytes <= 0:
+                raise ValueError('buffer_size must represent a positive number of bytes')
             if buffer_size_bytes % elem_size_bytes != 0:
                 if mpi_rank == 0 and log:
                     log.error(f"[VALIDATION] {mode_name}: buffer_size ({buffer_size_bytes} bytes) must be divisible by dtype size ({elem_size_bytes} bytes for {dtype_str})")
@@ -68,7 +70,10 @@ def validate_and_calculate_buffer_size(payload_config, mode_name: str, log=None,
         
     elif has_count:
         try:
-            num_elements = int(payload_config.count)
+            raw_count = payload_config.count
+            if type(raw_count) is not int and not (isinstance(raw_count, str) and raw_count.isdecimal()):
+                raise ValueError('count must be an integer number of elements')
+            num_elements = int(raw_count)
             if num_elements <= 0:
                 if mpi_rank == 0 and log:
                     log.error(f"[VALIDATION] {mode_name}: 'count' must be a positive integer, got {num_elements}")
@@ -217,6 +222,32 @@ class ConfigValidator:
                 log.error(f"[VALIDATION] Invalid comm_mode '{comm_mode}'. Valid: {valid_modes}")
             has_errors = True
         
+        payload = getattr(getattr(implementation_config, 'collective', None), 'payload', {})
+        exact = 'peer_splits' in payload or 'row_width' in payload
+        if exact:
+            from aicomm_benchmark.comm.exact_splits import ExactSplits
+            try:
+                if (framework != 'pytorch' or comm_mode != 'flatview'
+                        or (backend, cfg.device_type, cfg.memory_source) not in {
+                            ('gloo', 'cpu', 'host'), ('nccl', 'gpu', 'gpu'), ('xccl', 'gpu', 'gpu')}
+                        or implementation_config.verify_correctness is not True
+                        or implementation_config.collective.get('add_mxm_compute', False) is not False):
+                    raise ValueError('exact alltoallv requires verified PyTorch flatview: CPU/Gloo, CUDA or ROCm/NCCL, or XPU/XCCL, no compute')
+                nodes = implementation_config.get('num_compute_nodes')
+                devices = implementation_config.get('num_devices_per_node')
+                ids = implementation_config.get('device_ids_per_node')
+                if (type(nodes) is not int or nodes < 1 or type(devices) is not int or devices < 1
+                        or ids is None or len(ids) != devices
+                        or any(type(i) is not int or i < 0 for i in ids) or len(set(ids)) != devices):
+                    raise ValueError('invalid exact rank/device geometry')
+                world = nodes * devices
+                plan = ExactSplits.parse(implementation_config.collective, world)
+                buffer_bytes = sum(plan.sends(mpi_rank)) * plan.width * plan.element_size
+            except (ValueError, IndexError) as exc:
+                if mpi_rank == 0:
+                    log.error(f'[VALIDATION] {exc}')
+                return False, None
+
         # Mode-specific validation
         if comm_mode == "within_node":
             # In old structure, the implementation_config itself is the within_node config
@@ -273,7 +304,7 @@ class ConfigValidator:
                     has_errors = True
                 
                 # Validate payload configuration
-                if hasattr(flatview_config, 'collective') and hasattr(flatview_config.collective, 'payload'):
+                if not exact and hasattr(flatview_config, 'collective') and hasattr(flatview_config.collective, 'payload'):
                     buffer_bytes, num_elements, payload_errors = validate_and_calculate_buffer_size(flatview_config.collective.payload, "flatview", log, mpi_rank)
                     if payload_errors:
                         has_errors = True
@@ -385,6 +416,20 @@ class ConfigValidator:
             if not ok:
                 has_errors = True
 
+            exact = hasattr(getattr(config_section, 'collective', None), 'payload') and hasattr(config_section.collective.payload, 'peer_splits')
+            if exact and cfg.device_type == 'cpu':
+                return  # CPU process slots do not require physical GPUs.
+            if exact and ((backend == 'nccl' and not torch.cuda.is_available()) or
+                          (backend == 'xccl' and (not torch.xpu.is_available() or torch.cuda.is_available()))):
+                # Stock allocate_device prefers CUDA on a mixed-device host.
+                # Refuse that ambiguous case rather than sending CUDA tensors to XCCL.
+                if mpi_rank == 0:
+                    log.error('[VALIDATION] exact backend does not match the allocated accelerator type')
+                has_errors = True
+            if exact and any(i >= available_devices for i in config_section.device_ids_per_node):
+                if mpi_rank == 0:
+                    log.error('[VALIDATION] exact device ID outside visible device range')
+                has_errors = True
             if available_devices < num_gpus:
                 if mpi_rank == 0:
                     log.error(f"[VALIDATION] {mode_name}: Need {num_gpus} GPUs per node but only {available_devices} available")

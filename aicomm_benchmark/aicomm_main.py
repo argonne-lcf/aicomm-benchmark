@@ -47,7 +47,7 @@ from aicomm_benchmark.analysis import report_ccl_selection, report_nccl_selectio
 from aicomm_benchmark.timer import timer, print_all_times, gather_and_print_all_times, reset_times, set_sync_device
 from aicomm_benchmark.verify import build_payload
 from aicomm_benchmark.verify import failures as verify_failures
-from aicomm_benchmark.analysis.results import build_results, write_results, write_csv
+from aicomm_benchmark.analysis.verdict import collect_verdict, report_verdict
 from aicomm_benchmark.config import ConfigValidator, parse_buffer_size, validate_and_calculate_buffer_size, print_system_info
 from aicomm_benchmark.config import adjust_buffer_size_for_group_divisibility, validate_mpi_configuration
 from aicomm_benchmark.config import setup_algorithm_overrides, setup_collective_algorithms_ccl
@@ -146,7 +146,7 @@ def main(cfg: DictConfig):
     if mpi_rank == 0:
 
         MASTER_ADDR = socket.gethostname()
-        MASTER_PORT = 2268
+        MASTER_PORT = os.environ.get('MASTER_PORT', '2268')
     else:
         MASTER_ADDR = None
         MASTER_PORT = None
@@ -457,6 +457,30 @@ def main(cfg: DictConfig):
             mode_cfg = task_config
             comm_mode = current_mode  # Use the current mode from the loop
 
+            # Exact descriptors specify different send and receive capacities per
+            # rank. Never pass them through scalar sizing, rounding, or busBW.
+            if 'peer_splits' in coll_cfg.payload or 'row_width' in coll_cfg.payload:
+                from aicomm_benchmark.comm.exact_splits import ExactSplits, run_exact
+                ok, _ = validator.validate(cfg, mode_cfg, comm_mode, mpi_rank, log)
+                if ok:
+                    ok = validator.validate_runtime(cfg, mode_cfg, comm_mode, mpi_size, mpi_rank, log)
+                valid = np.array(int(ok), dtype=np.int32)
+                MPI.COMM_WORLD.Allreduce(MPI.IN_PLACE, valid, op=MPI.MIN)
+                if not valid.item():
+                    raise ValueError(f'{task_name}: invalid exact alltoallv configuration')
+                plan = ExactSplits.parse(coll_cfg, mpi_size)
+                comm_info = setup_communication_groups(mode_cfg, mpi_rank, log, dist,
+                                                       force_mode=comm_mode, full_cfg=cfg)
+                _task_coll_name = 'alltoallv'
+                correctness_was_enabled = True
+                measurement = run_exact(plan, coll_cfg, comm_info['flat_group'],
+                                        comm_info['device'], MPI.COMM_WORLD, barrier_enabled)
+                if mpi_rank == 0:
+                    measurement['task'] = task_name
+                    run_measurements.append(measurement)
+                    log.output(f'[EXACT] {task_name}: {measurement["logical_bytes"]} directed logical bytes per exchange (including self)')
+                continue
+
             # Check if we have enough ranks for this mode
             if comm_mode == "flatview":
                 required_ranks = mode_cfg.num_devices_per_node * mode_cfg.num_compute_nodes
@@ -466,9 +490,7 @@ def main(cfg: DictConfig):
                 required_ranks = mode_cfg.num_devices_per_node * mode_cfg.num_compute_nodes
 
             if mpi_size < required_ranks:
-                if mpi_rank == 0:
-                    log.warning(f"[SKIP] {task_name}_{comm_mode} requires {required_ranks} ranks but only {mpi_size} available - skipping")
-                continue
+                raise ValueError(f'{task_name}_{comm_mode} requires {required_ranks} ranks, got {mpi_size}')
 
             # Extract configuration
             coll_name          = coll_cfg.collective_name
@@ -479,6 +501,8 @@ def main(cfg: DictConfig):
             warmup_iters       = getattr(coll_cfg, 'warmup_iterations', 0)  # Default to 0 if not specified
             add_mxm_compute    = getattr(coll_cfg, 'add_mxm_compute', False)  # Default to False if not specified
             enable_correctness = mode_cfg.verify_correctness
+            if type(iters) is not int or iters < 1 or type(warmup_iters) is not int or warmup_iters < 0:
+                raise ValueError(f'{task_name}: iterations must be positive and warmup_iterations nonnegative integers')
             if enable_correctness:
                 correctness_was_enabled = True
 
@@ -487,16 +511,16 @@ def main(cfg: DictConfig):
                 if not op_name or (isinstance(op_name, str) and op_name.strip() == ''):
                     if mpi_rank == 0:
                         log.error(f"[VALIDATION] {task_name}_{comm_mode}: Collective '{coll_name}' requires an operation (op). Valid operations: {list(OP_MAP.keys())}")
-                    continue  # Skip this task
+                    raise ValueError(f'{task_name}: invalid reduction operation {op_name!r}')
                 elif op_name not in OP_MAP:
                     if mpi_rank == 0:
                         log.error(f"[VALIDATION] {task_name}_{comm_mode}: Invalid operation '{op_name}' for collective '{coll_name}'. Valid operations: {list(OP_MAP.keys())}")
-                    continue  # Skip this task
+                    raise ValueError(f'{task_name}: invalid reduction operation {op_name!r}')
 
             # compute buffer/count using new validation function
             buffer_in_bytes, num_elems, buffer_errors = validate_and_calculate_buffer_size(coll_cfg.payload, f"{task_name}_{comm_mode}", log, mpi_rank)
             if buffer_errors:
-                continue  # Skip this task due to validation errors
+                raise ValueError(f'{task_name}: invalid payload dtype/count/buffer_size')
 
             _dtype, elem_size = DTYPES[dtype_str]
 
@@ -838,6 +862,18 @@ def main(cfg: DictConfig):
             #  REPORTING (FOR SINGLE-PHASE MODES ONLY)
             # ----------------------------------------------------------------------------
 
+            # A verified SUM is a measurement only if every participant checked
+            # every timed result. Do not print bandwidth or write a result first.
+            if framework == 'pytorch' and coll_name == 'allreduce' and enable_correctness:
+                end = verify_failures.snapshot()
+                local_ok = (end['checks'] - _task_start_tally['checks'] == iters
+                            and end['failures'] == _task_start_tally['failures']
+                            and end['skipped'] == _task_start_tally['skipped'])
+                valid = np.array(int(local_ok), dtype=np.int32)
+                MPI.COMM_WORLD.Allreduce(MPI.IN_PLACE, valid, op=MPI.MIN)
+                if not valid.item():
+                    raise RuntimeError(f'{task_name}: allreduce verification incomplete or failed; no metrics')
+
             # Gather all timer data from responsible ranks and let rank 0 print organized output
             gather_and_print_all_times(log, ranks_responsible_for_logging, barrier_enabled, "[TIMERS]", None, coll_name)
 
@@ -902,93 +938,10 @@ def main(cfg: DictConfig):
     # ----------------------------------------------------------------------------
     #  CORRECTNESS VERDICT AND STRUCTURED RESULTS
     # ----------------------------------------------------------------------------
-    # A verification failure previously only produced a log line and the process
-    # still exited 0. Reduce the per-rank tallies across MPI_COMM_WORLD so any
-    # rank's failure fails the whole job.
-    # See docs/fixes/04-fail-loudly.md
-
-    local_verify = verify_failures.snapshot()
-
-    # Reaching this point is itself collective state: every rank must arrive or
-    # the reduce below hangs. A non-blocking barrier with a bounded wait turns
-    # that silent deadlock into a diagnosable error naming the missing ranks.
-    # See docs/fixes/11-verdict-barrier-timeout.md
-    _VERDICT_TIMEOUT_S = float(os.environ.get("AICOMM_VERDICT_TIMEOUT", "120"))
-    _req = MPI.COMM_WORLD.Ibarrier()
-    _deadline = time.time() + _VERDICT_TIMEOUT_S
-    while not _req.Test():
-        if time.time() > _deadline:
-            sys.stderr.write(
-                f"[CORRECTNESS] rank {mpi_rank} timed out after "
-                f"{_VERDICT_TIMEOUT_S:.0f}s waiting for all {mpi_size} ranks to "
-                f"reach the verdict barrier. At least one rank exited the task "
-                f"loop early; the cross-rank reduce cannot complete.\n")
-            sys.stderr.flush()
-            MPI.COMM_WORLD.Abort(3)
-        time.sleep(0.05)
-
-    # Use the UPPERCASE buffer-based MPI calls, not the lowercase pickle-based
-    # ones. The lowercase mpi4py variants (allreduce/gather) negotiate object
-    # sizes with dynamic probe/recv traffic, which deadlocks once the XCCL
-    # backend has been initialised on the same ranks: Aurora job 8824457 hung
-    # here with all 24 ranks confirmed present at this line by the watchdog.
-    # The uppercase calls move fixed-size buffers and are unaffected.
-    # See docs/fixes/13-mpi-buffer-api.md
-    _counts = np.array([local_verify["failures"],
-                        local_verify["checks"],
-                        local_verify["skipped"],
-                        1 if correctness_was_enabled else 0], dtype=np.int64)
-    _totals = np.zeros(4, dtype=np.int64)
-    MPI.COMM_WORLD.Allreduce(_counts, _totals, op=MPI.SUM)
-    total_failures = int(_totals[0])
-    total_checks = int(_totals[1])
-    total_skipped = int(_totals[2])
-    # Any rank having verification on means the run verified. Reducing this
-    # rather than reading cfg on rank 0 also covers the case where a rank sits
-    # outside every communication group and so runs no tasks at all.
-    any_enabled = bool(_totals[3] > 0)
-
-    # Per-rank detail strings are variable-length objects, so gathering them
-    # would reintroduce the same pickle path. Each rank already logs its own
-    # failures as they happen; rank 0 reports only its local sample.
-    all_details = [local_verify["details"]]
-
-    correctness_summary = {
-        "enabled": any_enabled,
-        "total_checks": total_checks,
-        "total_failures": total_failures,
-        "total_skipped": total_skipped,
-        "passed": bool(total_failures == 0),
-    }
-
+    correctness_summary = collect_verdict(MPI.COMM_WORLD, verify_failures.snapshot(), correctness_was_enabled)
+    total_failures = correctness_summary['total_failures']
     if mpi_rank == 0:
-        flat_details = [d for chunk in (all_details or []) if chunk for d in chunk]
-        if flat_details:
-            correctness_summary["details"] = flat_details[:200]
-
-        log.output("")
-        log.output("[CORRECTNESS] ---------------------------------------------------------")
-        log.output(f"[CORRECTNESS] checks={total_checks} failures={total_failures} "
-                   f"skipped={total_skipped}")
-        if total_failures:
-            log.error(f"[CORRECTNESS] VERIFICATION FAILED on {total_failures} check(s)")
-            for detail in flat_details[:20]:
-                log.error(f"[CORRECTNESS]   {detail}")
-        elif correctness_summary["enabled"] and total_checks == 0:
-            log.warning("[CORRECTNESS] verification was enabled but no checks ran")
-        elif correctness_summary["enabled"]:
-            log.output("[CORRECTNESS] all checks passed")
-        log.output("[CORRECTNESS] ---------------------------------------------------------")
-
-        try:
-            results_dir = log_dir
-        except NameError:
-            results_dir = os.getcwd()
-        document = build_results(
-            cfg=cfg, mpi_size=mpi_size, comm_mode=None, collective_name=None,
-            measurements=run_measurements, correctness=correctness_summary)
-        write_results(os.path.join(results_dir, "results.json"), document, log)
-        write_csv(os.path.join(results_dir, "results.csv"), run_measurements, log)
+        report_verdict(cfg, mpi_size, run_measurements, correctness_summary, log_dir, log)
 
     if mpi_rank == 0 and len(tasks_to_run) > 1 and total_failures == 0:
         log.info("")

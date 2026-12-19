@@ -1,0 +1,24 @@
+framework: pytorch
+ccl_backend: nccl  # Tara and Frontier; the Aurora job overrides this to xccl.
+device_type: gpu
+memory_source: gpu
+extended_logging: false
+barrier: true
+order_of_run: [basic]
+basic:
+  comm_group: flatview
+  num_compute_nodes: 1
+  num_devices_per_node: 4
+  device_ids_per_node: [0, 1, 2, 3]
+  verify_correctness: true
+  collective:
+    collective_name: allreduce
+    collective_op: sum
+    scale_up_algorithm: default
+    scale_out_algorithm: default
+    iterations: 3
+    warmup_iterations: 1
+    add_mxm_compute: false
+    payload:
+      dtype: float32
+      count: 16384
