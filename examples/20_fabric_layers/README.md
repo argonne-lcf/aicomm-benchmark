@@ -19,7 +19,7 @@ divided against an allreduce number.
 ## Running
 
 ```
-qsub jobscript_fabric_layers.sh
+qsub -v NIXL_REPRO=/absolute/path/to/repro_nixl_2rank_transfer.py jobscript_fabric_layers.sh
 python -m aicomm_benchmark.analysis.compare_layers <results-dir> --ranks 2
 ```
 

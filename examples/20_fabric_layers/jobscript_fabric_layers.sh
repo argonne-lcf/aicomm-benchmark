@@ -66,14 +66,20 @@ echo "  fi_info -p cxi rc=$FI_RC ($(grep -c '^provider:' "$RESULTS/fi_info_cxi.t
 # server is started on the first node and the client dials it by address.
 echo "[2/3] fi_pingpong"
 SRV=$(echo "$NODES" | head -1)
-CLI=$(echo "$NODES" | tail -1)
+FAILED=0
+if (( FI_RC != 0 )) || ! grep -q '^provider:' "$RESULTS/fi_info_cxi.txt"; then FAILED=1; fi
 
 if command -v fi_pingpong >/dev/null 2>&1; then
-    ssh "$SRV" "fi_pingpong -p cxi" > "$RESULTS/fi_pingpong_server.txt" 2>&1 &
-    sleep 5
-    ssh "$CLI" "fi_pingpong -p cxi $SRV" > "$RESULTS/fi_pingpong.txt" 2>&1
-    echo "  fi_pingpong rc=$?"
-    wait
+    # Both peers need the same PALS step/VNI. Compute-node SSH is neither
+    # required nor sufficient. Keep client and server output distinct.
+    timeout -k 10 180 mpiexec -n 2 -ppn 1 --cpu-bind none bash -c '
+        case ${PALS_RANKID:?missing PALS rank} in
+          0) exec fi_pingpong -e rdm -p cxi -S 1048576 -I 20 -c > "$2/fi_pingpong_server.txt" ;;
+          1) sleep 2; exec fi_pingpong -e rdm -p cxi -S 1048576 -I 20 -c "$1" > "$2/fi_pingpong.txt" ;;
+          *) exit 2 ;;
+        esac' bash "$SRV" "$RESULTS" > "$RESULTS/fi_pingpong_launch.txt" 2>&1
+    RC=$?; echo "  fi_pingpong rc=$RC"
+    (( RC == 0 )) || FAILED=1
 else
     echo "  fi_pingpong not installed; FI layer will report as not measured"
     echo "fi_pingpong not available on this system" \
@@ -90,13 +96,21 @@ export FI_CXI_DISABLE_HMEM_DEV_REGISTER=1
 
 for MEM in dram cuda; do
     TAG="$MEM"; [ "$MEM" = "cuda" ] && TAG="vram"
-    mpiexec -n 2 -ppn 1 --cpu-bind none \
+    SYNC=$(mktemp -d "$RESULTS/sync-${TAG}.XXXXXX") || exit 1
+    timeout -k 10 "${NIXL_STEP_TIMEOUT:-600}" mpiexec -n 2 -ppn 1 --cpu-bind none \
         python3 "$NIXL_REPRO" --backend LIBFABRIC --mem "$MEM" --op READ \
-        --gib 0.25 --iters 5 --sync-dir "$RESULTS/sync" \
+        --gib 0.25 --iters 5 --sync-dir "$SYNC" \
         > "$RESULTS/nixl_$TAG.txt" 2>&1
-    echo "  nixl $TAG rc=$?  $(grep -ac 'byte-exact' "$RESULTS/nixl_$TAG.txt") pass line(s)"
+    RC=$?; LOG="$RESULTS/nixl_$TAG.txt"
+    if (( RC != 0 )) || ! grep -aFq 'PASS: destination buffer is byte-exact.' "$LOG" ||
+       grep -aEiq 'FAIL:|MISMATCH' "$LOG"; then
+        FAILED=1; echo "  nixl $TAG failed/unverified (rc=$RC)"
+    else
+        echo "  nixl $TAG byte-exact PASS (rc=0)"
+    fi
 done
 
 echo
 echo "results: $RESULTS"
 echo "compare: python -m aicomm_benchmark.analysis.compare_layers $RESULTS --ranks 2"
+exit "$FAILED"

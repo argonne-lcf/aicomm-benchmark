@@ -154,7 +154,10 @@ validation_failed() {
     if grep -qaE 'fi_(getinfo|pingpong|endpoint|domain|fabric)[[:space:]]*:?[[:space:]]*-[0-9]+' "$f"; then
         echo "libfabric_error"; return 0
     fi
-    if grep -qaE 'fi_[a-z_]+ failed|libfabric.*(error|failed)' "$f"; then
+    # A known rail-policy warning contains the literal words "previous errors".
+    # It is not a transfer verdict; retain every other matching error line.
+    if grep -aE 'fi_[a-z_]+ failed|libfabric.*(error|failed)' "$f" |
+       grep -avE '^W[0-9]+ .*libfabric_rail_manager\.cpp:[0-9]+\] Using default \(all\) rail selection policy for DRAM memory type due to previous errors$' >/dev/null; then
         echo "libfabric_error"; return 0
     fi
     return 1
@@ -209,9 +212,13 @@ score_cell() {
 }
 
 # csv <layer> <cell> <axis> <value> <coll> <dtype> <extra> <exit> <rows> <status> <detail>
+SWEEP_FAILED=0
 csv() {
+    local ranks=$RANKS
+    if [[ $1 == nixl ]]; then ranks=2; fi
+    if [[ ${10} == failed ]]; then SWEEP_FAILED=1; fi
     printf '%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s\n' \
-        "$1" "$2" "$3" "$4" "$5" "$6" "$7" "$NNODES" "$RANKS" "$8" "$9" "${10}" "${11}" >> "$CSV"
+        "$1" "$2" "$3" "$4" "$5" "$6" "$7" "$NNODES" "$ranks" "$8" "$9" "${10}" "${11}" >> "$CSV"
 }
 
 # ==================================================================
@@ -479,6 +486,9 @@ if [ "$NNODES" -lt 2 ] && [ -f "$NIXL_BENCH" ]; then
       unsupported "needs_2_nodes_second_LIBFABRIC_agent_cannot_construct_same_node"
   done
 elif [ -f "$NIXL_BENCH" ]; then
+  # Tara's LIBFABRIC stack: MPI carries control only; NIXL carries payload.
+  # Keep the legacy file/thread configuration selectable for comparisons.
+  CTRL=(--rendezvous "${AICOMM_NIXL_RENDEZVOUS:-mpi}" --progress-mode "${AICOMM_NIXL_PROGRESS:-manual}")
   EXPECT=$([ "$NNODES" -eq 1 ] && echo same-node || echo cross-node)
   PPN=$([ "$NNODES" -eq 1 ] && echo 2 || echo 1)
   for op in READ WRITE; do
@@ -488,7 +498,7 @@ elif [ -f "$NIXL_BENCH" ]; then
       F=$RUN/nixl_${CELL}.txt
       timeout 600 $MPIEXEC -n 2 -ppn "$PPN" \
           "$W/pals_nixl_env.sh" "$PY" "$NIXL_BENCH" \
-          --op "$op" --mem "$mem" --sync-dir "$SYNC" --expect "$EXPECT" \
+          --op "$op" --mem "$mem" "${CTRL[@]}" --sync-dir "$SYNC" --expect "$EXPECT" \
           --sizes "$NIXL_SIZES" --json-out "$RUN/nixl_${CELL}.json" > "$F" 2>&1
       RC=$?; NP=$(grep -c 'byte-exact check: PASS' "$F" 2>/dev/null)
       # WRITE is unsupported on this CXI stack. It surfaces two ways: the
@@ -530,7 +540,11 @@ elif [ -f "$NIXL_BENCH" ]; then
       if [ "$WRITE_CAP_LIMIT" -eq 1 ] && [ "$CORRUPT" -eq 0 ]; then
           ST=unsupported; DET="cxi_rma_write_unsupported"
       else
-          score_cell "$F" "$RC" "$NP" 1
+          NPTS=$(awk -F, '{print NF}' <<< "$NIXL_SIZES")
+          score_cell "$F" "$RC" "$NP" "$NPTS"
+          if (( RC == 0 && NP != NPTS && CORRUPT == 0 )); then
+              ST=failed; DET="${NP}_of_${NPTS}_sizes_verified"
+          fi
       fi
       printf '  %-14s exit=%-3s pass=%-3s %s %s\n' "$CELL" "$RC" "$NP" "$ST" "$DET"
       csv nixl "$CELL" op "$op" putget "$mem" "$EXPECT" "$RC" "$NP" "$ST" "$DET"
@@ -545,7 +559,7 @@ elif [ -f "$NIXL_BENCH" ]; then
   F=$RUN/nixl_LADDER_VRAM.txt
   timeout 900 $MPIEXEC -n 2 -ppn "$PPN" \
       "$W/pals_nixl_env.sh" "$PY" "$NIXL_BENCH" \
-      --op READ --mem VRAM --sync-dir "$SYNC" --expect "$EXPECT" \
+      --op READ --mem VRAM "${CTRL[@]}" --sync-dir "$SYNC" --expect "$EXPECT" \
       --sizes "$NIXL_LADDER" --json-out "$RUN/nixl_LADDER_VRAM.json" > "$F" 2>&1
   RC=$?; NP=$(grep -c 'byte-exact check: PASS' "$F" 2>/dev/null)
   NPTS=$(echo "$NIXL_LADDER" | tr ',' '\n' | grep -c .)
@@ -574,14 +588,19 @@ elif [ -f "$NIXL_BENCH" ]; then
       esac
       timeout $CT env NIXL_SYNC_TIMEOUT=$BT $MPIEXEC -n 2 -ppn "$PPN" \
           "$W/pals_nixl_env.sh" "$PY" "$NIXL_MODES" \
-          --mode "$MODE" --op READ --mem VRAM --sync-dir "$SYNC" \
+          --mode "$MODE" --op READ --mem VRAM "${CTRL[@]}" --sync-dir "$SYNC" \
           --expect "$EXPECT" --sizes "$NIXL_MODE_SIZES" \
           --batch-counts "$NIXL_BATCH_COUNTS" \
           --json-out "$RUN/nixl_${CELL}.json" > "$F" 2>&1
       RC=$?; NP=$(grep -c 'byte-exact check: PASS' "$F" 2>/dev/null)
-      # introspect makes one transfer, so one PASS is the full score there.
+      case "$MODE" in
+          batch) NPTS=$(awk -F, '{print NF}' <<< "$NIXL_BATCH_COUNTS");;
+          introspect) NPTS=1;;
+          *) NPTS=$(awk -F, '{print NF}' <<< "$NIXL_MODE_SIZES");;
+      esac
       if VWHY=$(validation_failed "$F"); then ST=failed; DET="$VWHY"
-      elif [ "$RC" -eq 0 ] && [ "$NP" -gt 0 ]; then ST=ok; DET="${NP}_verified"
+      elif [ "$RC" -eq 0 ] && [ "$NP" -eq "$NPTS" ]; then ST=ok; DET="${NP}_verified"
+      elif [ "$RC" -eq 0 ]; then ST=failed; DET="${NP}_of_${NPTS}_verified"
       elif [ "$RC" -eq 124 ] || [ "$RC" -eq 143 ]; then ST=failed; DET="timeout_$RC"
       else ST=failed; DET="exit_$RC"; fi
       printf '  %-14s exit=%-3s pass=%-3s %s %s\n' "$CELL" "$RC" "$NP" "$ST" "$DET"
@@ -700,3 +719,4 @@ printf 'cells: %s ok, %s failed, %s unavailable, %s unsupported\n' \
     "$(grep -c ',unavailable,' "$CSV")" "$(grep -c ',unsupported,' "$CSV")"
 echo "SWEEP_DONE nodes=$NNODES"
 echo "=================================================================="
+exit "$SWEEP_FAILED"

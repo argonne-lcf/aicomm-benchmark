@@ -41,4 +41,4 @@ cat /etc/modprobe.d/50-cxi-ss1.conf 2>/dev/null || echo "(no 50-cxi-ss1.conf)"
 grep -o 'iommu[^ ]*' /proc/cmdline 2>/dev/null || true
 
 bash "$W/sweep_layers_cuda.sh"
-echo "JOBSCRIPT_EXIT=$?"
+rc=$?; echo "JOBSCRIPT_EXIT=$rc"; exit "$rc"

@@ -27,7 +27,7 @@ def collect_verdict(comm, local: dict, enabled: bool) -> dict:
     comm.Allreduce(counts, totals, op=MPI.SUM)
     failures, checks, skipped, any_enabled = map(int, totals)
     outcome = dict(enabled=bool(any_enabled), total_checks=checks, total_failures=failures,
-                   total_skipped=skipped, passed=(failures == 0))
+                   total_skipped=skipped, passed=(failures == 0 and (not any_enabled or checks > 0)))
     # Details are rank-local. Never gather arbitrary Python objects after XCCL initialization.
     if comm.Get_rank() == 0 and local['details']:
         outcome['details'] = local['details'][:200]
@@ -49,7 +49,7 @@ def report_verdict(cfg, world_size, measurements, outcome, directory, log):
         if checks:
             log.output('[CORRECTNESS] all checks passed')
         else:
-            log.warning('[CORRECTNESS] verification was enabled but no checks ran')
+            log.error('[CORRECTNESS] VERIFICATION FAILED: verification was enabled but no checks ran')
     log.output(rule)
     document = build_results(cfg=cfg, mpi_size=world_size, comm_mode=None, collective_name=None,
                              measurements=measurements, correctness=outcome)

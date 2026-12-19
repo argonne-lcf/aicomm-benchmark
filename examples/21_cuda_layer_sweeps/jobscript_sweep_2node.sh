@@ -38,4 +38,4 @@ $MPIEXEC -n 2 -ppn 1 bash -c \
   'echo "$(hostname -s): $(cat /etc/modprobe.d/50-cxi-ss1.conf 2>/dev/null | tr -d "\n")"' 2>&1 | head -4
 
 bash "$W/sweep_layers_cuda.sh"
-echo "JOBSCRIPT_EXIT=$?"
+rc=$?; echo "JOBSCRIPT_EXIT=$rc"; exit "$rc"
