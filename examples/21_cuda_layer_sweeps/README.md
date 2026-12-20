@@ -34,6 +34,16 @@ and 2 nodes / 8 GPUs, so the two results are directly comparable.
 Message sizes sweep 4 KiB → 256 MiB (`AICOMM_QUICK=1` shortens this to 1 MiB
 for a smoke test).
 
+On Tara the NIXL sweep uses two MPI ranks (one per host), `mpi4py`
+for control messages, and manual NIXL progress. NIXL/LIBFABRIC still moves
+the payload. To reproduce the legacy configuration explicitly, set
+`AICOMM_NIXL_RENDEZVOUS=file AICOMM_NIXL_PROGRESS=thread`; do not treat a
+pass in one configuration as qualification of the other. Standalone workers
+retain their file/thread defaults. Install both Python workers together:
+`nixl_modes_bench.py` reuses the basic worker's MPI and polling helpers.
+A failed cell makes the sweep and its PBS wrapper exit nonzero after the
+remaining cells have been recorded; consult the CSV for unsupported cells.
+
 ### Cell count
 
 Counted by executing the driver against the offline stubs, not by hand:

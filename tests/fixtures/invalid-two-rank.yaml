@@ -1,0 +1,28 @@
+barrier: true
+ccl_backend: gloo
+device_type: cpu
+extended_logging: false
+framework: pytorch
+memory_source: host
+order_of_run:
+- simple-allreduce
+simple-allreduce:
+  collective:
+    add_mxm_compute: false
+    collective_name: allreduce
+    collective_op: sum
+    iterations: 2
+    payload:
+      buffer_size: null
+      count: 64
+      dtype: float32
+    scale_out_algorithm: default
+    scale_up_algorithm: default
+    warmup_iterations: 1
+  comm_group: flatview
+  device_ids_per_node:
+  - 0
+  - 1
+  num_compute_nodes: 1
+  num_devices_per_node: 2
+  verify_correctness: true

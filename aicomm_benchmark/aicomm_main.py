@@ -35,6 +35,7 @@ import socket
 import datetime
 from mpi4py import MPI
 from pathlib import Path
+from contextlib import contextmanager
 from time import perf_counter
 from omegaconf import DictConfig, OmegaConf
 # aicomm_benchmark packages
@@ -55,6 +56,49 @@ from aicomm_benchmark.config import setup_algorithm_overrides, setup_collective_
 # ----------------------------------------------------------------------------
 # MAIN FUNCTION
 # ----------------------------------------------------------------------------
+
+
+@contextmanager
+def _rank_local_validation(comm, subject, stage):
+    """All ranks finish a local probe before any may enter the next phase."""
+    rank, size = comm.Get_rank(), comm.Get_size()
+    first = np.array(size, dtype=np.int32)
+    try:
+        yield
+    except Exception as exc:
+        first[...] = rank
+        print(f'[VALIDATION] {subject}, rank {rank}: {exc}', file=sys.stderr, flush=True)
+    comm.Allreduce(MPI.IN_PLACE, first, op=MPI.MIN)
+    if first.item() < size:
+        raise ValueError(f'rank {rank} rejecting {subject}: {stage} validation failed on rank {first.item()}')
+
+
+def _validate_tasks(cfg, tasks, comm, log):
+    """Preflight every task before PyTorch group initialization or measurement."""
+    rank, size = comm.Get_rank(), comm.Get_size()
+    spec_path = Path(__file__).parent / 'config' / 'config_spec.json'
+    with _rank_local_validation(comm, 'run', 'configuration'):
+        with spec_path.open() as f:
+            validator = ConfigValidator(json.load(f))
+        if not tasks or len(set(tasks)) != len(tasks):
+            raise ValueError('order_of_run must contain unique task names and cannot be empty')
+    for name in tasks:
+        with _rank_local_validation(comm, f'task {name}', 'configuration'):
+            task = cfg[name]
+            ok, _ = validator.validate(cfg, task, task.comm_group, rank, log)
+            if not ok:
+                raise ValueError('invalid task configuration')
+            collective = task.collective
+            if collective.collective_name not in COLLECTIVES:
+                raise ValueError(f"Unknown collective '{collective.collective_name}'. "
+                                 f"Registered collectives: {sorted(COLLECTIVES)}")
+            iters = collective.iterations
+            warmup = collective.get('warmup_iterations', 0)
+            if type(iters) is not int or iters < 1 or type(warmup) is not int or warmup < 0:
+                raise ValueError('iterations must be positive and warmup_iterations nonnegative integers')
+        with _rank_local_validation(comm, f'task {name}', 'runtime'):
+            if not validator.validate_runtime(cfg, task, task.comm_group, size, rank, log):
+                raise ValueError('invalid runtime configuration')
 
 
 @hydra.main(config_path="config", config_name="config", version_base=None)
@@ -273,21 +317,17 @@ def main(cfg: DictConfig):
     # TORCH DISTRIBUTED INIT (once per execution)
     # ----------------------------------------------------------------------------
 
-    max_mpi_size_needed, mpi_validation_errors = validate_mpi_configuration(cfg, mpi_size, mpi_rank, log)
-    if mpi_validation_errors:
-        # Previously this result was computed and discarded, so a launch whose
-        # rank count did not match the config ran with silently idle ranks.
-        # See docs/fixes/03-rank-topology-validation.md
-        if mpi_rank == 0:
-            log.error("[EXIT] Exiting due to MPI launch geometry mismatch")
-        AICOMMLogger.flush()
-        MPI.COMM_WORLD.Barrier()
-        sys.exit(2)
+    with _rank_local_validation(MPI.COMM_WORLD, 'run', 'launch geometry'):
+        _, invalid_geometry = validate_mpi_configuration(cfg, mpi_size, mpi_rank, log)
+        if invalid_geometry:
+            raise ValueError('MPI launch geometry mismatch')
 
     # ----------------------------------------------------------------------------
     # ALGORITHM SETUP (before distributed init)
     # ----------------------------------------------------------------------------
 
+    init_framework_constants(framework)
+    _validate_tasks(cfg, tasks_to_run, MPI.COMM_WORLD, log)
     setup_algorithm_overrides(cfg, log)
 
     # Accumulates one entry per measured communication group across all tasks;
@@ -349,11 +389,7 @@ def main(cfg: DictConfig):
             # Transport is configurable; resolve_transport() keeps the
             # device-based default when ccl_transport is unset.
             #
-            # Validated here rather than relying solely on ConfigValidator:
-            # the communicator is constructed long before validator.validate()
-            # runs, so an unchecked typo would surface as a ValueError
-            # traceback out of resolve_transport instead of a readable
-            # configuration error.
+            # Keep the adapter's transport check at its construction boundary.
             _tc_transport = None
             try:
                 _tc_transport = cfg.ccl_transport
@@ -391,24 +427,6 @@ def main(cfg: DictConfig):
             pass
 
 
-    # Initialize framework-specific constants
-    init_framework_constants(framework)
-    # ----------------------------------------------------------------------------
-    # DEVICE ALLOCATION - Moved inside implementation loop for sequential assignment
-    # ----------------------------------------------------------------------------
-
-    # Create validator once for entire run to prevent repeated backend warnings
-    config_spec_path = Path(__file__).parent / "config" / "config_spec.json"
-    with open(config_spec_path, "r") as f:
-        spec = json.load(f)
-
-    validator = ConfigValidator(spec)
-
-    # Validate task names are unique (tasks_to_run should have unique names)
-    if len(tasks_to_run) != len(set(tasks_to_run)):
-        if mpi_rank == 0:
-            log.error("[EXIT] Exiting due to duplicate task names in order_of_run")
-        sys.exit(1)
 
     # Start multi-task execution loop
     for task_index, task_name in enumerate(tasks_to_run):
@@ -428,12 +446,7 @@ def main(cfg: DictConfig):
             log.info("")
 
         # Get the task configuration
-        if not hasattr(cfg, task_name):
-            if mpi_rank == 0:
-                log.error(f"[CONFIG] Task '{task_name}' not found in configuration")
-            continue
-
-        task_config = getattr(cfg, task_name)
+        task_config = cfg[task_name]
 
         # Get communication mode for this task
         comm_mode = task_config.comm_group
@@ -461,13 +474,7 @@ def main(cfg: DictConfig):
             # rank. Never pass them through scalar sizing, rounding, or busBW.
             if 'peer_splits' in coll_cfg.payload or 'row_width' in coll_cfg.payload:
                 from aicomm_benchmark.comm.exact_splits import ExactSplits, run_exact
-                ok, _ = validator.validate(cfg, mode_cfg, comm_mode, mpi_rank, log)
-                if ok:
-                    ok = validator.validate_runtime(cfg, mode_cfg, comm_mode, mpi_size, mpi_rank, log)
-                valid = np.array(int(ok), dtype=np.int32)
-                MPI.COMM_WORLD.Allreduce(MPI.IN_PLACE, valid, op=MPI.MIN)
-                if not valid.item():
-                    raise ValueError(f'{task_name}: invalid exact alltoallv configuration')
+
                 plan = ExactSplits.parse(coll_cfg, mpi_size)
                 comm_info = setup_communication_groups(mode_cfg, mpi_rank, log, dist,
                                                        force_mode=comm_mode, full_cfg=cfg)
@@ -501,8 +508,6 @@ def main(cfg: DictConfig):
             warmup_iters       = getattr(coll_cfg, 'warmup_iterations', 0)  # Default to 0 if not specified
             add_mxm_compute    = getattr(coll_cfg, 'add_mxm_compute', False)  # Default to False if not specified
             enable_correctness = mode_cfg.verify_correctness
-            if type(iters) is not int or iters < 1 or type(warmup_iters) is not int or warmup_iters < 0:
-                raise ValueError(f'{task_name}: iterations must be positive and warmup_iterations nonnegative integers')
             if enable_correctness:
                 correctness_was_enabled = True
 
@@ -539,33 +544,10 @@ def main(cfg: DictConfig):
             num_elems = buffer_in_bytes // elem_size
 
             # lookup collective fn and op
-            # A bare COLLECTIVES[coll_name] raises an unadorned KeyError that
-            # names neither the config field at fault nor the valid choices.
-            if coll_name not in COLLECTIVES:
-                raise ValueError(
-                    f"Unknown collective '{coll_name}'. Registered collectives: "
-                    f"{sorted(COLLECTIVES)}")
             run_collective = COLLECTIVES[coll_name]
             op_obj         = OP_MAP[op_name] if coll_name in OPS_NEED_REDUCE else None
 
 
-            # ----------------------------------------------------------------------------
-            # CONFIG VALIDATION
-            # ----------------------------------------------------------------------------
-
-            # ConfigValidator and spec loaded once per task above
-            config_valid, validation_buffer_bytes = validator.validate(cfg, task_config, comm_mode, mpi_rank, log)
-
-            if not config_valid:
-                if mpi_rank == 0:
-                    log.error("[EXIT] Exiting due to configuration validation errors")
-                continue
-
-            # Validation for MPI and hardware setup
-            if not validator.validate_runtime(cfg, mode_cfg, comm_mode, mpi_size, mpi_rank, log):
-                if mpi_rank == 0:
-                    log.error("[EXIT] Exiting due to runtime validation errors")
-                continue
 
             if mpi_rank == 0:
                 log.info("")
@@ -862,9 +844,9 @@ def main(cfg: DictConfig):
             #  REPORTING (FOR SINGLE-PHASE MODES ONLY)
             # ----------------------------------------------------------------------------
 
-            # A verified SUM is a measurement only if every participant checked
-            # every timed result. Do not print bandwidth or write a result first.
-            if framework == 'pytorch' and coll_name == 'allreduce' and enable_correctness:
+            # A requested check is part of the measurement contract, including
+            # a barrier's rendezvous check. An unsupported checker is not a pass.
+            if enable_correctness:
                 end = verify_failures.snapshot()
                 local_ok = (end['checks'] - _task_start_tally['checks'] == iters
                             and end['failures'] == _task_start_tally['failures']
@@ -872,7 +854,7 @@ def main(cfg: DictConfig):
                 valid = np.array(int(local_ok), dtype=np.int32)
                 MPI.COMM_WORLD.Allreduce(MPI.IN_PLACE, valid, op=MPI.MIN)
                 if not valid.item():
-                    raise RuntimeError(f'{task_name}: allreduce verification incomplete or failed; no metrics')
+                    raise RuntimeError(f'{task_name}: {coll_name} verification incomplete or failed; no metrics')
 
             # Gather all timer data from responsible ranks and let rank 0 print organized output
             gather_and_print_all_times(log, ranks_responsible_for_logging, barrier_enabled, "[TIMERS]", None, coll_name)
@@ -886,7 +868,14 @@ def main(cfg: DictConfig):
                 adjusted_buffer_sizes_single = {'across': buffer_in_bytes}
             else:
                 adjusted_buffer_sizes_single = None
+            start_rows = len(run_measurements)
             gather_and_print_all_bandwidths(log, cfg, mpi_size, ranks_responsible_for_logging, "[BANDWIDTH]", adjusted_buffer_sizes_single, comm_mode, mode_cfg, coll_name, results_sink=run_measurements)
+            # Only root owns the result rows. A previous successful task must
+            # not hide an empty one, even if verification was deliberately off.
+            measured = np.array(len(run_measurements) > start_rows, dtype=np.int32)
+            MPI.COMM_WORLD.Bcast(measured, root=0)
+            if not measured.item():
+                raise RuntimeError(f'{task_name}: no measurement; refusing to publish results')
 
             # Only rank 0 prints remaining analysis
             if mpi_rank == 0:
@@ -939,11 +928,11 @@ def main(cfg: DictConfig):
     #  CORRECTNESS VERDICT AND STRUCTURED RESULTS
     # ----------------------------------------------------------------------------
     correctness_summary = collect_verdict(MPI.COMM_WORLD, verify_failures.snapshot(), correctness_was_enabled)
-    total_failures = correctness_summary['total_failures']
+    passed = correctness_summary['passed']
     if mpi_rank == 0:
         report_verdict(cfg, mpi_size, run_measurements, correctness_summary, log_dir, log)
 
-    if mpi_rank == 0 and len(tasks_to_run) > 1 and total_failures == 0:
+    if mpi_rank == 0 and len(tasks_to_run) > 1 and passed:
         log.info("")
         log.info("=" * 80)
         log.info(f"[FINAL] All {len(tasks_to_run)} tasks completed successfully!")
@@ -963,7 +952,7 @@ def main(cfg: DictConfig):
     # "[EXIT] All Done."), which turns a clean run into exit 143 and would
     # equally mask a real correctness failure behind a signal. The verdict is
     # already computed, so latch it here and make teardown non-fatal.
-    exit_code = 1 if total_failures else 0
+    exit_code = 0 if passed else 1
 
     if framework == "pytorch":
         try:

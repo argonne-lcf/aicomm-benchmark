@@ -39,10 +39,13 @@ moving nothing is a failure, not a fast result.
 """
 import argparse
 import json
+import math
 import os
 import socket
 import sys
 import time
+
+from nixl_putget_bench import MPIRendezvous, one_transfer
 
 # Barrier/rendezvous timeout. Overridable because the default proved too
 # tight: MODE_batch at 16 descriptors exceeded 300 s and died at the
@@ -120,6 +123,27 @@ def dev_for(mem, gpu):
 # modes
 # --------------------------------------------------------------------------
 
+def exchange_descs(A, tag, local_descs):
+    agent = A.agent
+    payload = (agent.get_agent_metadata(), agent.get_serialized_descs(local_descs))
+    if A.rv:
+        meta, descs = A.rv.exchange(tag, payload)
+    else:
+        publish(A.sync, f"m.{tag}.{A.rank}", payload[0])
+        publish(A.sync, f"d.{tag}.{A.rank}", payload[1])
+        barrier(A.sync, A.rank, f"meta.{tag}")
+        meta = collect(A.sync, f"m.{tag}.{A.peer}")
+        descs = collect(A.sync, f"d.{tag}.{A.peer}")
+    return agent.add_remote_agent(meta), agent.deserialize_descs(descs)
+
+
+def checkpoint(A, tag):
+    if A.rv:
+        A.rv.checkpoint(tag)
+    else:
+        barrier(A.sync, A.rank, tag)
+
+
 def mode_prepped(A):
     """prep_xfer_dlist + make_prepped_xfer, vs initialize_xfer at same size.
 
@@ -133,7 +157,7 @@ def mode_prepped(A):
         tag = size_label(nbytes)
         log(f"---- prepped {tag} ----")
         buf = make_buf(torch, nbytes, args.mem, A.gpu,
-                       fill=0xAB if not A.is_init else None)
+                       fill=None if A.checker else 0xAB)
         reg = agent.register_memory(buf)
         if not reg:
             sys.exit("ERROR: register_memory failed")
@@ -141,11 +165,7 @@ def mode_prepped(A):
         tup = [(buf.data_ptr(), nbytes, dev_for(args.mem, A.gpu))]
         local_descs = agent.get_xfer_descs(tup, mem_type=mt)
 
-        publish(A.sync, f"pm.{tag}.{A.rank}", agent.get_agent_metadata())
-        publish(A.sync, f"pd.{tag}.{A.rank}", agent.get_serialized_descs(local_descs))
-        barrier(A.sync, A.rank, f"pmeta.{tag}")
-        peer = agent.add_remote_agent(collect(A.sync, f"pm.{tag}.{A.peer}"))
-        remote_descs = agent.deserialize_descs(collect(A.sync, f"pd.{tag}.{A.peer}"))
+        peer, remote_descs = exchange_descs(A, tag, local_descs)
 
         row = dict(bytes=nbytes, label=tag, mode="prepped")
 
@@ -164,14 +184,7 @@ def mode_prepped(A):
                                             r_side, [0], b"p")
                 if not h:
                     sys.exit("ERROR: make_prepped_xfer returned no handle")
-                if agent.transfer(h) == "ERR":
-                    sys.exit("ERROR: prepped transfer() returned ERR")
-                while True:
-                    st = agent.check_xfer_state(h)
-                    if st == "DONE":
-                        break
-                    if st == "ERR":
-                        sys.exit("ERROR: prepped transfer entered ERR")
+                one_transfer(agent, h, args.transfer_timeout)
                 agent.release_xfer_handle(h)
 
             for _ in range(args.warmup):
@@ -187,14 +200,7 @@ def mode_prepped(A):
             def naive_once():
                 h = agent.initialize_xfer(args.op, local_descs, remote_descs,
                                           peer, b"n")
-                if agent.transfer(h) == "ERR":
-                    sys.exit("ERROR: naive transfer() returned ERR")
-                while True:
-                    st = agent.check_xfer_state(h)
-                    if st == "DONE":
-                        break
-                    if st == "ERR":
-                        sys.exit("ERROR: naive transfer entered ERR")
+                one_transfer(agent, h, args.transfer_timeout)
                 agent.release_xfer_handle(h)
 
             for _ in range(args.warmup):
@@ -220,13 +226,13 @@ def mode_prepped(A):
             agent.release_dlist_handle(l_side)
             agent.release_dlist_handle(r_side)
 
-        barrier(A.sync, A.rank, f"pxfer.{tag}")
+        checkpoint(A, f"pxfer.{tag}")
         check_bytes(A, buf, nbytes, row)
         agent.deregister_memory(reg)
         rows.append(row)
         del buf
         torch.cuda.empty_cache()
-        barrier(A.sync, A.rank, f"pdone.{tag}")
+        checkpoint(A, f"pdone.{tag}")
     return rows
 
 
@@ -239,7 +245,7 @@ def mode_batch(A):
         tag = f"n{ndesc}"
         log(f"---- batch {ndesc} descs x {size_label(per)} ----")
         bufs = [make_buf(torch, per, args.mem, A.gpu,
-                         fill=0xAB if not A.is_init else None)
+                         fill=None if A.checker else 0xAB)
                 for _ in range(ndesc)]
         regs = [agent.register_memory(b) for b in bufs]
         if not all(regs):
@@ -248,11 +254,7 @@ def mode_batch(A):
         tups = [(b.data_ptr(), per, dev_for(args.mem, A.gpu)) for b in bufs]
         local_descs = agent.get_xfer_descs(tups, mem_type=mt)
 
-        publish(A.sync, f"bm.{tag}.{A.rank}", agent.get_agent_metadata())
-        publish(A.sync, f"bd.{tag}.{A.rank}", agent.get_serialized_descs(local_descs))
-        barrier(A.sync, A.rank, f"bmeta.{tag}")
-        peer = agent.add_remote_agent(collect(A.sync, f"bm.{tag}.{A.peer}"))
-        remote_descs = agent.deserialize_descs(collect(A.sync, f"bd.{tag}.{A.peer}"))
+        peer, remote_descs = exchange_descs(A, tag, local_descs)
 
         moved = per * ndesc
         row = dict(mode="batch", ndesc=ndesc, per_desc_bytes=per, bytes=moved,
@@ -265,14 +267,7 @@ def mode_batch(A):
                 sys.exit("ERROR: initialize_xfer returned no handle (batch)")
 
             def once():
-                if agent.transfer(h) == "ERR":
-                    sys.exit("ERROR: batch transfer() returned ERR")
-                while True:
-                    st = agent.check_xfer_state(h)
-                    if st == "DONE":
-                        return
-                    if st == "ERR":
-                        sys.exit("ERROR: batch transfer entered ERR")
+                one_transfer(agent, h, args.transfer_timeout)
 
             for _ in range(args.warmup):
                 once()
@@ -290,7 +285,7 @@ def mode_batch(A):
                 f"{best*1e6/ndesc:8.2f} us/desc")
             agent.release_xfer_handle(h)
 
-        barrier(A.sync, A.rank, f"bxfer.{tag}")
+        checkpoint(A, f"bxfer.{tag}")
         # verify every buffer, not just the first: a partial scatter that
         # fills one descriptor and drops the rest would otherwise pass.
         if A.checker:
@@ -298,21 +293,46 @@ def mode_batch(A):
                 torch.cuda.synchronize()
             bad = 0
             for b in bufs:
-                span = min(per, 1 << 16)
-                exp = torch.full((span,), 0xAB, dtype=torch.uint8, device=b.device)
-                if not torch.equal(b[:span], exp):
+                if not all_bytes_match(b):
                     bad += 1
             row["byte_exact"] = (bad == 0)
             row["bad_descs"] = bad
             log(f"byte-exact check: {'PASS' if bad == 0 else f'FAIL ({bad}/{ndesc} descs)'}")
+            if bad:
+                raise RuntimeError(f"batch byte-exact check failed: {bad}/{ndesc} descriptors")
 
+        # loadRemoteMD adds registrations to the existing remote section.
+        # Drop old rkeys on both peers before deregister/reuse at the next size.
+        agent.remove_remote_agent(peer)
+        checkpoint(A, f"invalidated.{tag}")
         for r in regs:
             agent.deregister_memory(r)
         rows.append(row)
         del bufs
         torch.cuda.empty_cache()
-        barrier(A.sync, A.rank, f"bdone.{tag}")
+        checkpoint(A, f"bdone.{tag}")
     return rows
+
+
+def notification_key(peer):
+    # loadRemoteMD may return bytes while Python notification maps use str.
+    return peer.decode() if isinstance(peer, bytes) else peer
+
+
+def receive_notifications(agent, peer, msg, timeout):
+    start = time.monotonic()
+    got, pings = None, 0
+    while time.monotonic() - start < timeout:
+        for m in (agent.get_new_notifs() or {}).get(notification_key(peer), []):
+            if m == msg and got is None:
+                got = time.monotonic() - start
+                agent.send_notif(peer, b"ack:" + msg)
+            elif m == b"ping":
+                pings += 1
+        if got is not None and pings:
+            return dict(notif_wait_us=got * 1e6, xfer_notif_seen=True, ping_notifs=pings)
+        time.sleep(0.001)
+    raise TimeoutError(f"notification wait failed: xfer_seen={got is not None}, pings={pings}")
 
 
 def mode_notif(A):
@@ -323,17 +343,13 @@ def mode_notif(A):
         tag = size_label(nbytes)
         log(f"---- notif {tag} ----")
         buf = make_buf(torch, nbytes, args.mem, A.gpu,
-                       fill=0xAB if not A.is_init else None)
+                       fill=None if A.checker else 0xAB)
         reg = agent.register_memory(buf)
         mt = mem_type_for(agent, args.mem)
         tup = [(buf.data_ptr(), nbytes, dev_for(args.mem, A.gpu))]
         local_descs = agent.get_xfer_descs(tup, mem_type=mt)
 
-        publish(A.sync, f"nm.{tag}.{A.rank}", agent.get_agent_metadata())
-        publish(A.sync, f"nd.{tag}.{A.rank}", agent.get_serialized_descs(local_descs))
-        barrier(A.sync, A.rank, f"nmeta.{tag}")
-        peer = agent.add_remote_agent(collect(A.sync, f"nm.{tag}.{A.peer}"))
-        remote_descs = agent.deserialize_descs(collect(A.sync, f"nd.{tag}.{A.peer}"))
+        peer, remote_descs = exchange_descs(A, tag, local_descs)
 
         row = dict(mode="notif", bytes=nbytes, label=tag)
         msg = f"xfer-{tag}".encode()
@@ -344,25 +360,20 @@ def mode_notif(A):
             h = agent.initialize_xfer(args.op, local_descs, remote_descs,
                                       peer, msg)
             t0 = time.perf_counter()
-            if agent.transfer(h) == "ERR":
-                sys.exit("ERROR: notif transfer() returned ERR")
-            while True:
-                st = agent.check_xfer_state(h)
-                if st == "DONE":
-                    break
-                if st == "ERR":
-                    sys.exit("ERROR: notif transfer entered ERR")
+            one_transfer(agent, h, args.transfer_timeout)
             t_xfer = time.perf_counter() - t0
 
             # does the initiator observe the remote acknowledging it?
             t0 = time.perf_counter()
             seen = False
-            end = time.time() + 30
-            while time.time() < end:
-                if agent.check_remote_xfer_done(peer, msg):
+            end = time.monotonic() + args.transfer_timeout
+            while time.monotonic() < end:
+                if agent.check_remote_xfer_done(notification_key(peer), b"ack:" + msg):
                     seen = True
                     break
                 time.sleep(0.001)
+            if not seen:
+                raise TimeoutError("transfer notification not acknowledged by peer")
             row.update(xfer_us=t_xfer * 1e6,
                        remote_done_us=(time.perf_counter() - t0) * 1e6,
                        remote_done_seen=seen)
@@ -375,35 +386,15 @@ def mode_notif(A):
             agent.send_notif(peer, b"ping")
             row["send_notif_us"] = (time.perf_counter() - t0) * 1e6
         else:
-            # target side: wait for the notification to arrive
-            t0 = time.perf_counter()
-            got, pings = None, 0
-            end = time.time() + 60
-            while time.time() < end:
-                notifs = agent.get_new_notifs() or {}
-                for _a, msgs in notifs.items():
-                    for m in msgs:
-                        if m == msg:
-                            got = time.perf_counter() - t0
-                        if m == b"ping":
-                            pings += 1
-                if got is not None and pings:
-                    break
-                agent.update_notifs()
-                time.sleep(0.001)
-            row.update(notif_wait_us=(got * 1e6) if got is not None else None,
-                       xfer_notif_seen=got is not None,
-                       ping_notifs=pings)
-            log(f"xfer notif: {'seen' if got is not None else 'NOT SEEN'} | "
-                f"ping notifs: {pings}")
+            row.update(receive_notifications(agent, peer, msg, args.transfer_timeout))
 
-        barrier(A.sync, A.rank, f"nxfer.{tag}")
+        checkpoint(A, f"nxfer.{tag}")
         check_bytes(A, buf, nbytes, row)
         agent.deregister_memory(reg)
         rows.append(row)
         del buf
         torch.cuda.empty_cache()
-        barrier(A.sync, A.rank, f"ndone.{tag}")
+        checkpoint(A, f"ndone.{tag}")
     return rows
 
 
@@ -437,7 +428,7 @@ def mode_introspect(A):
     nbytes = A.sizes[-1]
     tag = size_label(nbytes)
     buf = make_buf(torch, nbytes, args.mem, A.gpu,
-                   fill=0xAB if not A.is_init else None)
+                   fill=None if A.checker else 0xAB)
     reg = agent.register_memory(buf)
     mt = mem_type_for(agent, args.mem)
     tup = [(buf.data_ptr(), nbytes, dev_for(args.mem, A.gpu))]
@@ -451,11 +442,7 @@ def mode_introspect(A):
         out["query_memory"] = f"ERROR: {e}"
         log(f"query_memory ERROR: {e}")
 
-    publish(A.sync, f"im.{tag}.{A.rank}", agent.get_agent_metadata())
-    publish(A.sync, f"id.{tag}.{A.rank}", agent.get_serialized_descs(local_descs))
-    barrier(A.sync, A.rank, f"imeta.{tag}")
-    peer = agent.add_remote_agent(collect(A.sync, f"im.{tag}.{A.peer}"))
-    remote_descs = agent.deserialize_descs(collect(A.sync, f"id.{tag}.{A.peer}"))
+    peer, remote_descs = exchange_descs(A, tag, local_descs)
 
     if A.is_init:
         h = agent.initialize_xfer(args.op, local_descs, remote_descs, peer, b"i")
@@ -473,14 +460,7 @@ def mode_introspect(A):
             log(f"estimate_xfer_cost ERROR: {e}")
 
         t0 = time.perf_counter()
-        if agent.transfer(h) == "ERR":
-            sys.exit("ERROR: introspect transfer() returned ERR")
-        while True:
-            st = agent.check_xfer_state(h)
-            if st == "DONE":
-                break
-            if st == "ERR":
-                sys.exit("ERROR: introspect transfer entered ERR")
+        one_transfer(agent, h, args.transfer_timeout)
         wall_us = (time.perf_counter() - t0) * 1e6
         out["wall_us"] = wall_us
 
@@ -504,7 +484,7 @@ def mode_introspect(A):
             log(f"get_xfer_telemetry ERROR: {e}")
         agent.release_xfer_handle(h)
 
-    barrier(A.sync, A.rank, f"ixfer.{tag}")
+    checkpoint(A, f"ixfer.{tag}")
     check_bytes(A, buf, nbytes, out)
     agent.deregister_memory(reg)
 
@@ -520,8 +500,13 @@ def mode_introspect(A):
     rows.append(out)
     del buf
     torch.cuda.empty_cache()
-    barrier(A.sync, A.rank, f"idone.{tag}")
+    checkpoint(A, f"idone.{tag}")
     return rows
+
+
+def all_bytes_match(buf):
+    # Bound temporary GPU memory while covering the entire payload.
+    return all(bool((chunk == 0xAB).all().item()) for chunk in buf.split(1 << 20))
 
 
 def check_bytes(A, buf, nbytes, row):
@@ -531,11 +516,11 @@ def check_bytes(A, buf, nbytes, row):
     torch = A.torch
     if A.args.mem == "VRAM":
         torch.cuda.synchronize()
-    span = min(nbytes, 1 << 20)
-    exp = torch.full((span,), 0xAB, dtype=torch.uint8, device=buf.device)
-    ok = bool(torch.equal(buf[:span], exp))
+    ok = buf.numel() == nbytes and all_bytes_match(buf)
     row["byte_exact"] = ok
     log(f"byte-exact check: {'PASS' if ok else 'FAIL'}")
+    if not ok:
+        raise RuntimeError("byte-exact check failed")
 
 
 class Ctx:
@@ -556,24 +541,52 @@ def main():
                     help="total bytes spread across the descriptors")
     ap.add_argument("--iters", type=int, default=10)
     ap.add_argument("--warmup", type=int, default=2)
-    ap.add_argument("--sync-dir", required=True)
+    ap.add_argument("--rendezvous", choices=("file", "mpi"), default="file")
+    ap.add_argument("--progress-mode", choices=("thread", "manual"), default="thread")
+    ap.add_argument("--transfer-timeout", type=float, default=30)
+    ap.add_argument("--sync-dir")
     ap.add_argument("--json-out", default="")
     ap.add_argument("--expect", choices=("same-node", "cross-node", "any"),
                     default="any")
     args = ap.parse_args()
 
-    rank = int(os.environ.get("PALS_RANKID", os.environ.get("RANK", "0")))
+    if args.rendezvous == "file" and not args.sync_dir:
+        ap.error("--sync-dir is required for file rendezvous")
+    if not math.isfinite(args.transfer_timeout) or args.transfer_timeout <= 0:
+        ap.error("--transfer-timeout must be finite and positive")
+    rv = None
+    if args.rendezvous == "mpi":
+        from mpi4py import MPI
+        rv = MPIRendezvous(MPI.COMM_WORLD)
+    try:
+        return run(args, rv)
+    except (Exception, SystemExit) as exc:
+        log(f"ERROR: {exc}")
+        if rv:
+            rv.comm.Abort(1)
+        return 1
+
+
+def agent_options(backend, progress_mode, mode):
+    return dict(backends=[backend], enable_prog_thread=progress_mode == "thread",
+                capture_telemetry=mode == "introspect")
+
+
+def run(args, rv):
+    rank = rv.rank if rv else int(os.environ.get("PALS_RANKID", os.environ.get("RANK", "0")))
     local_rank = int(os.environ.get("PALS_LOCAL_RANKID",
                                     os.environ.get("LOCAL_RANK", "0")))
     host = socket.gethostname().split(".")[0]
     is_init = (rank == 0)
     role = "initiator" if is_init else "target"
-    os.makedirs(args.sync_dir, exist_ok=True)
-
-    publish(args.sync_dir, f"host.{rank}", host)
-    barrier(args.sync_dir, rank, "hosts")
     peer_rank = 1 - rank
-    peer_host = collect(args.sync_dir, f"host.{peer_rank}").decode().strip()
+    if rv:
+        peer_host = rv.exchange("hosts", host)
+    else:
+        os.makedirs(args.sync_dir, exist_ok=True)
+        publish(args.sync_dir, f"host.{rank}", host)
+        barrier(args.sync_dir, rank, "hosts")
+        peer_host = collect(args.sync_dir, f"host.{peer_rank}").decode().strip()
     placement = "same-node" if peer_host == host else "cross-node"
 
     import torch
@@ -592,10 +605,11 @@ def main():
         sys.exit(f"ERROR: cannot import nixl ({exc})")
 
     agent = nixl_agent(f"{role}-r{rank}",
-                       nixl_agent_config(backends=[args.backend]))
+                       nixl_agent_config(**agent_options(args.backend, args.progress_mode, args.mode)))
     log(f"agent up, backend={args.backend} mem={args.mem} op={args.op}")
 
     A = Ctx()
+    A.rv = rv
     A.agent, A.torch, A.args = agent, torch, args
     A.rank, A.peer, A.gpu = rank, peer_rank, gpu
     A.is_init, A.sync = is_init, args.sync_dir
@@ -608,10 +622,16 @@ def main():
     rows = dict(prepped=mode_prepped, batch=mode_batch,
                 notif=mode_notif, introspect=mode_introspect)[args.mode](A)
 
+    if rv:
+        peer_rows = rv.exchange("results", rows)
+        if is_init:
+            for row, peer_row in zip(rows, peer_rows, strict=True):
+                row.update({k: v for k, v in peer_row.items() if k not in row})
     if is_init and args.json_out:
         with open(args.json_out, "w") as fh:
             json.dump(dict(layer="nixl_modes", mode=args.mode, op=args.op,
                            mem=args.mem, placement=placement, host=host,
+                           progress_mode=args.progress_mode, rendezvous=args.rendezvous,
                            peer_host=peer_host, rows=rows), fh, indent=1)
 
     log(f"{role} complete (mode={args.mode}, {placement})")

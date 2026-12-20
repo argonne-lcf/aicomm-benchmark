@@ -19,3 +19,11 @@ def test_remote_failure_in_final_verdict():
 
     result = collect_verdict(Comm(), dict(checks=2, failures=0, skipped=0, details=[]), True)
     assert result == dict(enabled=True, total_checks=4, total_failures=1, total_skipped=0, passed=False)
+
+
+def test_requested_verification_without_checks_is_not_a_pass():
+    from aicomm_benchmark.analysis.verdict import collect_verdict
+
+    tally = dict(checks=0, failures=0, skipped=0, details=[])
+    assert not collect_verdict(MPI.COMM_SELF, tally, True)['passed']
+    assert collect_verdict(MPI.COMM_SELF, tally, False)['passed']  # deliberately unchecked run

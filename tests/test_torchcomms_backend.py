@@ -161,11 +161,15 @@ def test_transport_defaults_by_device_type(monkeypatch):
     assert tcb.resolve_transport("cpu") == "gloo"
 
 
-def test_explicit_transport_is_validated_not_trusted():
-    assert tcb.resolve_transport("gpu", "nccl") == "nccl"
-    with pytest.raises(ValueError) as e:
+def test_explicit_transport_is_validated_not_trusted(monkeypatch):
+    # Aurora registers XCCL but not NCCL. A known name alone isn't enough.
+    monkeypatch.setattr(tcb, "enumerate_transports",
+                        lambda: ("ok", ("fake", "gloo", "xccl")))
+    assert tcb.resolve_transport("gpu", "xccl") == "xccl"
+    with pytest.raises(ValueError, match="'nccl'.*does not register it"):
+        tcb.resolve_transport("gpu", "nccl")
+    with pytest.raises(ValueError, match="Unknown torchcomms transport 'nccl-typo'"):
         tcb.resolve_transport("gpu", "nccl-typo")
-    assert "nccl-typo" in str(e.value)
 
 
 def test_every_supported_transport_resolves(monkeypatch):

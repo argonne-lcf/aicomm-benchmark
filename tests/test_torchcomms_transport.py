@@ -95,13 +95,25 @@ class TestResolveTransportOverride:
                             lambda: ("ok", tuple(tcb.SUPPORTED_TRANSPORTS)))
         assert tcb.resolve_transport("gpu", transport) == transport
 
-    def test_request_is_case_insensitive(self):
+    def test_request_is_case_insensitive(self, monkeypatch):
+        monkeypatch.setattr(tcb, "enumerate_transports", lambda: ("ok", ("nccl",)))
         assert tcb.resolve_transport("gpu", "NCCL") == "nccl"
 
-    def test_nccl_reachable_on_gpu(self):
-        # The exact combination that was impossible before: a GPU device_type
-        # carrying NCCL rather than XCCL.
+    def test_nccl_reachable_on_gpu(self, monkeypatch):
+        # An explicit NCCL request works on a build that registers it.
+        monkeypatch.setattr(tcb, "enumerate_transports", lambda: ("ok", ("nccl",)))
         assert tcb.resolve_transport("gpu", "nccl") == "nccl"
+
+    def test_explicit_requests_match_installed_registry(self):
+        status, registered = tcb.enumerate_transports()
+        if status != "ok" or not registered:
+            pytest.skip("no enumerable torchcomms backends on this host")
+        for name in tcb.SUPPORTED_TRANSPORTS:
+            if name in registered:
+                assert tcb.resolve_transport("gpu", name) == name
+            else:
+                with pytest.raises(ValueError, match="does not register it"):
+                    tcb.resolve_transport("gpu", name)
 
     def test_unknown_transport_raises(self):
         with pytest.raises(ValueError, match="Unknown torchcomms transport"):

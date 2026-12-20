@@ -467,7 +467,9 @@ class TestNixlAxes(SweepHarness):
               *"--op WRITE"*)
                  echo "nixl_cu12._bindings.nixlBackendError: NIXL_ERR_BACKEND"
                  exit 1 ;;
-              *) echo "[nixl_putget] byte-exact check: PASS"; exit 0 ;;
+              *) # Quick READ cells request two sizes, each requiring a verdict.
+                 printf '%s\\n' '[nixl_putget] byte-exact check: PASS' '[nixl_putget] byte-exact check: PASS'
+                 exit 0 ;;
             esac
         """)
         _, rows = self.sweep("nixl", nodes="2")
